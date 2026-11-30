@@ -40,7 +40,7 @@ class Speech {
         'rate': rate,
         'pitch': pitch,
         'voice': voice,
-        'lang': I18n.lang.code,
+        'lang': I18n.lang.ttsCode,
         'token': tok,
       });
       if (ok == false) _finish(false);
@@ -72,7 +72,7 @@ class Speech {
   Future<bool?> turkishReady() async {
     try {
       final m = await _ch.invokeMethod<Map<Object?, Object?>>('ttsStatus', {
-        'lang': I18n.lang.code,
+        'lang': I18n.lang.ttsCode,
       });
       if (m == null) return null;
       if (m['ready'] != true) return null; // henüz başlatılıyor
@@ -87,7 +87,7 @@ class Speech {
     try {
       final l =
           await _ch.invokeMethod<List<Object?>>('ttsVoices', {
-            'lang': I18n.lang.code,
+            'lang': I18n.lang.ttsCode,
           }) ??
           const [];
       return [

@@ -468,7 +468,9 @@ void main() {
           expect(table[id], isNotNull, reason: '${lang.code} $id');
           final files = hocaStepAudio('niyet', u);
           if (lang.hasNiyetVoice) {
-            expect(files, ['content/audio/hoca/niyet_${id}_${lang.code}.mp3']);
+            expect(files, [
+              'content/audio/hoca/niyet_${id}_${lang.voiceCode}.mp3',
+            ]);
             expect(File(files.first).existsSync(), isTrue, reason: files.first);
           } else {
             expect(files, isEmpty, reason: 'Bengalce: telefon sesi');

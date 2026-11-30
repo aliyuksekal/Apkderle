@@ -1,0 +1,440 @@
+{
+"subhaneke": [
+{
+"transliteration": "Subhanakallahumma wa bihamdika, wa tabarakasmuka, wa ta'ala jadduka, wa la ilaha ghairuk.",
+"meaning": "Аллоҳим! Сен барча нуқсонлардан поксан, Сенга ҳамд бўлсин. Исминг муборакдир, улуғлигинг олийдир, Сендан ўзга илоҳ йўқдир."
+}
+],
+"tahiyyat": [
+{
+"transliteration": "At-tahiyyatu lillahi was-salawatu wat-tayyibat. As-salamu 'alaika ayyuhan-nabiyyu wa rahmatullahi wa barakatuh. As-salamu 'alaina wa 'ala 'ibadillahis-salihin. Ash-hadu an la ilaha illallah, wa ash-hadu anna Muhammadan 'abduhu wa rasuluh.",
+"meaning": "Барча таҳийётлар, намозлар ва пок амаллар Аллоҳ учундир. Эй Набий, Сизга салом, Аллоҳнинг раҳмати ва баракотлари бўлсин. Бизга ва Аллоҳнинг солиҳ бандаларига салом бўлсин. Гувоҳлик бераманки, Аллоҳдан ўзга илоҳ йўқ ва гувоҳлик бераманки, Муҳаммад Унинг бандаси ва расулидир."
+}
+],
+"salli": [
+{
+"transliteration": "Allahumma salli 'ala Muhammadin wa 'ala ali Muhammad, kama sallaita 'ala Ibrahima wa 'ala ali Ibrahim, innaka Hamidun Majid.",
+"meaning": "Аллоҳим! Иброҳимга ва Иброҳимнинг оиласига раҳмат ёғдирганингдек, Муҳаммадга ва Муҳаммаднинг оиласига ҳам раҳмат ёғдиргин. Албатта, Сен мақтовга лойиқ ва улуғсен."
+}
+],
+"barik": [
+{
+"transliteration": "Allahumma barik 'ala Muhammadin wa 'ala ali Muhammad, kama barakta 'ala Ibrahima wa 'ala ali Ibrahim, innaka Hamidun Majid.",
+"meaning": "Аллоҳим! Иброҳимга ва Иброҳимнинг оиласига барака берганингдек, Муҳаммадга ва Муҳаммаднинг оиласига ҳам барака бергин. Албатта, Сен мақтовга лойиқ ва улуғсен."
+}
+],
+"rabbena_atina": [
+{
+"transliteration": "Wa minhum mai yaqoolu rabbanaaa aatina fid dunyaa hasanatawn wa fil aakhirati hasanatanw wa qinaa azaaban Naar",
+"meaning": "Ва улардан баъзилари: «Роббимиз, бизга бу дунёда ҳам яхшиликни, охиратда ҳам яхшиликни бергин ва бизни дўзах олови азобидан сақлагин», дейди"
+}
+],
+"rabbenagfirli": [
+{
+"transliteration": "Rabbanagh fir lee wa liwaalidaiya wa lilmu'mineena Yawma yaqoomul hisaab",
+"meaning": "Эй Роббимиз, мени, ота-онамни ва мўминларни ҳисоб қилинадиган куни мағфират айлагин»"
+}
+],
+"kunut1": [
+{
+"transliteration": "Allahumma inna nasta'inuka wa nastaghfiruka wa nastahdik, wa nu'minu bika wa natubu ilaik, wa natawakkalu 'alaika wa nuthni 'alaikal-khaira kullahu nashkuruk, wa la nakfuruka wa nakhla'u wa natruku man yafjuruk.",
+"meaning": "Аллоҳим! Биз Сендан ёрдам, мағфират ва ҳидоят сўраймиз. Сенга иймон келтирамиз ва Сенга тавба қиламиз. Сенга таваккал қиламиз ва Сени барча яхшиликлар билан мақтаймиз; Сенга шукр қиламиз, ношукрлик қилмаймиз. Сенга осий бўлганни тарк этамиз."
+}
+],
+"kunut2": [
+{
+"transliteration": "Allahumma iyyaka na'budu wa laka nusalli wa nasjudu wa ilaika nas'a wa nahfidu, narju rahmataka wa nakhsha 'adhabaka, inna 'adhabaka bil-kuffari mulhiq.",
+"meaning": "Аллоҳим! Фақат Сенга ибодат қиламиз, Сен учун намоз ўқиб сажда қиламиз, Сенга интиламиз ва шошиламиз. Раҳматингдан умидвормиз, азобингдан қўрқамиз. Албатта, Сенинг азобинг кофирларга етувчидир."
+}
+],
+"yasin": [
+{
+"transliteration": "Yaa-Seeen",
+"meaning": "Йасин"
+},
+{
+"transliteration": "Wal-Qur-aanil-Hakeem",
+"meaning": "Қуръони Ҳаким ила қасам"
+},
+{
+"transliteration": "Innaka laminal mursaleen",
+"meaning": "Албатта, сен Пайғамбарлардандирсан"
+},
+{
+"transliteration": "Alaa Siraatim Mustaqeem",
+"meaning": "Сироти мустақиймдасан"
+},
+{
+"transliteration": "Tanzeelal 'Azeezir Raheem",
+"meaning": "Бу Азизу Раҳимнинг нозил қилганидир"
+},
+{
+"transliteration": "Litunzira qawmam maaa unzira aabaaa'uhum fahum ghaafiloon",
+"meaning": "Ота-боболари огоҳлантирилмаган, ўзлари эса, ғофил бўлган қавмларни огоҳлантиришинг учун"
+},
+{
+"transliteration": "Laqad haqqal qawlu 'alaaa aksarihim fahum laa yu'minoon",
+"meaning": "Батаҳқиқ, уларнинг кўпларига (азоб) сўз ҳақ бўлди. Бас, улар иймон келтирмаслар"
+},
+{
+"transliteration": "Innaa ja'alnaa feee a'naaqihim aghlaalan fahiya ilal azqaani fahum muqmahoon",
+"meaning": "Биз уларнинг бўйинларига кишанлар солдик. Улар иякларигача етади. Бас, улар кўзлари юмуқ, осмонга қараб ғўдайиб қолдилар. (Ғофилликлари сабабли азоб сўзи ҳақ бўлган кофирларнинг ҳоли ҳам худди шундай, уларнинг иймонга келишига умид йўқ)"
+},
+{
+"transliteration": "Wa ja'alnaa mim baini aydeehim saddanw-wa min khalfihim saddan fa aghshai naahum fahum laa yubsiroon",
+"meaning": "Ва Биз уларнинг олдиларидан ҳам тўсиқ қилдик, орқаларидан ҳам тўсиқ қилдик, кўзларига парда тортдик. Бас, улар кўрмаслар. ( Бўйнига қўлини қўшиб, кишанланган, кўзи юмуқ ҳолда осмонга қаратиб, ғўдайтириб қўйилган одамнинг бирор нарсани кўрмаслиги учун олдидан ҳам, ортидан ҳам тўсиқ қўйилган. Камига, яна кўзига ҳам парда қўйилган. Шундай ҳолатдаги одамнинг бирор нарсани кўра олишига умид бўлмаганидек, ҳалиги кофирларнинг ҳам иймонга келишидан умид йўқ)"
+},
+{
+"transliteration": "Wa sawaaa'un 'alaihim 'a-anzartahum am lam tunzirhum laa yu'minoon",
+"meaning": "Уларни огоҳлантирсанг ҳам, огоҳлантирмасанг ҳам, улар учун барибир, иймонга келмаслар"
+},
+{
+"transliteration": "Innamaa tunziru manit taba 'az-Zikra wa khashiyar Rahmaana bilghaib, fabashshirhu bimaghfiratinw-wa ajrin kareem",
+"meaning": "Сен эса, фақат зикр-эслатмага эргашган ва Роҳмандан ғойибона қўрққан кимсани огоҳлантирасан. Бас, унга мағфират ва гўзал ажрнинг хушхабарини бер"
+},
+{
+"transliteration": "Innaa Nahnu nuhyil mawtaa wa naktubu maa qaddamoo wa aasaarahum; wa kulla shai'in ahsainaahu feee Imaamim Mubeen",
+"meaning": "Албатта, Биз, Ўзимиз ўликларни тирилтирурмиз ва улар тақдим қилган нарсаларни ва қолдирган асарларни ёзурмиз. Ҳар бир нарсанинг ҳисобини очиқ-ойдин имомда олиб қўйганмиз. ( Аллоҳ таоло ўлганлар, тирилишлари ва қилган амаллари учун жавоб беришларини, хабар бермоқда)"
+},
+{
+"transliteration": "Wadrib lahum masalan Ashaabal Qaryatih; iz jaaa'ahal mursaloon",
+"meaning": "Сен уларга Пайғамбарлар шаҳар аҳолисига келган пайтни мисол қилиб келтир. (Бу шаҳар қайси шаҳар экани, қайси Пайғамбарлар келгани ҳақида Қуръони Каримда ва саҳиҳ ҳадисларда очиқ-ойдин маълумотлар йўқ. Демак, бу оятни шу ҳолича қабул қилган маъқул)"
+},
+{
+"transliteration": "Iz arsalnaaa ilaihimusnaini fakazzaboohumaa fa'azzaznaa bisaalisin faqaalooo innaaa ilaikum mursaloon",
+"meaning": "Ўшанда Биз уларга иккитани юборган эдик, улар икковларини ёлғончига чиқардилар. Бас, Биз учинчи билан қувватладик. Шунда: «Албатта, биз сизларга юборилган Пайғамбарлармиз», дедилар"
+},
+{
+"transliteration": "Qaaloo maaa antum illaa basharum mislunaa wa maaa anzalar Rahmaanu min shai'in in antum illaa takziboon",
+"meaning": "Улар: «Сиз бизга ўхшаган башардан бошқа нарса эмассиз. Роҳман ҳеч нарса нозил қилгани йўқ. Сизлар фақат ёлғон сўзламоқдасиз, холос», дедилар"
+},
+{
+"transliteration": "Qaaloo Rabbunaa ya'lamu innaaa ilaikum lamursaloon",
+"meaning": "Улар: «Роббимиз билади. Албатта, биз сизларга юборилган Пайғамбарлармиз"
+},
+{
+"transliteration": "Wa maa 'alainaaa illal balaaghul mubeen",
+"meaning": "Бизнинг зиммамизда очиқ-ойдан етказишдан бошқа нарса йўқ», дедилар"
+},
+{
+"transliteration": "Qaaloo innaa tataiyarnaa bikum la'il-lam tantahoo lanar jumannakum wa la-yamassan nakum minnaa 'azaabun aleem",
+"meaning": "Улар: «Биз сизлардан бадгумон бўлдик. Агар тўхтамасангиз, албатта, сизни тошбўрон қиламиз ва сизга биздан аламли азоб етади», дедилар"
+},
+{
+"transliteration": "Qaaloo taaa'irukum ma'akum; a'in zukkirtum; bal antum qawmum musrifoon",
+"meaning": "Улар: «Бадгумонлигингиз ўзингиз билан. Сизга эслатма берилганигами?! Йўқ! Сиз ўзингиз исрофчи қавмсиз», дедилар"
+},
+{
+"transliteration": "Wa jaaa'a min aqsal madeenati rajuluny yas'aa qaala yaa qawmit tabi'ul mursaleen",
+"meaning": "Шаҳар четидан бир киши шошилиб келиб: «Эй қавмим, юборилган Пайғамбарларга эргашинг"
+},
+{
+"transliteration": "Ittabi'oo mal-laa yas'alukum ajranw-wa hum muhtadoon",
+"meaning": "Сиздан ажр-ҳақ сўрамайдиган, ўзлари ҳидоятда бўлган шахсларга эргашинг! (Бу Пайғамбарлар даъватлари учун сиздан ажр-ҳақ сўрамайдилар. Шунинг ўзи ҳам уларнинг ҳақлигига далилдир. Агар даъват туфайли бирор нарсага эришмоқ ниятлари бўлганида, сиздан, албатта, ажр-ҳақ сўрар эдилар)"
+},
+{
+"transliteration": "Wa maa liya laaa a'budul lazee fataranee wa ilaihi turja'oon",
+"meaning": "Менга нима бўлибдики, ўзимни яратган зотга ибодат қилмайин?! Унгагина қайтарилурсизлар"
+},
+{
+"transliteration": "A-attakhizu min dooniheee aalihatan iny-yuridnir Rahmaanu bidurril-laa tughni 'annee shafaa 'atuhum shai 'anw-wa laa yunqizoon",
+"meaning": "Мен уни қўйиб, бошқа илоҳлар тутайми?! Агар Роҳман менга бирор зарарни ирода қилса, уларнинг шафоати менга ҳеч фойда бермас ва улар мени қутқара олмаслар"
+},
+{
+"transliteration": "Inneee izal-lafee dalaa-lim-mubeen",
+"meaning": "Албатта, у тақдирда мен очиқ-ойдин адашувда бўламан"
+},
+{
+"transliteration": "Inneee aamantu bi Rabbikum fasma'oon",
+"meaning": "Албатта, мен Роббингизга иймон келтирдим. Бас, мени тинглангиз», деди. (Эшитиб, билиб қўйинг, мен сизнинг ва ўзимнинг Роббим бўлмиш Аллоҳга иймон келтирдим)"
+},
+{
+"transliteration": "Qeelad khulil Jannnah; qaala yaa laita qawmee ya'lamoon",
+"meaning": "«Жаннатга кир», дейилди. У: «Кошки қавмим билсалар эди"
+},
+{
+"transliteration": "Bimaa ghafara lee Rabbee wa ja'alanee minal mukrameen",
+"meaning": "Роббим мени мағфират этганини ва икром қилинганлардан қилганини», деди. (Иймони ва ихлоси туфайли Аллоҳ таоло ўз фазли ва карами ила у бандани жаннатга ҳукм қилди. У банда жаннатга кириб, нозу неъматларни ва иззат-икромни кўриши билан қавмини эслади. «Кошки қавмим билсалар эди. Роббим мени мағфират этганини ва икром қилинганлардан қилганини», деди»)"
+},
+{
+"transliteration": "Wa maaa anzalnaa 'alaa qawmihee mim ba'dihee min jundim minas-samaaa'i wa maa kunnaa munzileen",
+"meaning": "Биз унинг қавмига ундан кейин осмондан бирор лашкар туширмадик ва туширувчи эмас ҳам эдик"
+},
+{
+"transliteration": "In kaanat illaa saihatanw waahidatan fa-izaa hum khaamidoon",
+"meaning": "Фақат биргина қичқириқдан бошқа нарса бўлмади. Бирдан улар сўниб қолдилар"
+},
+{
+"transliteration": "Yaa hasratan 'alal 'ibaad; maa yaateehim mir Rasoolin illaa kaanoo bihee yastahzi 'oon",
+"meaning": "Бандаларга ҳасратлар бўлсин! Ҳар қачон уларга Пайғамбар келса, уни фақат истеҳзо қилар эдилар"
+},
+{
+"transliteration": "Alam yaraw kam ahlak naa qablahum minal qurooni annahum ilaihim laa yarji'oon",
+"meaning": "Ахир улар ўзларидан олдинги қанча асрларни ҳалок этганимизни ва, албатта, ўшалар уларга қайтмасликларини кўрмайдиларми"
+},
+{
+"transliteration": "Wa in kullul lammaa jamee'ul-ladainaa muhdaroon",
+"meaning": "Албатта, барчалари тўпланган ҳолларида ҳузуримизга ҳозир қилингайлар"
+},
+{
+"transliteration": "Wa Aayatul lahumul ardul maitatu ahyainaahaa wa akhrajnaa minhaa habban faminhu yaakuloon",
+"meaning": "Улар учун ўлик ер оят-белгидир. Биз уни тирилтирдик ва ундан дон чиқардик. Бас, ундан ерлар"
+},
+{
+"transliteration": "Wa ja'alnaa feehaa jannaatim min nakheelinw wa a'naabinw wa fajjarnaa feeha minal 'uyoon",
+"meaning": "Ва унда хурмо ва узум боғлари яратдик ҳамда ичидан булоқларни чиқардик"
+},
+{
+"transliteration": "Liyaakuloo min samarihee wa maa 'amilat-hu aideehim; afalaa yashkuroon",
+"meaning": "Унинг меваларидан ва ўз қўллари қилган нарсалардан ейишлари учун. Шукр қилмайдиларми"
+},
+{
+"transliteration": "Subhaanal lazee khalaqal azwaaja kullahaa mimmaa tumbitul ardu wa min anfusihim wa mimmaa laa ya'lamoon",
+"meaning": "Ер ўстирадиган нарсалардан, уларнинг ўзларидан ва улар билмайдиган нарсалардан, барчасидан жуфтларни яратган зот пок бўлди. (Ўсимлик дунёсидан саналувчи барча мавжудотлар жуфт қилиб яратилгани илмга яқинда маълум бўлди. Ҳозирги замон илмининг бу кашфиёти Қуръони Каримнинг ҳақиқий илоҳий китоб эканини яна бир бор тасдиқлади)"
+},
+{
+"transliteration": "Wa Aayatul lahumul lailu naslakhu minhun nahaara fa-izaa hum muzlimoon",
+"meaning": "Улар учун кечаси ҳам оят-белгидир. Биз уни кундуздан шилиб оламиз. Бас, улар бирдан зулматда қолгувчилардир. (Кечанинг кириш терини шилиб олишга ўхшатилмоқда. Тери аста-аста шилиб олинганидек, кундуз ҳам ундан ажратиб олинади)"
+},
+{
+"transliteration": "Wash-shamsu tajree limustaqarril lahaa; zaalika taqdeerul 'Azeezil Aleem",
+"meaning": "Қуёш ўз истиқрори учун жараён этар. Бу азизу ўта билгувчи зотнинг тақдир қилганидир. (Оятда қуёшнинг ўз истиқрори учун ажратилган маконда ва замонда жараён этиши–ҳаракатланиши ҳақидагина гап кетмоқда)"
+},
+{
+"transliteration": "Walqamara qaddarnaahu manaazila hattaa 'aada kal'ur joonil qadeem",
+"meaning": "Ойни эса, токи эски (хурмо) шингили (ҳолига) қайтгунга қадар манзилларини бичиб қўйганмиз. (Ой ҳам, қуёш ҳам думалоқ шаклдаги самовий жисмдир. Инсоннинг кўзига қуёш доим бир хил суратда кўринади. Лекин ой бир ой давомида йигирма саккиз шаклга киради. Аввал кичик ҳилол бўлиб кўринади. Кундан-кунга катталашиб, тўлин баркашга айланади. Кейин яна аста-секин ҳилол ҳолига қайтади. Чунки Аллоҳ таоло ой учун йигирма саккиз манзилни бичиб қўйган. Ҳар куни ҳар хил манзилдан чиқади, ҳар куни ҳар хил ҳажмда кўринади)"
+},
+{
+"transliteration": "Lash shamsu yambaghee lahaaa an tudrikal qamara wa lal lailu saabiqun nahaar; wa kullun fee falaki yasbahoon",
+"meaning": "На қуёшнинг ойга етиб олмоғи дуруст бўлар ва на кеча кундуздан ўзиб кетар. Ҳар бири фалакда сузиб юрар. (Ҳеч қачон қуёш ойга етиб олиб, бемаҳалда бош кўтариб қолиши мумкин эмас. Улардан ҳар бири Аллоҳ белгилаган вақтдагина чиқади. Бу, низом ҳатто дақиқаларигача аниқдир. Ундан кеч ҳам қолмайди, илгари ҳам кетмайди. Бу жараён дунё бунёд бўлганидан буён давом этиб келмоқда. Бирон марта бирон дақиқага ўзгарган эмас. Ушбу жараённи тақдир қилган зот ўликларни қайта тирилтиришга қодир эмасми)"
+},
+{
+"transliteration": "Wa Aayatul lahum annaa hamalnaa zurriyatahum fil fulkil mashhoon",
+"meaning": "Улар учун Биз уларнинг наслларини тўла кемада кўтарганимиз ҳам бир оят-белгидир"
+},
+{
+"transliteration": "Wa khalaqnaa lahum mim-mislihee maa yarkaboon",
+"meaning": "Ва Биз улар учун унга ўхшаш минадиган нарсаларни халқ қилдик"
+},
+{
+"transliteration": "Wa in nashaa nughriqhum falaa sareekha lahum wa laa hum yunqazoon",
+"meaning": "Агар хоҳласак, уларни ғарқ этурмиз. Бас, уларнинг ёрдамчиси бўлмас ва ҳам улар қутқазилмас"
+},
+{
+"transliteration": "Illaa rahmatam minnaa wa mataa'an ilaa heen",
+"meaning": "Магар Биздан бир раҳмат ва маълум муддатгача баҳраманд бўлиш бўлсагина. (Фақат Аллоҳнинг Ўзи раҳмат назарини солиб, қутқариб қолиши мумкин. Ёки маълум муддатгача дунёнинг матоҳидан баҳраманд қилиш учун омон қолдириши мумкин. Бўлмаса, ҳеч ким эсон қолмас. Бунинг мисоли ҳаётда тез-тез такрорланиб ҳам туради)"
+},
+{
+"transliteration": "Wa izaa qeela lahumuttaqoo maa baina aideekum wa maa khalfakum la'allakum turhamoon",
+"meaning": "Уларга: «Олдингиздаги нарсадан ва ортингиздаги нарсадан қўрқинг. Шояд раҳм қилинсангиз», дейилса"
+},
+{
+"transliteration": "Wa maa taateehim min aayatim min ayataati Rabbihim illaa kaanoo 'anhaa mu'rideen",
+"meaning": "Ва уларга Роббилари оятларидан бир оят келганида, фақат ундан юз ўгиргувчи бўлурлар"
+},
+{
+"transliteration": "Wa izaa qeela lahum anfiqoo mimmaa razaqakumul laahu qaalal lazeena kafaroo lillazeena aamanooo anut'imu mal-law yashaaa'ul laahu at'amahooo in antum illaa fee dalaalim mubeen",
+"meaning": "Уларга: «Аллоҳ сизга ризқ қилиб берган нарсадан инфоқ қилинглар», дейилганда, куфр келтирганлар иймон келтирганларга: «Аллоҳ хоҳласа, ўзи таом берадиган кимсани биз таомлантирамизми?! Сиз очиқ-ойдин залолатдан бошқа нарсада эмассиз», дерлар. (Сиз Аллоҳ ҳаммага ризқ беради, деган залолатли эътиқоддасизлар, мана, биздан баъзи бир одамларга таом беришимизни сўраб туришингиз бунинг далили, демоқчилар. Аслида эса, уларнинг тасаввурлари, гаплари айни залолатдир. Ҳеч қачон, ҳеч қандай инсон ўзига ҳам, бошқага ҳам ризқ топиб бера олмайди. Аллоҳ таоло бировнинг ризқини кенг, бировнинг ризқини тор қилиб қўяди. Ҳаммаси бандаларни синаш учундир. Ҳаммага ризқ берувчи, боқувчи Аллоҳ таолонинг ягона Ўзидир. Мен бировга ризқ беряпман, таомлантиряпман, боқяпман, деган одам кофир бўлади, очиқ-ойдин залолатга кетади)"
+},
+{
+"transliteration": "Wa yaqooloona mataa haazal wa'du in kuntum saadiqeen",
+"meaning": "Улар: «Агар ростгўй бўлсангиз, бу ваъда қачон бўлур?» дерлар"
+},
+{
+"transliteration": "Maa yanzuroona illaa saihatanw waahidatan taa khuzuhum wa hum yakhissimoon",
+"meaning": "Улар фақат талашиб-тортишиб турганларида ўзларини бирдан оладиган биргина қичқириқдан бошқа нарсани кутаётганлари йўқ"
+},
+{
+"transliteration": "Falaa yastatee'oona taw siyatanw-wa laaa ilaaa ahlihim yarji'oon",
+"meaning": "Улар на васият қилишга қодир бўларлар ва на ўз аҳлларига қайтарлар"
+},
+{
+"transliteration": "Wa nufikha fis-soori faizaa hum minal ajdaasi ilaa Rabbihim yansiloon",
+"meaning": "Ва сурга пуфланди. Бас, улар бирдан Роббилари томон қабрлардан шошилиб чиқурлар"
+},
+{
+"transliteration": "Qaaloo yaa wailanaa mam ba'asanaa mim marqadinaa; haaza maa wa'adar Rahmanu wa sadaqal mursaloon",
+"meaning": "Улар: «Воҳ, шўримиз қурисин! Бизни ётган жойимиздан ким қўзғотди?! Бу Роҳман ваъда қилган ва юборилган Пайғамбарлар тасдиқлаган нарса-ку?!» дерлар"
+},
+{
+"transliteration": "In kaanat illaa saihatanw waahidatan fa-izaa hum jamee'ul ladainaa muhdaroon",
+"meaning": "Фақат биргина қичқириқдан бошқа нарса бўлгани йўқ. Бас, улар бирдан тўпланиб, ҳузуримизда ҳозир қилингандирлар"
+},
+{
+"transliteration": "Fal-Yawma laa tuzlamu nafsun shai'anw-wa laa tujzawna illaa maa kuntum ta'maloon",
+"meaning": "Бугунги кунда бирор жонга ҳеч бир зулм қилинмас. Қилиб ўтган амалларингиздан бошқасига жазо ҳам олмассиз"
+},
+{
+"transliteration": "Inna Ashaabal jannatil Yawma fee shughulin faakihoon",
+"meaning": "Албатта, жаннат эгалари у кунда завқланувчилик ила машғуллар. ( Нима уларга завқ, шодлик, хурсандчилик берса, ҳаммаси у ерда муҳайёдир)"
+},
+{
+"transliteration": "Hum wa azwaajuhum fee zilaalin 'alal araaa'iki muttaki'oon",
+"meaning": "Улар ва уларнинг жуфтлари сояларда сўриларда ёнбошлаб ётурлар"
+},
+{
+"transliteration": "Lahum feehaa faakiha tunw-wa lahum maa yadda'oon",
+"meaning": "Улар учун у ерда мевалар бордир. Улар учун у ерда истаган нарсалар бордир. (Аҳли жаннатлар нимани истасалар, жаннатда ўша нарса бордир. Кўнгиллари исташи билан олдиларида муҳайё бўлади)"
+},
+{
+"transliteration": "Salaamun qawlam mir Rabbir Raheem",
+"meaning": "Раҳим бўлган Роббдан «Салом» сўзи бордир. (Шунча нозу неъмат, роҳат-фароғат, шавқу завқнинг устига ўзлари учун ниҳоятда раҳмли бўлган зот Роббилари Аллоҳ таоло томонидан «Салом» ҳам келади)"
+},
+{
+"transliteration": "Wamtaazul Yawma ayyuhal mujrimoon",
+"meaning": "Эй жиноятчилар! Бугунги кунда сиз ажралингиз"
+},
+{
+"transliteration": "Alam a'had ilaikum yaa Baneee Aadama al-laa ta'budush Shaitaana innahoo lakum 'aduwwum mubeen",
+"meaning": "Мен сизларга: «Эй одам болалари, шайтонга ибодат қилманг, албатта, у сизга очиқ-ойдин душмандир"
+},
+{
+"transliteration": "Wa ani'budoonee; haazaa Siraatum Mustaqeem",
+"meaning": "Ва Менга ибодат қилинг, мана шу тўғри йўлдир», деб амр қилмаган эдимми"
+},
+{
+"transliteration": "Wa laqad adalla minkum jibillan kaseeraa; afalam takoonoo ta'qiloon",
+"meaning": "Батаҳқиқ, у сизлардан кўпчилик авлодни адаштирди. Ақл юритувчи бўлмаган эдингизми?! (Шайтон сизлардан кўп авлодларни тўғри йўлдан адаштирди, сиз ақл юритмадингизми? У юр деса, орқасидан кетавердингизми)"
+},
+{
+"transliteration": "Haazihee Jahannamul latee kuntum too'adoon",
+"meaning": "Мана бу сизга ваъда қилинган жаҳаннамдир"
+},
+{
+"transliteration": "Islawhal Yawma bimaa kuntum takfuroon",
+"meaning": "Куфр келтириб ўтганингиз туфайли бугунги кунда унга киринг"
+},
+{
+"transliteration": "Al-Yawma nakhtimu 'alaaa afwaahihim wa tukallimunaaa aideehim wa tashhadu arjuluhum bimaa kaanoo yaksiboon",
+"meaning": "Бугунги кунда уларнинг оғизларига муҳр урамиз. Нима касб қилганларини Бизга қўллари сўзлар ва оёқлари гувоҳлик берур. (Жиноятчиларнинг оғизлари муҳрлаб қўйилади, бошқа аъзолари шоҳидлик бера бошлайди. Қўли гапиради, оёғи гувоҳлик беради)"
+},
+{
+"transliteration": "Wa law nashaaa'u lata masna 'alaaa aiyunihim fasta baqus-siraata fa-annaa yubsiroon",
+"meaning": "Агар хоҳласак, кўзларини теп-текис қилиб қўюрмиз. Бас, улар йўлга шошилурлар. Аммо қандай ҳам кўрсинлар"
+},
+{
+"transliteration": "Wa law nashaaa'u lamasakhnaahum 'alaa makaanatihim famas-tataa'oo mudiyyanw-wa laa yarji'oon",
+"meaning": "Агар хоҳласак, уларни жойларида қотириб қўюрмиз. Бас, олдинги юришга ҳам қодир бўлмаслар, ортга ҳам қайта олмаслар"
+},
+{
+"transliteration": "Wa man nu 'ammirhu nunakkishu fil-khalq; afalaa ya'qiloon",
+"meaning": "Кимнинг умрини узоқ қилсак, уни хилқатида ночор қилиб қўюрмиз. Ахир ақл ишлатиб кўрмайдиларми?! (Иймонга келиб, ибодат билан ўтган мўминлар қариганлари сари роҳатлари кўпайиб боради. Ҳаётда қолишни савоб ишлаш учун фурсат деб хурсанд бўладилар. Жаннатга ва Аллоҳнинг розилигига етишиш умидида ўлимни хурсанд бўлиб кутиб оладилар. Кофирлар эса, ақлларини ишлатмаганлари учун бу масалада катта қийинчиликда қоладилар)"
+},
+{
+"transliteration": "Wa maa 'allamnaahush shi'ra wa maa yambaghee lah; in huwa illaa zikrunw-wa Qur-aanum mubeen",
+"meaning": "Биз унга шеърни таълим берганимиз йўқ. Ва бу унинг учун тўғри ҳам келмайди. У зикр ва очиқ-ойдин Қуръондан ўзга нарса эмас"
+},
+{
+"transliteration": "Liyunzira man kaana haiyanw-wa yahiqqal qawlu 'alal-kaafireen",
+"meaning": "Тирик бўлган шахсларни огоҳлантириш ва кофирларга (азоб) сўзини ҳақ қилиши учундир"
+},
+{
+"transliteration": "Awalam yaraw annaa khalaqnaa lahum mimmaa 'amilat aideenaaa an'aaman fahum lahaa maalikoon",
+"meaning": "Ахир Биз улар учун Ўз қўлларимиз—ла қилган нарсалардан чорваларни яратиб қўйганимизни кўрмайдиларми?! Бас, улар ўшаларга молик–эгадирлар-ку"
+},
+{
+"transliteration": "Wa zallalnaahaa lahum faminhaa rakoobuhum wa minhaa yaakuloon",
+"meaning": "Биз уларга ўша(ҳайвон)ларни бўйинсундириб қўйдик. Бас, улардан маркаблари бор ва улардан ерлар"
+},
+{
+"transliteration": "Wa lahum feehaa manaa fi'u wa mashaarib; afalaa yashkuroon",
+"meaning": "Улар учун ўшаларда манфаатлар ва ичкиликлар бор. Ахир шукр қилмайдиларми"
+},
+{
+"transliteration": "Wattakhazoo min doonil laahi aalihatal la'allahum yunsaroon",
+"meaning": "Улар Аллоҳдан ўзга илоҳлар тутдилар. Гўёки улардан ёрдам берилар эмиш"
+},
+{
+"transliteration": "Laa yastatee'oona nasrahum wa hum lahum jundum muhdaroon",
+"meaning": "Уларнинг ёрдамига у(худо)лари қодир бўлмаслар. Улар эса, ўша(худо)лари учун ҳозир қилинган аскардирлар. (Мушрикларнинг «худолари» уларга ёрдам беришга қодир бўла олмайдилар. Лекин улар ўша «худолари» учун жон фидо қилишга тайёр турган аскарлардир. Улар учун турли хизматлар адо этадилар. Сохта худоларини ҳимоя қилиш учун ўзларини ўтга-чўққа урадилар. Булар қандай худолар бўлди?! Булар қандай бандалар бўлди? Бундай худолик ва бандалик қайси мантиққа тўғри келади)"
+},
+{
+"transliteration": "Falaa yahzunka qawluhum; innaa na'lamu maa yusirroona wa maa yu'linoon",
+"meaning": "Уларнинг гапи сени хафа қилмасин. Албатта, Биз нимани сир тутсалар ва нимани ошкор қилсалар, билурмиз"
+},
+{
+"transliteration": "Awalam yaral insaanu annaa khalaqnaahu min nutfatin fa-izaa huwa khaseemum mubeen",
+"meaning": "Инсон Биз уни нутфадан яратганимизни билмасми?! Энди эса, у очиқ-ойдин хусуматчи бўлиб турибди"
+},
+{
+"transliteration": "Wa daraba lanaa maslanw-wa nasiya khalqahoo qaala mai-yuhyil'izaama wa hiya rameem",
+"meaning": "У Бизга мисол келтирди ва ўз яратилишини унутди. «Суякларни ким тирилтиради? Ҳолбуки, улар титилиб кетган-ку?!» деди"
+},
+{
+"transliteration": "Qul yuh yeehal lazeee ansha ahaaa awwala marrah; wa Huwa bikulli khalqin 'Aleem",
+"meaning": "Сен: «Уларни илк марта йўқдан бор қилган зот тирилтирур ва у ҳар бир яратилган нарсани яхши билгувчидир», деб айт"
+},
+{
+"transliteration": "Allazee ja'ala lakum minash shajaril akhdari naaran fa-izaaa antum minhu tooqidoon",
+"meaning": "У зот сизларга яшил дарахтдан олов қилиб бергандир. Энди эса, сиз ундан олов ёқмоқдасиз. (У зот шундай қудратли зотки, баъзи нарсаларни ўзига қарама-қарши томондан ҳам чиқараверади. Мисол учун, ям-яшил дарахтни олайлик. У ҳўл бўлади. Таркибида сув бор. Сув эса, оловни ўчиради. Аммо Аллоҳ таоло оловга терс бўлмиш ҳўл дарахтни бир-бирига ишқаса, ўт чиқарадиган ҳолга келтириб қўйгандир. Оловга ёқилғини ҳам ўша дарахтнинг ўзидан қилиб қўйгандир. Бу улкан бир мўъжизага одамлар эътибор бермайдилар)"
+},
+{
+"transliteration": "Awa laisal lazee khalaqas samaawaati wal arda biqaadirin 'alaaa ai-yakhluqa mislahum; balaa wa Huwal Khallaaqul 'Aleem",
+"meaning": "Осмонлару ерни яратган зот уларга ўхшашни яратишга қодир эмасми?! Йўқ! У ўта яратгувчи, ўта билгувчи зотдир"
+},
+{
+"transliteration": "Innamaa amruhooo izaaa araada shai'an ai-yaqoola lahoo kun fa-yakoon",
+"meaning": "Қачон бирон нарсани ирода қилса, Унинг иши «Бўл» демоқликдир, холос. Бас, у нарса бўлур"
+},
+{
+"transliteration": "Fa Subhaanal lazee biyadihee malakootu kulli shai-inw-wa ilaihi turja'oon",
+"meaning": "Бас, барча нарсанинг том эгалиги қўлида бўлган зот покдир. Унгагина қайтарилурсизлар. (Гап шундай экан, демак дунёдаги барча нарсаларнинг тўла эгалиги ва тасарруфи қўлида бўлган Аллоҳ таоло покдир. Барча айб ва нуқсонлардан, жумладан, кофир ва мушриклар, ўлганларни қайта тирилтира олмайди, деб тақаётган нуқсондан ҳам покдир)"
+}
+],
+"ayetel_kursi": [
+{
+"transliteration": "Allahu laaa ilaaha illaa Huwal Haiyul Qaiyoom; laa taakhuzuhoo sinatunw wa laa nawm; lahoo maa fissamaawaati wa maa fil ard; man zal lazee yashfa'u indahooo illaa bi-iznih; ya'lamu maa baina aydeehim wa mww khalfahum wa laa yuheetoona bishai'im min 'ilmihee illaa bimaa shaaa'; wasi'a Kursiyyuhus samaawaati wal arda wa laa ya'ooduho hifzuhumaa; wa Huwal Aliyyul 'Azeem",
+"meaning": "Аллоҳ Ундан ўзга илоҳ йўқ зотдир. У тирик ва қаййумдир. Уни мудроқ ҳам, уйқу ҳам олмас. Осмонлару ердаги нарсалар Уникидир. Унинг ҳузурида Ўзининг изнисиз ҳеч ким шафоат қила олмас. У уларнинг олдиларидаги нарсани ҳам, ортларидаги нарсани ҳам билур. Унинг илмидан ҳеч нарсани иҳота қила олмаслар, магар Ўзи хоҳлаганини, халос. Унинг курсиси осмонлару ерни қамраган. Уларни муҳофаза қилиш Уни чарчатмас. Ва У Олий ва Азим зотдир. (Имом Муслим ва Имом Аҳмад Убай ибн Каъб розийаллоҳу анҳудан ривоят қилган ҳадисда, Аллоҳдаги китобидаги энг улуғ оят Курси ояти эканлиги таъкидланган. Имом Насаий Абу Умомадан ривоят қилган ҳадисда Пайғамбаримиз алайҳиссалом: «Ким ҳар фарз намоздан кейин «Оятул Курсий»ни ўқиса, унинг жаннатга киришини фақат ўлим тўсиб туради, холос», деганлар. Яъни, ўлмагани учун жаннатга кирмайди, агар вафот этса, уни жаннатдан тўсадиган ҳеч нарса қолмайди, дегани)"
+}
+],
+"nazar": [
+{
+"transliteration": "Wa iny-yakaadul lazeena kafaroo la-yuzliqoonaka biabsaarihim lammaa saml'uz-Zikra wa yaqooloona innahoo lamajnoon",
+"meaning": "Ва кофирлар зикрни эшитаётганларида сени кўзлари билан тойдирмоқчи бўлдилар ва, албатта, у жиннидур, дерлар"
+},
+{
+"transliteration": "Wa maa huwa illaa zikrul lil'aalameen",
+"meaning": "Ҳолбуки, у бутун одамларга эслатмадан ўзга нарса эмас"
+}
+],
+"sinav": [
+{
+"transliteration": "Qaala Rabbish rah lee sadree",
+"meaning": "У: «Эй Роббим, менинг қалбимни кенг қил"
+},
+{
+"transliteration": "Wa yassir leee amree",
+"meaning": "Менинг ишимни осон қил"
+},
+{
+"transliteration": "Wahlul 'uqdatam milli saanee",
+"meaning": "Тилимдаги тугунни ечгин"
+},
+{
+"transliteration": "Yafqahoo qawlee",
+"meaning": "Сўзимни англасинлар"
+}
+],
+"hastalik": [
+{
+"transliteration": "Wa Ayyooba iz naadaa Rabbahooo annee massaniyad durru wa Anta arhamur raahimeen",
+"meaning": "Ва Айюбнинг ўз Роббига нидо қилиб: «Албатта, мени зарар тутди. Сенинг Ўзинг раҳмлиларнинг раҳмлигисан!» деганини эсла. (Айюб алайҳиссаломга жуда катта зарар етгани маълум. Лекин ўша зарарнинг айнан номини Қуръони Карим аниқ айтмайди. Ушбу оятда ҳам Айюбнинг алайҳиссалом Аллоҳга ёлбориб нидо қилаётганлари келяпти, холос)"
+}
+],
+"yolculuk": [
+{
+"transliteration": "Litastawoo 'alaa zuhoorihee summa tazkuroo ni'mata Rabbikum izastawaitum 'alaihi wa taqooloo Subhaanal lazee sakhkhara lana haaza wa maa kunnaa lahoo muqrineen",
+"meaning": "Токи сиз уларнинг устига ўрнашгайсизлар, сўнгра уларнинг устига ўрнашиб олгач, Роббингиз неъматини эслаб: «Бизга буни бўйсундирган зот покдир. Биз бунга қодир эмас эдик"
+},
+{
+"transliteration": "Wa innaaa ilaa Rabbinaa lamunqaliboon",
+"meaning": "Ва, албатта, Биз Роббимизга қайтгувчилардирмиз», дегайсиз. (Инсон маркабга минганда аллақандай бир кўтаринкилик, ғурур ва манманлик пайдо бўлганини сезади. Ана шунда унга маркаб миниш имконини берган зотни эсласа ва шу оятдаги дуони ўқиса, ҳамма нарса ўрнига тушади. Имом Муслим ривоят қилган ҳадисда қуйидагилар айтилади: «Расулуллоҳ (с. а. в.) қачон сафарга чиқиб уловга минсалар, уч марта «Аллоҳ акбар», деб такбир айтар ва қуйидагиларни ўқир эдилар: «Бизга буни бўйсундирган зот покдир. Биз бунга қодир эмас эдик. Ва, албатта, биз Роббимизга қайтгувчилардирмиз». Ё Аллоҳ! Биз сендан бу сафаримизда яхшилик ва тақвони, ўзинг рози бўладиган амалларни сўраймиз. Ё Аллоҳ! Ўзинг бизга бу сафаримизни осон қилгин. Унинг узоғини яқин қилгин. Ё Аллоҳ! Сенинг ўзинг сафардаги соҳибсан. Аҳлиаёлдаги халифасан. Ё Аллоҳ! Мен сендан сафар қийинчиликларидан, турли ёмонликлардан, молу мулк ва аҳлиаёлнинг ёмонликка юз тутишидан паноҳ сўрайман»"
+}
+],
+"rabbi_cal": [
+{
+"transliteration": "Rabbij 'alnee muqeemas Salaati wa min zurriyyatee Rabbanaa wa taqabbal du'aaa",
+"meaning": "Эй Роббим, мени ва зурриётларимни намозни тўкис адо этадиганлардан қилгин. Эй Роббимиз, дуони қабул этгин"
+}
+]
+}

@@ -310,6 +310,7 @@
 "Satın Alımı Geri Yükle": "خریداری بحال کریں",
 "Ödeme Google Play üzerinden yapılır.": "ادائیگی گوگل پلے کے ذریعے ہوتی ہے۔",
 "Hakkında": "تعارف",
+"Sürüm {0}": "ورژن 0.4.0",
 "Namaz vakitleri": "اوقاتِ نماز",
 "Namaz rehberi": "نماز رہنما",
 "Rehber bir öğrenme ve eşlik aracıdır; cemaat imamının yerine geçmez. Namaz akışları, niyetler ve okunuşlar uygulamanın imamı tarafından hazırlanıp kontrol edilmiştir.": "رہنما سیکھنے اور ساتھ دینے کا ذریعہ ہے؛ یہ جماعت کے امام کی جگہ نہیں لیتا۔ نماز کا طریقہ، نیتیں اور قراءت ایپ کے امام نے تیار کر کے جانچی ہیں۔",
@@ -443,6 +444,5 @@
 "Elhamdülillah": "الحمد للہ",
 "Lâ ilâhe illallah": "لا الٰہ الا اللہ",
 "Estağfirullah": "استغفر اللہ",
-"Salavat": "درود شریف",
-"Sürüm {0}": "ورژن {0}"
+"Salavat": "درود شریف"
 }

@@ -5,10 +5,14 @@ import 'package:flutter/services.dart' show rootBundle;
 
 /// Uygulama dilleri. Kaynak metinler Türkçedir; diğer diller
 /// content/i18n/(kod).json içinde "Türkçe metin" → "çeviri" olarak durur.
-enum AppLang { tr, en, ar, id, ms, ur, bn, de, fr, ru }
+enum AppLang { tr, en, ar, id, ms, ur, bn, uz, uzCyrl, de, fr, ru }
 
 extension AppLangX on AppLang {
-  String get code => name;
+  /// Dosya adlarında kullanılan kod (uz_Cyrl = Özbekçe Kiril).
+  String get code => this == AppLang.uzCyrl ? 'uz_Cyrl' : name;
+
+  /// Niyet seslerinin dil kodu (Özbekçenin iki yazısı aynı sesi kullanır).
+  String get voiceCode => this == AppLang.uzCyrl ? 'uz' : name;
 
   /// Dil seçicide görünen ad (kendi dilinde).
   String get nativeName => switch (this) {
@@ -19,6 +23,8 @@ extension AppLangX on AppLang {
     AppLang.ms => 'Bahasa Melayu',
     AppLang.ur => 'اردو',
     AppLang.bn => 'বাংলা',
+    AppLang.uz => 'Oʻzbekcha (lotin)',
+    AppLang.uzCyrl => 'Ўзбекча (кирилл)',
     AppLang.de => 'Deutsch',
     AppLang.fr => 'Français',
     AppLang.ru => 'Русский',
@@ -26,19 +32,28 @@ extension AppLangX on AppLang {
 
   bool get rtl => this == AppLang.ar || this == AppLang.ur;
 
-  Locale get locale => Locale(code);
+  Locale get locale => this == AppLang.uzCyrl
+      ? const Locale.fromSubtags(languageCode: 'uz', scriptCode: 'Cyrl')
+      : Locale(name);
+
+  /// Telefonun konuşma motoru için dil kodu.
+  String get ttsCode => voiceCode;
 
   /// Bu dilde niyet için hocanın (yapay zekâyla üretilmiş) sesi var mı?
   bool get hasNiyetVoice => this != AppLang.bn;
 }
 
 AppLang langFromCode(String? code) =>
-    AppLang.values.asNameMap()[code] ?? AppLang.tr;
+    AppLang.values.where((l) => l.code == code).firstOrNull ?? AppLang.tr;
 
 /// Telefonun dili destekleniyorsa o, değilse İngilizce (Türkçe telefonda Türkçe).
 AppLang deviceLang() {
-  final code = PlatformDispatcher.instance.locale.languageCode;
+  final loc = PlatformDispatcher.instance.locale;
+  final code = loc.languageCode;
   if (code == 'in') return AppLang.id; // eski Endonezce kodu
+  if (code == 'uz') {
+    return loc.scriptCode == 'Cyrl' ? AppLang.uzCyrl : AppLang.uz;
+  }
   return AppLang.values.asNameMap()[code] ?? AppLang.en;
 }
 

@@ -310,6 +310,7 @@
 "Satın Alımı Geri Yükle": "Restore Purchase",
 "Ödeme Google Play üzerinden yapılır.": "Payment is made through Google Play.",
 "Hakkında": "About",
+"Sürüm {0}": "Version 0.4.0",
 "Namaz vakitleri": "Prayer times",
 "Namaz rehberi": "Prayer guide",
 "Rehber bir öğrenme ve eşlik aracıdır; cemaat imamının yerine geçmez. Namaz akışları, niyetler ve okunuşlar uygulamanın imamı tarafından hazırlanıp kontrol edilmiştir.": "The guide is a tool for learning and accompaniment; it does not replace a congregational imam. The prayer flows, intentions and recitations were prepared and checked by the app's imam.",
@@ -443,6 +444,5 @@
 "Elhamdülillah": "Alhamdulillah",
 "Lâ ilâhe illallah": "La ilaha illallah",
 "Estağfirullah": "Astaghfirullah",
-"Salavat": "Salawat",
-"Sürüm {0}": "Version {0}"
+"Salavat": "Salawat"
 }

@@ -310,6 +310,7 @@
 "Satın Alımı Geri Yükle": "ক্রয় পুনরুদ্ধার",
 "Ödeme Google Play üzerinden yapılır.": "পেমেন্ট গুগল প্লের মাধ্যমে হয়।",
 "Hakkında": "সম্পর্কে",
+"Sürüm {0}": "সংস্করণ 0.4.0",
 "Namaz vakitleri": "নামাজের সময়",
 "Namaz rehberi": "নামাজ গাইড",
 "Rehber bir öğrenme ve eşlik aracıdır; cemaat imamının yerine geçmez. Namaz akışları, niyetler ve okunuşlar uygulamanın imamı tarafından hazırlanıp kontrol edilmiştir.": "গাইডটি শেখা ও সঙ্গ দেওয়ার একটি মাধ্যম; এটি জামাতের ইমামের বিকল্প নয়। নামাজের ধাপ, নিয়ত ও তিলাওয়াত অ্যাপের ইমাম তৈরি ও যাচাই করেছেন।",
@@ -443,6 +444,5 @@
 "Elhamdülillah": "আলহামদুলিল্লাহ",
 "Lâ ilâhe illallah": "লা ইলাহা ইল্লাল্লাহ",
 "Estağfirullah": "আস্তাগফিরুল্লাহ",
-"Salavat": "দরুদ শরিফ",
-"Sürüm {0}": "সংস্করণ {0}"
+"Salavat": "দরুদ শরিফ"
 }

@@ -1,0 +1,440 @@
+{
+"subhaneke": [
+{
+"transliteration": "Subhanakallahumma wa bihamdika, wa tabarakasmuka, wa ta'ala jadduka, wa la ilaha ghairuk.",
+"meaning": "Allohim! Sen barcha nuqsonlardan poksan, Senga hamd boʻlsin. Isming muborakdir, ulugʻliging oliydir, Sendan oʻzga iloh yoʻqdir."
+}
+],
+"tahiyyat": [
+{
+"transliteration": "At-tahiyyatu lillahi was-salawatu wat-tayyibat. As-salamu 'alaika ayyuhan-nabiyyu wa rahmatullahi wa barakatuh. As-salamu 'alaina wa 'ala 'ibadillahis-salihin. Ash-hadu an la ilaha illallah, wa ash-hadu anna Muhammadan 'abduhu wa rasuluh.",
+"meaning": "Barcha tahiyyotlar, namozlar va pok amallar Alloh uchundir. Ey Nabiy, Sizga salom, Allohning rahmati va barakotlari boʻlsin. Bizga va Allohning solih bandalariga salom boʻlsin. Guvohlik beramanki, Allohdan oʻzga iloh yoʻq va guvohlik beramanki, Muhammad Uning bandasi va rasulidir."
+}
+],
+"salli": [
+{
+"transliteration": "Allahumma salli 'ala Muhammadin wa 'ala ali Muhammad, kama sallaita 'ala Ibrahima wa 'ala ali Ibrahim, innaka Hamidun Majid.",
+"meaning": "Allohim! Ibrohimga va Ibrohimning oilasiga rahmat yogʻdirganingdek, Muhammadga va Muhammadning oilasiga ham rahmat yogʻdirgin. Albatta, Sen maqtovga loyiq va ulugʻsen."
+}
+],
+"barik": [
+{
+"transliteration": "Allahumma barik 'ala Muhammadin wa 'ala ali Muhammad, kama barakta 'ala Ibrahima wa 'ala ali Ibrahim, innaka Hamidun Majid.",
+"meaning": "Allohim! Ibrohimga va Ibrohimning oilasiga baraka berganingdek, Muhammadga va Muhammadning oilasiga ham baraka bergin. Albatta, Sen maqtovga loyiq va ulugʻsen."
+}
+],
+"rabbena_atina": [
+{
+"transliteration": "Wa minhum mai yaqoolu rabbanaaa aatina fid dunyaa hasanatawn wa fil aakhirati hasanatanw wa qinaa azaaban Naar",
+"meaning": "Va ulardan baʼzilari: «Robbimiz, bizga bu dunyoda ham yaxshilikni, oxiratda ham yaxshilikni bergin va bizni doʻzax olovi azobidan saqlagin», deydi"
+}
+],
+"rabbenagfirli": [
+{
+"transliteration": "Rabbanagh fir lee wa liwaalidaiya wa lilmu'mineena Yawma yaqoomul hisaab",
+"meaning": "Ey Robbimiz, meni, ota-onamni va moʻminlarni hisob qilinadigan kuni magʻfirat aylagin»"
+}
+],
+"kunut1": [
+{
+"transliteration": "Allahumma inna nasta'inuka wa nastaghfiruka wa nastahdik, wa nu'minu bika wa natubu ilaik, wa natawakkalu 'alaika wa nuthni 'alaikal-khaira kullahu nashkuruk, wa la nakfuruka wa nakhla'u wa natruku man yafjuruk.",
+"meaning": "Allohim! Biz Sendan yordam, magʻfirat va hidoyat soʻraymiz. Senga iymon keltiramiz va Senga tavba qilamiz. Senga tavakkal qilamiz va Seni barcha yaxshiliklar bilan maqtaymiz; Senga shukr qilamiz, noshukrlik qilmaymiz. Senga osiy boʻlganni tark etamiz."
+}
+],
+"kunut2": [
+{
+"transliteration": "Allahumma iyyaka na'budu wa laka nusalli wa nasjudu wa ilaika nas'a wa nahfidu, narju rahmataka wa nakhsha 'adhabaka, inna 'adhabaka bil-kuffari mulhiq.",
+"meaning": "Allohim! Faqat Senga ibodat qilamiz, Sen uchun namoz oʻqib sajda qilamiz, Senga intilamiz va shoshilamiz. Rahmatingdan umidvormiz, azobingdan qoʻrqamiz. Albatta, Sening azobing kofirlarga yetuvchidir."
+}
+],
+"yasin": [
+{
+"transliteration": "Yaa-Seeen",
+"meaning": "Yasin"
+},
+{
+"transliteration": "Wal-Qur-aanil-Hakeem",
+"meaning": "Qurʼoni Hakim ila qasam"
+},
+{
+"transliteration": "Innaka laminal mursaleen",
+"meaning": "Albatta, sen Paygʻambarlardandirsan"
+},
+{
+"transliteration": "Alaa Siraatim Mustaqeem",
+"meaning": "Siroti mustaqiymdasan"
+},
+{
+"transliteration": "Tanzeelal 'Azeezir Raheem",
+"meaning": "Bu Azizu Rahimning nozil qilganidir"
+},
+{
+"transliteration": "Litunzira qawmam maaa unzira aabaaa'uhum fahum ghaafiloon",
+"meaning": "Ota-bobolari ogohlantirilmagan, oʻzlari esa, gʻofil boʻlgan qavmlarni ogohlantirishing uchun"
+},
+{
+"transliteration": "Laqad haqqal qawlu 'alaaa aksarihim fahum laa yu'minoon",
+"meaning": "Batahqiq, ularning koʻplariga (azob) soʻz haq boʻldi. Bas, ular iymon keltirmaslar"
+},
+{
+"transliteration": "Innaa ja'alnaa feee a'naaqihim aghlaalan fahiya ilal azqaani fahum muqmahoon",
+"meaning": "Biz ularning boʻyinlariga kishanlar soldik. Ular iyaklarigacha yetadi. Bas, ular koʻzlari yumuq, osmonga qarab gʻoʻdayib qoldilar. (Gʻofilliklari sababli azob soʻzi haq boʻlgan kofirlarning holi ham xuddi shunday, ularning iymonga kelishiga umid yoʻq)"
+},
+{
+"transliteration": "Wa ja'alnaa mim baini aydeehim saddanw-wa min khalfihim saddan fa aghshai naahum fahum laa yubsiroon",
+"meaning": "Va Biz ularning oldilaridan ham toʻsiq qildik, orqalaridan ham toʻsiq qildik, koʻzlariga parda tortdik. Bas, ular koʻrmaslar. ( Boʻyniga qoʻlini qoʻshib, kishanlangan, koʻzi yumuq holda osmonga qaratib, gʻoʻdaytirib qoʻyilgan odamning biror narsani koʻrmasligi uchun oldidan ham, ortidan ham toʻsiq qoʻyilgan. Kamiga, yana koʻziga ham parda qoʻyilgan. Shunday holatdagi odamning biror narsani koʻra olishiga umid boʻlmaganidek, haligi kofirlarning ham iymonga kelishidan umid yoʻq)"
+},
+{
+"transliteration": "Wa sawaaa'un 'alaihim 'a-anzartahum am lam tunzirhum laa yu'minoon",
+"meaning": "Ularni ogohlantirsang ham, ogohlantirmasang ham, ular uchun baribir, iymonga kelmaslar"
+},
+{
+"transliteration": "Innamaa tunziru manit taba 'az-Zikra wa khashiyar Rahmaana bilghaib, fabashshirhu bimaghfiratinw-wa ajrin kareem",
+"meaning": "Sen esa, faqat zikr-eslatmaga ergashgan va Rohmandan gʻoyibona qoʻrqqan kimsani ogohlantirasan. Bas, unga magʻfirat va goʻzal ajrning xushxabarini ber"
+},
+{
+"transliteration": "Innaa Nahnu nuhyil mawtaa wa naktubu maa qaddamoo wa aasaarahum; wa kulla shai'in ahsainaahu feee Imaamim Mubeen",
+"meaning": "Albatta, Biz, Oʻzimiz oʻliklarni tiriltirurmiz va ular taqdim qilgan narsalarni va qoldirgan asarlarni yozurmiz. Har bir narsaning hisobini ochiq-oydin imomda olib qoʻyganmiz. ( Alloh taolo oʻlganlar, tirilishlari va qilgan amallari uchun javob berishlarini, xabar bermoqda)"
+},
+{
+"transliteration": "Wadrib lahum masalan Ashaabal Qaryatih; iz jaaa'ahal mursaloon",
+"meaning": "Sen ularga Paygʻambarlar shahar aholisiga kelgan paytni misol qilib keltir. (Bu shahar qaysi shahar ekani, qaysi Paygʻambarlar kelgani haqida Qurʼoni Karimda va sahih hadislarda ochiq-oydin maʼlumotlar yoʻq. Demak, bu oyatni shu holicha qabul qilgan maʼqul)"
+},
+{
+"transliteration": "Iz arsalnaaa ilaihimusnaini fakazzaboohumaa fa'azzaznaa bisaalisin faqaalooo innaaa ilaikum mursaloon",
+"meaning": "Oʻshanda Biz ularga ikkitani yuborgan edik, ular ikkovlarini yolgʻonchiga chiqardilar. Bas, Biz uchinchi bilan quvvatladik. Shunda: «Albatta, biz sizlarga yuborilgan Paygʻambarlarmiz», dedilar"
+},
+{
+"transliteration": "Qaaloo maaa antum illaa basharum mislunaa wa maaa anzalar Rahmaanu min shai'in in antum illaa takziboon",
+"meaning": "Ular: «Siz bizga oʻxshagan bashardan boshqa narsa emassiz. Rohman hech narsa nozil qilgani yoʻq. Sizlar faqat yolgʻon soʻzlamoqdasiz, xolos», dedilar"
+},
+{
+"transliteration": "Qaaloo Rabbunaa ya'lamu innaaa ilaikum lamursaloon",
+"meaning": "Ular: «Robbimiz biladi. Albatta, biz sizlarga yuborilgan Paygʻambarlarmiz"
+},
+{
+"transliteration": "Wa maa 'alainaaa illal balaaghul mubeen",
+"meaning": "Bizning zimmamizda ochiq-oydan yetkazishdan boshqa narsa yoʻq», dedilar"
+},
+{
+"transliteration": "Qaaloo innaa tataiyarnaa bikum la'il-lam tantahoo lanar jumannakum wa la-yamassan nakum minnaa 'azaabun aleem",
+"meaning": "Ular: «Biz sizlardan badgumon boʻldik. Agar toʻxtamasangiz, albatta, sizni toshboʻron qilamiz va sizga bizdan alamli azob yetadi», dedilar"
+},
+{
+"transliteration": "Qaaloo taaa'irukum ma'akum; a'in zukkirtum; bal antum qawmum musrifoon",
+"meaning": "Ular: «Badgumonligingiz oʻzingiz bilan. Sizga eslatma berilganigami?! Yoʻq! Siz oʻzingiz isrofchi qavmsiz», dedilar"
+},
+{
+"transliteration": "Wa jaaa'a min aqsal madeenati rajuluny yas'aa qaala yaa qawmit tabi'ul mursaleen",
+"meaning": "Shahar chetidan bir kishi shoshilib kelib: «Ey qavmim, yuborilgan Paygʻambarlarga ergashing"
+},
+{
+"transliteration": "Ittabi'oo mal-laa yas'alukum ajranw-wa hum muhtadoon",
+"meaning": "Sizdan ajr-haq soʻramaydigan, oʻzlari hidoyatda boʻlgan shaxslarga ergashing! (Bu Paygʻambarlar daʼvatlari uchun sizdan ajr-haq soʻramaydilar. Shuning oʻzi ham ularning haqligiga dalildir. Agar daʼvat tufayli biror narsaga erishmoq niyatlari boʻlganida, sizdan, albatta, ajr-haq soʻrar edilar)"
+},
+{
+"transliteration": "Wa maa liya laaa a'budul lazee fataranee wa ilaihi turja'oon",
+"meaning": "Menga nima boʻlibdiki, oʻzimni yaratgan zotga ibodat qilmayin?! Ungagina qaytarilursizlar"
+},
+{
+"transliteration": "A-attakhizu min dooniheee aalihatan iny-yuridnir Rahmaanu bidurril-laa tughni 'annee shafaa 'atuhum shai 'anw-wa laa yunqizoon",
+"meaning": "Men uni qoʻyib, boshqa ilohlar tutaymi?! Agar Rohman menga biror zararni iroda qilsa, ularning shafoati menga hech foyda bermas va ular meni qutqara olmaslar"
+},
+{
+"transliteration": "Inneee izal-lafee dalaa-lim-mubeen",
+"meaning": "Albatta, u taqdirda men ochiq-oydin adashuvda boʻlaman"
+},
+{
+"transliteration": "Inneee aamantu bi Rabbikum fasma'oon",
+"meaning": "Albatta, men Robbingizga iymon keltirdim. Bas, meni tinglangiz», dedi. (Eshitib, bilib qoʻying, men sizning va oʻzimning Robbim boʻlmish Allohga iymon keltirdim)"
+},
+{
+"transliteration": "Qeelad khulil Jannnah; qaala yaa laita qawmee ya'lamoon",
+"meaning": "«Jannatga kir», deyildi. U: «Koshki qavmim bilsalar edi"
+},
+{
+"transliteration": "Bimaa ghafara lee Rabbee wa ja'alanee minal mukrameen",
+"meaning": "Robbim meni magʻfirat etganini va ikrom qilinganlardan qilganini», dedi. (Iymoni va ixlosi tufayli Alloh taolo oʻz fazli va karami ila u bandani jannatga hukm qildi. U banda jannatga kirib, nozu neʼmatlarni va izzat-ikromni koʻrishi bilan qavmini esladi. «Koshki qavmim bilsalar edi. Robbim meni magʻfirat etganini va ikrom qilinganlardan qilganini», dedi»)"
+},
+{
+"transliteration": "Wa maaa anzalnaa 'alaa qawmihee mim ba'dihee min jundim minas-samaaa'i wa maa kunnaa munzileen",
+"meaning": "Biz uning qavmiga undan keyin osmondan biror lashkar tushirmadik va tushiruvchi emas ham edik"
+},
+{
+"transliteration": "In kaanat illaa saihatanw waahidatan fa-izaa hum khaamidoon",
+"meaning": "Faqat birgina qichqiriqdan boshqa narsa boʻlmadi. Birdan ular soʻnib qoldilar"
+},
+{
+"transliteration": "Yaa hasratan 'alal 'ibaad; maa yaateehim mir Rasoolin illaa kaanoo bihee yastahzi 'oon",
+"meaning": "Bandalarga hasratlar boʻlsin! Har qachon ularga Paygʻambar kelsa, uni faqat istehzo qilar edilar"
+},
+{
+"transliteration": "Alam yaraw kam ahlak naa qablahum minal qurooni annahum ilaihim laa yarji'oon",
+"meaning": "Axir ular oʻzlaridan oldingi qancha asrlarni halok etganimizni va, albatta, oʻshalar ularga qaytmasliklarini koʻrmaydilarmi"
+},
+{
+"transliteration": "Wa in kullul lammaa jamee'ul-ladainaa muhdaroon",
+"meaning": "Albatta, barchalari toʻplangan hollarida huzurimizga hozir qilingaylar"
+},
+{
+"transliteration": "Wa Aayatul lahumul ardul maitatu ahyainaahaa wa akhrajnaa minhaa habban faminhu yaakuloon",
+"meaning": "Ular uchun oʻlik yer oyat-belgidir. Biz uni tiriltirdik va undan don chiqardik. Bas, undan yerlar"
+},
+{
+"transliteration": "Wa ja'alnaa feehaa jannaatim min nakheelinw wa a'naabinw wa fajjarnaa feeha minal 'uyoon",
+"meaning": "Va unda xurmo va uzum bogʻlari yaratdik hamda ichidan buloqlarni chiqardik"
+},
+{
+"transliteration": "Liyaakuloo min samarihee wa maa 'amilat-hu aideehim; afalaa yashkuroon",
+"meaning": "Uning mevalaridan va oʻz qoʻllari qilgan narsalardan yeyishlari uchun. Shukr qilmaydilarmi"
+},
+{
+"transliteration": "Subhaanal lazee khalaqal azwaaja kullahaa mimmaa tumbitul ardu wa min anfusihim wa mimmaa laa ya'lamoon",
+"meaning": "Yer oʻstiradigan narsalardan, ularning oʻzlaridan va ular bilmaydigan narsalardan, barchasidan juftlarni yaratgan zot pok boʻldi. (Oʻsimlik dunyosidan sanaluvchi barcha mavjudotlar juft qilib yaratilgani ilmga yaqinda maʼlum boʻldi. Hozirgi zamon ilmining bu kashfiyoti Qurʼoni Karimning haqiqiy ilohiy kitob ekanini yana bir bor tasdiqladi)"
+},
+{
+"transliteration": "Wa Aayatul lahumul lailu naslakhu minhun nahaara fa-izaa hum muzlimoon",
+"meaning": "Ular uchun kechasi ham oyat-belgidir. Biz uni kunduzdan shilib olamiz. Bas, ular birdan zulmatda qolguvchilardir. (Kechaning kirish terini shilib olishga oʻxshatilmoqda. Teri asta-asta shilib olinganidek, kunduz ham undan ajratib olinadi)"
+},
+{
+"transliteration": "Wash-shamsu tajree limustaqarril lahaa; zaalika taqdeerul 'Azeezil Aleem",
+"meaning": "Quyosh oʻz istiqrori uchun jarayon etar. Bu azizu oʻta bilguvchi zotning taqdir qilganidir. (Oyatda quyoshning oʻz istiqrori uchun ajratilgan makonda va zamonda jarayon etishi–harakatlanishi haqidagina gap ketmoqda)"
+},
+{
+"transliteration": "Walqamara qaddarnaahu manaazila hattaa 'aada kal'ur joonil qadeem",
+"meaning": "Oyni esa, toki eski (xurmo) shingili (holiga) qaytgunga qadar manzillarini bichib qoʻyganmiz. (Oy ham, quyosh ham dumaloq shakldagi samoviy jismdir. Insonning koʻziga quyosh doim bir xil suratda koʻrinadi. Lekin oy bir oy davomida yigirma sakkiz shaklga kiradi. Avval kichik hilol boʻlib koʻrinadi. Kundan-kunga kattalashib, toʻlin barkashga aylanadi. Keyin yana asta-sekin hilol holiga qaytadi. Chunki Alloh taolo oy uchun yigirma sakkiz manzilni bichib qoʻygan. Har kuni har xil manzildan chiqadi, har kuni har xil hajmda koʻrinadi)"
+},
+{
+"transliteration": "Lash shamsu yambaghee lahaaa an tudrikal qamara wa lal lailu saabiqun nahaar; wa kullun fee falaki yasbahoon",
+"meaning": "Na quyoshning oyga yetib olmogʻi durust boʻlar va na kecha kunduzdan oʻzib ketar. Har biri falakda suzib yurar. (Hech qachon quyosh oyga yetib olib, bemahalda bosh koʻtarib qolishi mumkin emas. Ulardan har biri Alloh belgilagan vaqtdagina chiqadi. Bu, nizom hatto daqiqalarigacha aniqdir. Undan kech ham qolmaydi, ilgari ham ketmaydi. Bu jarayon dunyo bunyod boʻlganidan buyon davom etib kelmoqda. Biron marta biron daqiqaga oʻzgargan emas. Ushbu jarayonni taqdir qilgan zot oʻliklarni qayta tiriltirishga qodir emasmi)"
+},
+{
+"transliteration": "Wa Aayatul lahum annaa hamalnaa zurriyatahum fil fulkil mashhoon",
+"meaning": "Ular uchun Biz ularning nasllarini toʻla kemada koʻtarganimiz ham bir oyat-belgidir"
+},
+{
+"transliteration": "Wa khalaqnaa lahum mim-mislihee maa yarkaboon",
+"meaning": "Va Biz ular uchun unga oʻxshash minadigan narsalarni xalq qildik"
+},
+{
+"transliteration": "Wa in nashaa nughriqhum falaa sareekha lahum wa laa hum yunqazoon",
+"meaning": "Agar xohlasak, ularni gʻarq eturmiz. Bas, ularning yordamchisi boʻlmas va ham ular qutqazilmas"
+},
+{
+"transliteration": "Illaa rahmatam minnaa wa mataa'an ilaa heen",
+"meaning": "Magar Bizdan bir rahmat va maʼlum muddatgacha bahramand boʻlish boʻlsagina. (Faqat Allohning Oʻzi rahmat nazarini solib, qutqarib qolishi mumkin. Yoki maʼlum muddatgacha dunyoning matohidan bahramand qilish uchun omon qoldirishi mumkin. Boʻlmasa, hech kim eson qolmas. Buning misoli hayotda tez-tez takrorlanib ham turadi)"
+},
+{
+"transliteration": "Wa izaa qeela lahumuttaqoo maa baina aideekum wa maa khalfakum la'allakum turhamoon",
+"meaning": "Ularga: «Oldingizdagi narsadan va ortingizdagi narsadan qoʻrqing. Shoyad rahm qilinsangiz», deyilsa"
+},
+{
+"transliteration": "Wa maa taateehim min aayatim min ayataati Rabbihim illaa kaanoo 'anhaa mu'rideen",
+"meaning": "Va ularga Robbilari oyatlaridan bir oyat kelganida, faqat undan yuz oʻgirguvchi boʻlurlar"
+},
+{
+"transliteration": "Wa izaa qeela lahum anfiqoo mimmaa razaqakumul laahu qaalal lazeena kafaroo lillazeena aamanooo anut'imu mal-law yashaaa'ul laahu at'amahooo in antum illaa fee dalaalim mubeen",
+"meaning": "Ularga: «Alloh sizga rizq qilib bergan narsadan infoq qilinglar», deyilganda, kufr keltirganlar iymon keltirganlarga: «Alloh xohlasa, oʻzi taom beradigan kimsani biz taomlantiramizmi?! Siz ochiq-oydin zalolatdan boshqa narsada emassiz», derlar. (Siz Alloh hammaga rizq beradi, degan zalolatli eʼtiqoddasizlar, mana, bizdan baʼzi bir odamlarga taom berishimizni soʻrab turishingiz buning dalili, demoqchilar. Aslida esa, ularning tasavvurlari, gaplari ayni zalolatdir. Hech qachon, hech qanday inson oʻziga ham, boshqaga ham rizq topib bera olmaydi. Alloh taolo birovning rizqini keng, birovning rizqini tor qilib qoʻyadi. Hammasi bandalarni sinash uchundir. Hammaga rizq beruvchi, boquvchi Alloh taoloning yagona Oʻzidir. Men birovga rizq beryapman, taomlantiryapman, boqyapman, degan odam kofir boʻladi, ochiq-oydin zalolatga ketadi)"
+},
+{
+"transliteration": "Wa yaqooloona mataa haazal wa'du in kuntum saadiqeen",
+"meaning": "Ular: «Agar rostgoʻy boʻlsangiz, bu vaʼda qachon boʻlur?» derlar"
+},
+{
+"transliteration": "Maa yanzuroona illaa saihatanw waahidatan taa khuzuhum wa hum yakhissimoon",
+"meaning": "Ular faqat talashib-tortishib turganlarida oʻzlarini birdan oladigan birgina qichqiriqdan boshqa narsani kutayotganlari yoʻq"
+},
+{
+"transliteration": "Falaa yastatee'oona taw siyatanw-wa laaa ilaaa ahlihim yarji'oon",
+"meaning": "Ular na vasiyat qilishga qodir boʻlarlar va na oʻz ahllariga qaytarlar"
+},
+{
+"transliteration": "Wa nufikha fis-soori faizaa hum minal ajdaasi ilaa Rabbihim yansiloon",
+"meaning": "Va surga puflandi. Bas, ular birdan Robbilari tomon qabrlardan shoshilib chiqurlar"
+},
+{
+"transliteration": "Qaaloo yaa wailanaa mam ba'asanaa mim marqadinaa; haaza maa wa'adar Rahmanu wa sadaqal mursaloon",
+"meaning": "Ular: «Voh, shoʻrimiz qurisin! Bizni yotgan joyimizdan kim qoʻzgʻotdi?! Bu Rohman vaʼda qilgan va yuborilgan Paygʻambarlar tasdiqlagan narsa-ku?!» derlar"
+},
+{
+"transliteration": "In kaanat illaa saihatanw waahidatan fa-izaa hum jamee'ul ladainaa muhdaroon",
+"meaning": "Faqat birgina qichqiriqdan boshqa narsa boʻlgani yoʻq. Bas, ular birdan toʻplanib, huzurimizda hozir qilingandirlar"
+},
+{
+"transliteration": "Fal-Yawma laa tuzlamu nafsun shai'anw-wa laa tujzawna illaa maa kuntum ta'maloon",
+"meaning": "Bugungi kunda biror jonga hech bir zulm qilinmas. Qilib oʻtgan amallaringizdan boshqasiga jazo ham olmassiz"
+},
+{
+"transliteration": "Inna Ashaabal jannatil Yawma fee shughulin faakihoon",
+"meaning": "Albatta, jannat egalari u kunda zavqlanuvchilik ila mashgʻullar. ( Nima ularga zavq, shodlik, xursandchilik bersa, hammasi u yerda muhayyodir)"
+},
+{
+"transliteration": "Hum wa azwaajuhum fee zilaalin 'alal araaa'iki muttaki'oon",
+"meaning": "Ular va ularning juftlari soyalarda soʻrilarda yonboshlab yoturlar"
+},
+{
+"transliteration": "Lahum feehaa faakiha tunw-wa lahum maa yadda'oon",
+"meaning": "Ular uchun u yerda mevalar bordir. Ular uchun u yerda istagan narsalar bordir. (Ahli jannatlar nimani istasalar, jannatda oʻsha narsa bordir. Koʻngillari istashi bilan oldilarida muhayyo boʻladi)"
+},
+{
+"transliteration": "Salaamun qawlam mir Rabbir Raheem",
+"meaning": "Rahim boʻlgan Robbdan «Salom» soʻzi bordir. (Shuncha nozu neʼmat, rohat-farogʻat, shavqu zavqning ustiga oʻzlari uchun nihoyatda rahmli boʻlgan zot Robbilari Alloh taolo tomonidan «Salom» ham keladi)"
+},
+{
+"transliteration": "Wamtaazul Yawma ayyuhal mujrimoon",
+"meaning": "Ey jinoyatchilar! Bugungi kunda siz ajralingiz"
+},
+{
+"transliteration": "Alam a'had ilaikum yaa Baneee Aadama al-laa ta'budush Shaitaana innahoo lakum 'aduwwum mubeen",
+"meaning": "Men sizlarga: «Ey odam bolalari, shaytonga ibodat qilmang, albatta, u sizga ochiq-oydin dushmandir"
+},
+{
+"transliteration": "Wa ani'budoonee; haazaa Siraatum Mustaqeem",
+"meaning": "Va Menga ibodat qiling, mana shu toʻgʻri yoʻldir», deb amr qilmagan edimmi"
+},
+{
+"transliteration": "Wa laqad adalla minkum jibillan kaseeraa; afalam takoonoo ta'qiloon",
+"meaning": "Batahqiq, u sizlardan koʻpchilik avlodni adashtirdi. Aql yurituvchi boʻlmagan edingizmi?! (Shayton sizlardan koʻp avlodlarni toʻgʻri yoʻldan adashtirdi, siz aql yuritmadingizmi? U yur desa, orqasidan ketaverdingizmi)"
+},
+{
+"transliteration": "Haazihee Jahannamul latee kuntum too'adoon",
+"meaning": "Mana bu sizga vaʼda qilingan jahannamdir"
+},
+{
+"transliteration": "Islawhal Yawma bimaa kuntum takfuroon",
+"meaning": "Kufr keltirib oʻtganingiz tufayli bugungi kunda unga kiring"
+},
+{
+"transliteration": "Al-Yawma nakhtimu 'alaaa afwaahihim wa tukallimunaaa aideehim wa tashhadu arjuluhum bimaa kaanoo yaksiboon",
+"meaning": "Bugungi kunda ularning ogʻizlariga muhr uramiz. Nima kasb qilganlarini Bizga qoʻllari soʻzlar va oyoqlari guvohlik berur. (Jinoyatchilarning ogʻizlari muhrlab qoʻyiladi, boshqa aʼzolari shohidlik bera boshlaydi. Qoʻli gapiradi, oyogʻi guvohlik beradi)"
+},
+{
+"transliteration": "Wa law nashaaa'u lata masna 'alaaa aiyunihim fasta baqus-siraata fa-annaa yubsiroon",
+"meaning": "Agar xohlasak, koʻzlarini tep-tekis qilib qoʻyurmiz. Bas, ular yoʻlga shoshilurlar. Ammo qanday ham koʻrsinlar"
+},
+{
+"transliteration": "Wa law nashaaa'u lamasakhnaahum 'alaa makaanatihim famas-tataa'oo mudiyyanw-wa laa yarji'oon",
+"meaning": "Agar xohlasak, ularni joylarida qotirib qoʻyurmiz. Bas, oldingi yurishga ham qodir boʻlmaslar, ortga ham qayta olmaslar"
+},
+{
+"transliteration": "Wa man nu 'ammirhu nunakkishu fil-khalq; afalaa ya'qiloon",
+"meaning": "Kimning umrini uzoq qilsak, uni xilqatida nochor qilib qoʻyurmiz. Axir aql ishlatib koʻrmaydilarmi?! (Iymonga kelib, ibodat bilan oʻtgan moʻminlar qariganlari sari rohatlari koʻpayib boradi. Hayotda qolishni savob ishlash uchun fursat deb xursand boʻladilar. Jannatga va Allohning roziligiga yetishish umidida oʻlimni xursand boʻlib kutib oladilar. Kofirlar esa, aqllarini ishlatmaganlari uchun bu masalada katta qiyinchilikda qoladilar)"
+},
+{
+"transliteration": "Wa maa 'allamnaahush shi'ra wa maa yambaghee lah; in huwa illaa zikrunw-wa Qur-aanum mubeen",
+"meaning": "Biz unga sheʼrni taʼlim berganimiz yoʻq. Va bu uning uchun toʻgʻri ham kelmaydi. U zikr va ochiq-oydin Qurʼondan oʻzga narsa emas"
+},
+{
+"transliteration": "Liyunzira man kaana haiyanw-wa yahiqqal qawlu 'alal-kaafireen",
+"meaning": "Tirik boʻlgan shaxslarni ogohlantirish va kofirlarga (azob) soʻzini haq qilishi uchundir"
+},
+{
+"transliteration": "Awalam yaraw annaa khalaqnaa lahum mimmaa 'amilat aideenaaa an'aaman fahum lahaa maalikoon",
+"meaning": "Axir Biz ular uchun Oʻz qoʻllarimiz—la qilgan narsalardan chorvalarni yaratib qoʻyganimizni koʻrmaydilarmi?! Bas, ular oʻshalarga molik–egadirlar-ku"
+},
+{
+"transliteration": "Wa zallalnaahaa lahum faminhaa rakoobuhum wa minhaa yaakuloon",
+"meaning": "Biz ularga oʻsha(hayvon)larni boʻyinsundirib qoʻydik. Bas, ulardan markablari bor va ulardan yerlar"
+},
+{
+"transliteration": "Wa lahum feehaa manaa fi'u wa mashaarib; afalaa yashkuroon",
+"meaning": "Ular uchun oʻshalarda manfaatlar va ichkiliklar bor. Axir shukr qilmaydilarmi"
+},
+{
+"transliteration": "Wattakhazoo min doonil laahi aalihatal la'allahum yunsaroon",
+"meaning": "Ular Allohdan oʻzga ilohlar tutdilar. Goʻyoki ulardan yordam berilar emish"
+},
+{
+"transliteration": "Laa yastatee'oona nasrahum wa hum lahum jundum muhdaroon",
+"meaning": "Ularning yordamiga u(xudo)lari qodir boʻlmaslar. Ular esa, oʻsha(xudo)lari uchun hozir qilingan askardirlar. (Mushriklarning «xudolari» ularga yordam berishga qodir boʻla olmaydilar. Lekin ular oʻsha «xudolari» uchun jon fido qilishga tayyor turgan askarlardir. Ular uchun turli xizmatlar ado etadilar. Soxta xudolarini himoya qilish uchun oʻzlarini oʻtga-choʻqqa uradilar. Bular qanday xudolar boʻldi?! Bular qanday bandalar boʻldi? Bunday xudolik va bandalik qaysi mantiqqa toʻgʻri keladi)"
+},
+{
+"transliteration": "Falaa yahzunka qawluhum; innaa na'lamu maa yusirroona wa maa yu'linoon",
+"meaning": "Ularning gapi seni xafa qilmasin. Albatta, Biz nimani sir tutsalar va nimani oshkor qilsalar, bilurmiz"
+},
+{
+"transliteration": "Awalam yaral insaanu annaa khalaqnaahu min nutfatin fa-izaa huwa khaseemum mubeen",
+"meaning": "Inson Biz uni nutfadan yaratganimizni bilmasmi?! Endi esa, u ochiq-oydin xusumatchi boʻlib turibdi"
+},
+{
+"transliteration": "Wa daraba lanaa maslanw-wa nasiya khalqahoo qaala mai-yuhyil'izaama wa hiya rameem",
+"meaning": "U Bizga misol keltirdi va oʻz yaratilishini unutdi. «Suyaklarni kim tiriltiradi? Holbuki, ular titilib ketgan-ku?!» dedi"
+},
+{
+"transliteration": "Qul yuh yeehal lazeee ansha ahaaa awwala marrah; wa Huwa bikulli khalqin 'Aleem",
+"meaning": "Sen: «Ularni ilk marta yoʻqdan bor qilgan zot tiriltirur va u har bir yaratilgan narsani yaxshi bilguvchidir», deb ayt"
+},
+{
+"transliteration": "Allazee ja'ala lakum minash shajaril akhdari naaran fa-izaaa antum minhu tooqidoon",
+"meaning": "U zot sizlarga yashil daraxtdan olov qilib bergandir. Endi esa, siz undan olov yoqmoqdasiz. (U zot shunday qudratli zotki, baʼzi narsalarni oʻziga qarama-qarshi tomondan ham chiqaraveradi. Misol uchun, yam-yashil daraxtni olaylik. U hoʻl boʻladi. Tarkibida suv bor. Suv esa, olovni oʻchiradi. Ammo Alloh taolo olovga ters boʻlmish hoʻl daraxtni bir-biriga ishqasa, oʻt chiqaradigan holga keltirib qoʻygandir. Olovga yoqilgʻini ham oʻsha daraxtning oʻzidan qilib qoʻygandir. Bu ulkan bir moʻjizaga odamlar eʼtibor bermaydilar)"
+},
+{
+"transliteration": "Awa laisal lazee khalaqas samaawaati wal arda biqaadirin 'alaaa ai-yakhluqa mislahum; balaa wa Huwal Khallaaqul 'Aleem",
+"meaning": "Osmonlaru yerni yaratgan zot ularga oʻxshashni yaratishga qodir emasmi?! Yoʻq! U oʻta yaratguvchi, oʻta bilguvchi zotdir"
+},
+{
+"transliteration": "Innamaa amruhooo izaaa araada shai'an ai-yaqoola lahoo kun fa-yakoon",
+"meaning": "Qachon biron narsani iroda qilsa, Uning ishi «Boʻl» demoqlikdir, xolos. Bas, u narsa boʻlur"
+},
+{
+"transliteration": "Fa Subhaanal lazee biyadihee malakootu kulli shai-inw-wa ilaihi turja'oon",
+"meaning": "Bas, barcha narsaning tom egaligi qoʻlida boʻlgan zot pokdir. Ungagina qaytarilursizlar. (Gap shunday ekan, demak dunyodagi barcha narsalarning toʻla egaligi va tasarrufi qoʻlida boʻlgan Alloh taolo pokdir. Barcha ayb va nuqsonlardan, jumladan, kofir va mushriklar, oʻlganlarni qayta tiriltira olmaydi, deb taqayotgan nuqsondan ham pokdir)"
+}
+],
+"ayetel_kursi": [
+{
+"transliteration": "Allahu laaa ilaaha illaa Huwal Haiyul Qaiyoom; laa taakhuzuhoo sinatunw wa laa nawm; lahoo maa fissamaawaati wa maa fil ard; man zal lazee yashfa'u indahooo illaa bi-iznih; ya'lamu maa baina aydeehim wa mww khalfahum wa laa yuheetoona bishai'im min 'ilmihee illaa bimaa shaaa'; wasi'a Kursiyyuhus samaawaati wal arda wa laa ya'ooduho hifzuhumaa; wa Huwal Aliyyul 'Azeem",
+"meaning": "Alloh Undan oʻzga iloh yoʻq zotdir. U tirik va qayyumdir. Uni mudroq ham, uyqu ham olmas. Osmonlaru yerdagi narsalar Unikidir. Uning huzurida Oʻzining iznisiz hech kim shafoat qila olmas. U ularning oldilaridagi narsani ham, ortlaridagi narsani ham bilur. Uning ilmidan hech narsani ihota qila olmaslar, magar Oʻzi xohlaganini, xalos. Uning kursisi osmonlaru yerni qamragan. Ularni muhofaza qilish Uni charchatmas. Va U Oliy va Azim zotdir. (Imom Muslim va Imom Ahmad Ubay ibn Kaʼb roziyallohu anhudan rivoyat qilgan hadisda, Allohdagi kitobidagi eng ulugʻ oyat Kursi oyati ekanligi taʼkidlangan. Imom Nasaiy Abu Umomadan rivoyat qilgan hadisda Paygʻambarimiz alayhissalom: «Kim har farz namozdan keyin «Oyatul Kursiy»ni oʻqisa, uning jannatga kirishini faqat oʻlim toʻsib turadi, xolos», deganlar. Yaʼni, oʻlmagani uchun jannatga kirmaydi, agar vafot etsa, uni jannatdan toʻsadigan hech narsa qolmaydi, degani)"
+}
+],
+"nazar": [
+{
+"transliteration": "Wa iny-yakaadul lazeena kafaroo la-yuzliqoonaka biabsaarihim lammaa saml'uz-Zikra wa yaqooloona innahoo lamajnoon",
+"meaning": "Va kofirlar zikrni eshitayotganlarida seni koʻzlari bilan toydirmoqchi boʻldilar va, albatta, u jinnidur, derlar"
+},
+{
+"transliteration": "Wa maa huwa illaa zikrul lil'aalameen",
+"meaning": "Holbuki, u butun odamlarga eslatmadan oʻzga narsa emas"
+}
+],
+"sinav": [
+{
+"transliteration": "Qaala Rabbish rah lee sadree",
+"meaning": "U: «Ey Robbim, mening qalbimni keng qil"
+},
+{
+"transliteration": "Wa yassir leee amree",
+"meaning": "Mening ishimni oson qil"
+},
+{
+"transliteration": "Wahlul 'uqdatam milli saanee",
+"meaning": "Tilimdagi tugunni yechgin"
+},
+{
+"transliteration": "Yafqahoo qawlee",
+"meaning": "Soʻzimni anglasinlar"
+}
+],
+"hastalik": [
+{
+"transliteration": "Wa Ayyooba iz naadaa Rabbahooo annee massaniyad durru wa Anta arhamur raahimeen",
+"meaning": "Va Ayyubning oʻz Robbiga nido qilib: «Albatta, meni zarar tutdi. Sening Oʻzing rahmlilarning rahmligisan!» deganini esla. (Ayyub alayhissalomga juda katta zarar yetgani maʼlum. Lekin oʻsha zararning aynan nomini Qurʼoni Karim aniq aytmaydi. Ushbu oyatda ham Ayyubning alayhissalom Allohga yolborib nido qilayotganlari kelyapti, xolos)"
+}
+],
+"yolculuk": [
+{
+"transliteration": "Litastawoo 'alaa zuhoorihee summa tazkuroo ni'mata Rabbikum izastawaitum 'alaihi wa taqooloo Subhaanal lazee sakhkhara lana haaza wa maa kunnaa lahoo muqrineen",
+"meaning": "Toki siz ularning ustiga oʻrnashgaysizlar, soʻngra ularning ustiga oʻrnashib olgach, Robbingiz neʼmatini eslab: «Bizga buni boʻysundirgan zot pokdir. Biz bunga qodir emas edik"
+},
+{
+"transliteration": "Wa innaaa ilaa Rabbinaa lamunqaliboon",
+"meaning": "Va, albatta, Biz Robbimizga qaytguvchilardirmiz», degaysiz. (Inson markabga minganda allaqanday bir koʻtarinkilik, gʻurur va manmanlik paydo boʻlganini sezadi. Ana shunda unga markab minish imkonini bergan zotni eslasa va shu oyatdagi duoni oʻqisa, hamma narsa oʻrniga tushadi. Imom Muslim rivoyat qilgan hadisda quyidagilar aytiladi: «Rasululloh (s. a. v.) qachon safarga chiqib ulovga minsalar, uch marta «Alloh akbar», deb takbir aytar va quyidagilarni oʻqir edilar: «Bizga buni boʻysundirgan zot pokdir. Biz bunga qodir emas edik. Va, albatta, biz Robbimizga qaytguvchilardirmiz». Yo Alloh! Biz sendan bu safarimizda yaxshilik va taqvoni, oʻzing rozi boʻladigan amallarni soʻraymiz. Yo Alloh! Oʻzing bizga bu safarimizni oson qilgin. Uning uzogʻini yaqin qilgin. Yo Alloh! Sening oʻzing safardagi sohibsan. Ahliayoldagi xalifasan. Yo Alloh! Men sendan safar qiyinchiliklaridan, turli yomonliklardan, molu mulk va ahliayolning yomonlikka yuz tutishidan panoh soʻrayman»"
+}
+],
+"rabbi_cal": [
+{
+"transliteration": "Rabbij 'alnee muqeemas Salaati wa min zurriyyatee Rabbanaa wa taqabbal du'aaa",
+"meaning": "Ey Robbim, meni va zurriyotlarimni namozni toʻkis ado etadiganlardan qilgin. Ey Robbimiz, duoni qabul etgin"
+}
+]
+}

@@ -395,7 +395,7 @@ List<String> hocaStepAudio(String stepId, PrayerUnit? unit) {
     ],
     // Diğer dillerde: hocanın sesinden yapay zekâyla üretilen niyet.
     'niyet' when unit != null && I18n.lang.hasNiyetVoice => [
-      'niyet_${unit.id.replaceAll('vitir_tek', 'vitir')}_${I18n.lang.code}',
+      'niyet_${unit.id.replaceAll('vitir_tek', 'vitir')}_${I18n.lang.voiceCode}',
     ],
     _ => const <String>[],
   };

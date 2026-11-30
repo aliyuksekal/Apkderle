@@ -310,6 +310,7 @@
 "Satın Alımı Geri Yükle": "Kauf wiederherstellen",
 "Ödeme Google Play üzerinden yapılır.": "Die Zahlung erfolgt über Google Play.",
 "Hakkında": "Über",
+"Sürüm {0}": "Version 0.4.0",
 "Namaz vakitleri": "Gebetszeiten",
 "Namaz rehberi": "Gebetsanleitung",
 "Rehber bir öğrenme ve eşlik aracıdır; cemaat imamının yerine geçmez. Namaz akışları, niyetler ve okunuşlar uygulamanın imamı tarafından hazırlanıp kontrol edilmiştir.": "Die Anleitung ist ein Hilfsmittel zum Lernen und zur Begleitung; sie ersetzt nicht den Imam des Gemeinschaftsgebets. Gebetsabläufe, Absichten und Rezitationen wurden vom Imam der App erstellt und geprüft.",
@@ -443,6 +444,5 @@
 "Elhamdülillah": "Alhamdulillah",
 "Lâ ilâhe illallah": "La ilaha illallah",
 "Estağfirullah": "Astaghfirullah",
-"Salavat": "Salawat",
-"Sürüm {0}": "Version {0}"
+"Salavat": "Salawat"
 }

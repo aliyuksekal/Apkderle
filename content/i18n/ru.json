@@ -310,6 +310,7 @@
 "Satın Alımı Geri Yükle": "Восстановить покупку",
 "Ödeme Google Play üzerinden yapılır.": "Оплата производится через Google Play.",
 "Hakkında": "О приложении",
+"Sürüm {0}": "Версия 0.4.0",
 "Namaz vakitleri": "Время намаза",
 "Namaz rehberi": "Помощник намаза",
 "Rehber bir öğrenme ve eşlik aracıdır; cemaat imamının yerine geçmez. Namaz akışları, niyetler ve okunuşlar uygulamanın imamı tarafından hazırlanıp kontrol edilmiştir.": "Помощник — средство для обучения и сопровождения; он не заменяет имама коллективного намаза. Порядок намаза, намерения и чтения подготовлены и проверены имамом приложения.",
@@ -443,6 +444,5 @@
 "Elhamdülillah": "Альхамдулиллях",
 "Lâ ilâhe illallah": "Ля иляха илляллах",
 "Estağfirullah": "Астагфируллах",
-"Salavat": "Салават",
-"Sürüm {0}": "Версия {0}"
+"Salavat": "Салават"
 }

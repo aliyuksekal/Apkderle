@@ -310,6 +310,7 @@
 "Satın Alımı Geri Yükle": "استعادة الشراء",
 "Ödeme Google Play üzerinden yapılır.": "يتم الدفع عبر Google Play.",
 "Hakkında": "حول",
+"Sürüm {0}": "الإصدار 0.4.0",
 "Namaz vakitleri": "مواقيت الصلاة",
 "Namaz rehberi": "دليل الصلاة",
 "Rehber bir öğrenme ve eşlik aracıdır; cemaat imamının yerine geçmez. Namaz akışları, niyetler ve okunuşlar uygulamanın imamı tarafından hazırlanıp kontrol edilmiştir.": "الدليل أداة للتعلّم والمرافقة، ولا يغني عن إمام الجماعة. أعدّ إمامُ التطبيق خطوات الصلاة والنيات والقراءات وراجعها.",
@@ -443,6 +444,5 @@
 "Elhamdülillah": "الحمد لله",
 "Lâ ilâhe illallah": "لا إله إلا الله",
 "Estağfirullah": "أستغفر الله",
-"Salavat": "الصلاة على النبي",
-"Sürüm {0}": "الإصدار {0}"
+"Salavat": "الصلاة على النبي"
 }
