@@ -89,7 +89,7 @@ class PrayerWidget : AppWidgetProvider() {
                 v.setViewVisibility(R.id.w_count, View.VISIBLE)
                 v.setChronometer(R.id.w_count, SystemClock.elapsedRealtime() + (t - now), null, true)
                 v.setChronometerCountDown(R.id.w_count, true)
-                v.setTextViewText(R.id.w_place, data.optString("place"))
+                v.setTextViewText(R.id.w_place, data?.optString("place") ?: "")
                 nextWake = t + 1000
             } else {
                 v.setTextViewText(R.id.w_until, label("app", "Sesli İmam"))
