@@ -166,7 +166,7 @@ class PremiumStore extends ChangeNotifier {
         await iap.restorePurchases();
         // Play etkin abonelikleri birkaç saniye içinde gönderir. Hiç gelmezse
         // ve Pro abonelikten geldiyse, abonelik bitmiş demektir.
-        Timer(const Duration(seconds: 12), _expireIfNoSub);
+        Timer(const Duration(seconds: 25), _expireIfNoSub);
       }
     } catch (_) {
       storeAvailable = false;
