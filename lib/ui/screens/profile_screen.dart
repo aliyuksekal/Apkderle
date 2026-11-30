@@ -686,13 +686,13 @@ class AboutScreen extends StatelessWidget {
           padding: const EdgeInsets.all(20),
           children: [
             Text('Namaz Asistanı', style: t.headlineMedium),
-            p('Sürüm 0.1.0 — geliştirme sürümü'),
+            p('Sürüm 0.4.0'),
             h('Namaz vakitleri'),
             p(kMethodDescription),
             h('Namaz rehberi'),
             p(
-              'Rehber bir öğrenme ve eşlik aracıdır; cemaat imamının veya dinî hükmün yerine geçmez. '
-              'Akışlar, okunuşlar ve ses kayıtları yetkin bir dinî danışman tarafından onaylanmadan "Taslak" olarak işaretlenir.',
+              'Rehber bir öğrenme ve eşlik aracıdır; cemaat imamının yerine geçmez. '
+              'Namaz akışları, niyetler ve okunuşlar uygulamanın imamı tarafından hazırlanıp kontrol edilmiştir.',
             ),
             h('Gizlilik'),
             p(
@@ -704,7 +704,7 @@ class AboutScreen extends StatelessWidget {
             ),
             h('Sesli dualar'),
             p(
-              "Dualar Kur'ân-ı Kerîm ayetlerinden seçilmiştir. Kıraat: Hafız Mahmud Halil el-Husarî (EveryAyah.com). Arapça metin: Tanzil. Meal: Türkiye Diyanet Vakfı. Ses dosyaları uygulamanın içindedir, internetsiz çalışır. Türkçe okunuşlar henüz uzman kontrolünden geçmemiştir.",
+              "Sûreler ve Kur'an'dan dualar: Hafız Mahmud Halil el-Husarî (EveryAyah.com). Niyetler, tekbirler, tesbihler ve namaz duaları: uygulamanın hocalarının kendi sesi. Arapça metin: Tanzil. Meal: Diyanet İşleri Başkanlığı. Ses dosyaları uygulamanın içindedir, internetsiz çalışır.",
             ),
             h('İzinler'),
             p(

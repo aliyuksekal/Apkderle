@@ -63,10 +63,14 @@ class GuideRunner extends ChangeNotifier {
     notifyListeners();
     final play = playAudio;
     if (s.hasAudio && play != null) {
+      final started = DateTime.now();
       play(s.audioFiles).then(
         (_) {
           if (stopped || index != i) return;
-          _timer = Timer(audioGap, () => _go(i + 1));
+          var wait =
+              s.duration * s.minAudioShare - DateTime.now().difference(started);
+          if (wait < audioGap) wait = audioGap;
+          _timer = Timer(wait, () => _go(i + 1));
         },
         // Ses çalınamazsa süreye göre devam et.
         onError: (Object _) {

@@ -76,13 +76,13 @@ class PrayerUnit {
   String get niyet {
     if (kind == UnitKind.vitir) {
       return kaza
-          ? 'Niyet ettim Allah rızası için kazaya kalan ilk vitir namazını kılmaya. Allahu Ekber'
-          : 'Niyet ettim Allah rızası için vitir namazını kılmaya. Allahu Ekber';
+          ? 'Niyet ettim Allah rızası için kazaya kalan ilk vitir namazını kılmaya'
+          : 'Niyet ettim Allah rızası için vitir namazını kılmaya';
     }
     if (kaza) {
-      return 'Niyet ettim Allah rızası için kazaya kalan ilk ${vakit.genitive} farzını kılmaya. Allahu Ekber';
+      return 'Niyet ettim Allah rızası için kazaya kalan ilk ${vakit.genitive} farzını kılmaya';
     }
-    return 'Niyet ettim Allah rızası için bugünkü ${vakit.genitive} $niyetPart kılmaya. Allahu Ekber';
+    return 'Niyet ettim Allah rızası için bugünkü ${vakit.genitive} $niyetPart kılmaya';
   }
 
   PrayerUnit asKaza() => PrayerUnit(
@@ -112,7 +112,7 @@ PrayerUnit _u(
   niyetPart: niyetPart,
 );
 
-/// Vaktin namazları, kılınış sırasıyla. (Dinî danışman onayı bekler.)
+/// Vaktin namazları, kılınış sırasıyla.
 List<PrayerUnit> unitsFor(Vakit v, Madhab m) {
   const f = UnitKind.farz, mu = UnitKind.sunnetMuekked;
   const ga = UnitKind.sunnetGayri, vi = UnitKind.vitir;
@@ -180,7 +180,12 @@ class GuideStep {
     this.unit,
     this.detail,
     this.speech,
+    this.minAudioShare = 0,
   });
+
+  /// Kayıt bitince, adım süresinin en az bu oranı dolana kadar bekle
+  /// (hareket sesleri kısa; kişinin eğilip kalkmasına zaman kalsın).
+  final double minAudioShare;
 
   final String id;
   final String title;
@@ -273,8 +278,12 @@ List<GuideStep> buildGuide({
       final sig = s['signal'] as String?;
       final duaIds = (s['dua'] as String?)?.split(',') ?? const <String>[];
       final hoca = duaIds.isNotEmpty && duaIds.every(hocaDuas.contains);
+      final id = s['id'] as String;
+      final motion = hocaStepAudio(id, prayer);
       final audio = hoca
           ? [for (final d in duaIds) hocaAudio(d)]
+          : motion.isNotEmpty
+          ? motion
           : info != null && info['verified'] == true
           ? ((info['audio'] as List?) ?? const []).cast<String>()
           : const <String>[];
@@ -282,7 +291,6 @@ List<GuideStep> buildGuide({
           .map((id) => duaTexts[id])
           .whereType<String>()
           .join('\n');
-      final id = s['id'] as String;
       final speech = audio.isNotEmpty ? null : _speechFor(id, title, detail);
       steps.add(
         GuideStep(
@@ -295,6 +303,7 @@ List<GuideStep> buildGuide({
           rakat: rakat,
           signal: sig == null ? null : Signal.values.byName(sig),
           audioFiles: audio,
+          minAudioShare: motion.isNotEmpty ? motionStepShare : 0,
           unit: prayer,
           detail: detail.isEmpty ? null : detail,
         ),
@@ -355,6 +364,27 @@ const hocaDuas = {
 };
 
 String hocaAudio(String id) => 'content/audio/hoca/$id.mp3';
+
+/// Hocanın kaydettiği hareket sesleri (tekbir, tesbih, selam) ve niyetler.
+List<String> hocaStepAudio(String stepId, PrayerUnit? unit) {
+  final name = switch (stepId) {
+    'tekbir_iftitah' => ['tekbir_iftitah'],
+    _ when stepId.startsWith('tekbir_') => ['tekbir'],
+    'ruku_tesbih' => ['ruku_tesbih'],
+    'secde1_tesbih' || 'secde2_tesbih' => ['secde_tesbih'],
+    'kavme' => ['semiallahu', 'rabbena_lekel_hamd'],
+    'selam_sag' || 'selam_sol' => ['selam'],
+    'niyet' when unit != null => [
+      'niyet_${unit.id.replaceAll('vitir_tek', 'vitir')}',
+    ],
+    _ => const <String>[],
+  };
+  return [for (final n in name) hocaAudio(n)];
+}
+
+/// Bu adımlar hareketle birlikte okunur; kayıt kısa olsa da hareket için
+/// en az bu kadar beklenir (adım süresinin oranı).
+const motionStepShare = 0.6;
 
 bool isHocaAudio(String file) => file.startsWith('content/audio/hoca/');
 

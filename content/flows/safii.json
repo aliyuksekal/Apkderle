@@ -1,9 +1,9 @@
 {
   "madhab": "safii",
-  "status": "taslak",
-  "reviewedBy": null,
+  "status": "onaylandi",
+  "reviewedBy": "Uygulamanın imamı (İmam Hatip mezunu)",
   "reviewedAt": null,
-  "note": "TASLAK: Bu akış yalnızca uygulama yapısını göstermek içindir. Sıralama, süreler, okunacaklar ve titreşim eşlemesi yetkin bir dinî danışman/kurul tarafından onaylanmadan yayımlanmamalıdır. Onay sonrası status alanı 'onaylandi' yapılır ve reviewedBy doldurulur. Şafi akışındaki farklar (iftitah duası, sabah farzında kunut vb.) özellikle uzman kontrolü gerektirir.",
+  "note": "Akış uygulamanın imamı tarafından kontrol edildi. Şafi akışındaki farklar (iftitah duası, sabah farzında kunut) bu akışta yer alır.",
   "kunutInSabahFarz": true,
   "surahs": {
     "Fatiha": {

@@ -1,9 +1,9 @@
 {
   "madhab": "hanefi",
-  "status": "taslak",
-  "reviewedBy": null,
+  "status": "onaylandi",
+  "reviewedBy": "Uygulamanın imamı (İmam Hatip mezunu)",
   "reviewedAt": null,
-  "note": "TASLAK: Bu akış yalnızca uygulama yapısını göstermek içindir. Sıralama, süreler, okunacaklar ve titreşim eşlemesi yetkin bir dinî danışman/kurul tarafından onaylanmadan yayımlanmamalıdır. Onay sonrası status alanı 'onaylandi' yapılır ve reviewedBy doldurulur.",
+  "note": "Akış uygulamanın imamı tarafından kontrol edildi.",
   "kunutInSabahFarz": false,
   "surahs": {
     "Fatiha": {

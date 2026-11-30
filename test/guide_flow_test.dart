@@ -14,11 +14,11 @@ PrayerUnit opt(String id, [Madhab m = Madhab.hanefi]) =>
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('Şablonlar taslak olarak işaretli (uzman onayı yok)', () async {
+  test('Şablonlar imam tarafından onaylandı', () async {
     for (final m in Madhab.values) {
       final t = await FlowTemplate.load(m);
-      expect(t.verified, isFalse);
-      expect(t.status, 'taslak');
+      expect(t.verified, isTrue);
+      expect(t.status, 'onaylandi');
     }
   });
 
@@ -52,7 +52,7 @@ void main() {
     expect(steps.first.id, 'niyet');
     expect(
       steps.first.title,
-      'Niyet ettim Allah rızası için bugünkü sabah namazının farzını kılmaya. Allahu Ekber',
+      'Niyet ettim Allah rızası için bugünkü sabah namazının farzını kılmaya',
     );
     expect(steps[1].title, 'Allahu Ekber');
     expect(steps.last.signal, Signal.done);
@@ -200,7 +200,7 @@ void main() {
     final z = steps.where((s) => s.id == 'zamm').toList();
     expect(z[0].audioFiles.first, 'content/audio/husary/108001.mp3'); // Kevser
     expect(z[1].audioFiles.length, 4); // İhlas
-    expect(steps.firstWhere((s) => s.id == 'ruku_tesbih').hasAudio, isFalse);
+    expect(steps.firstWhere((s) => s.id == 'ruku_tesbih').hasAudio, isTrue);
     for (final s in steps.expand((s) => s.audioFiles).toSet()) {
       final d = await rootBundle.load(s);
       expect(d.lengthInBytes, greaterThan(5000), reason: s);
@@ -273,7 +273,7 @@ void main() {
     expect(k.where((u) => u.isSunnet), isEmpty);
     expect(
       k.first.niyet,
-      'Niyet ettim Allah rızası için kazaya kalan ilk sabah namazının farzını kılmaya. Allahu Ekber',
+      'Niyet ettim Allah rızası için kazaya kalan ilk sabah namazının farzını kılmaya',
     );
     expect(kazaUnits(Madhab.safii).length, 5);
   });
@@ -354,13 +354,20 @@ void main() {
       duaTexts: const {'subhaneke': 'Sübhânekellâhümme ve bi hamdik'},
     );
     final niyet = steps.firstWhere((s) => s.id == 'niyet');
-    expect(niyet.speech, startsWith('Niyet ettim Allah rızası için'));
+    expect(niyet.audioFiles, ['content/audio/hoca/niyet_sabah_farz.mp3']);
+    expect(niyet.detail ?? niyet.title, isNot(contains('Allahu Ekber')));
     final sub = steps.firstWhere((s) => s.id == 'subhaneke');
     expect(sub.speech, isNull, reason: 'Sübhâneke hocanın sesiyle');
     expect(sub.audioFiles, ['content/audio/hoca/subhaneke.mp3']);
     expect(steps.firstWhere((s) => s.id == 'rabbena').audioFiles.length, 2);
-    final tesbih = steps.firstWhere((s) => s.id == 'ruku_tesbih').speech!;
-    expect('Azim'.allMatches(tesbih).length, 3);
+    expect(steps.firstWhere((s) => s.id == 'ruku_tesbih').audioFiles, [
+      'content/audio/hoca/ruku_tesbih.mp3',
+    ]);
+    expect(steps.firstWhere((s) => s.id == 'kavme').audioFiles.length, 2);
+    expect(
+      steps.where((s) => s.id.startsWith('tekbir_')).every((s) => s.hasAudio),
+      isTrue,
+    );
     expect(
       steps.firstWhere((s) => s.id == 'fatiha').speech,
       isNull,
@@ -417,6 +424,29 @@ void main() {
   test('Hocanın dua kayıtları pakette var', () {
     for (final id in hocaDuas) {
       expect(File(hocaAudio(id)).existsSync(), isTrue, reason: id);
+    }
+    for (final m in Madhab.values) {
+      final units = [
+        for (final v in Vakit.values) ...unitsFor(v, m),
+        ...kazaUnits(m),
+      ];
+      for (final u in units) {
+        for (final f in hocaStepAudio('niyet', u)) {
+          expect(File(f).existsSync(), isTrue, reason: f);
+        }
+      }
+    }
+    for (final id in [
+      'tekbir_iftitah',
+      'tekbir_ruku',
+      'ruku_tesbih',
+      'secde1_tesbih',
+      'kavme',
+      'selam_sag',
+    ]) {
+      for (final f in hocaStepAudio(id, null)) {
+        expect(File(f).existsSync(), isTrue, reason: f);
+      }
     }
   });
 }

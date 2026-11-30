@@ -148,7 +148,7 @@ void main() {
     // Büyük JSON dosyaları gerçek G/Ç ile yüklenir.
     for (
       var i = 0;
-      i < 80 && find.textContaining('TASLAK').evaluate().isEmpty;
+      i < 80 && find.textContaining('Husarî okur').evaluate().isEmpty;
       i++
     ) {
       await tester.runAsync(
@@ -167,11 +167,7 @@ void main() {
           matching: find.byType(Scrollable),
         )
         .first;
-    await tester.scrollUntilVisible(
-      find.textContaining('TASLAK'),
-      200,
-      scrollable: sc,
-    );
+    expect(find.textContaining('TASLAK'), findsNothing);
     await tester.scrollUntilVisible(
       find.textContaining('Hafız Mahmud Halil el-Husarî okur'),
       200,

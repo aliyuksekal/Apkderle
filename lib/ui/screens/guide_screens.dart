@@ -357,7 +357,7 @@ class _GuidePrepScreenState extends State<GuidePrepScreen> {
             NoticeBox(
               icon: Icons.volume_up_rounded,
               text: hasAudio
-                  ? 'Fatiha ve sureleri Hafız Mahmud Halil el-Husarî okur. Sübhâneke, Ettehiyyâtü, Salli, Bârik, Rabbenâ ve Kunut dualarını hocamız kendi sesiyle okur. Niyet, tekbir ve tesbihler telefonun konuşma sesiyle okunur.'
+                  ? 'Fatiha ve sureleri Hafız Mahmud Halil el-Husarî okur. Niyet, tekbir, tesbih, selam ve namaz dualarını hocamız kendi sesiyle okur.'
                   : 'Bu namazda ses kaydı yok; rehber titreşim ve ekrandaki büyük yazılarla ilerler.',
             ),
             const SizedBox(height: 10),
