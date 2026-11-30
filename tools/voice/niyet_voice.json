@@ -190,5 +190,51 @@
    "kaza_yatsi_farz": "Намереваюсь ради довольства Аллаха восполнить первый пропущенный фард намаза Иша",
    "kaza_yatsi_vitir": "Намереваюсь ради довольства Аллаха восполнить первый пропущенный намаз Витр"
   }
+ },
+ "uz": {
+  "model": "tr",
+  "asr": "uz",
+  "texts": {
+   "sabah_sunnet": "Niyat kildim Alloh roziligi uçun bugungi bomdod namozining sunnatini ökişga",
+   "sabah_farz": "Niyat kildim Alloh roziligi uçun bugungi bomdod namozining farzini ökişga",
+   "ogle_ilk_sunnet": "Niyat kildim Alloh roziligi uçun bugungi peşin namozining avvalgi sunnatini ökişga",
+   "ogle_farz": "Niyat kildim Alloh roziligi uçun bugungi peşin namozining farzini ökişga",
+   "ogle_son_sunnet": "Niyat kildim Alloh roziligi uçun bugungi peşin namozining keyingi sunnatini ökişga",
+   "ikindi_sunnet": "Niyat kildim Alloh roziligi uçun bugungi asr namozining sunnatini ökişga",
+   "ikindi_farz": "Niyat kildim Alloh roziligi uçun bugungi asr namozining farzini ökişga",
+   "aksam_farz": "Niyat kildim Alloh roziligi uçun bugungi şom namozining farzini ökişga",
+   "aksam_sunnet": "Niyat kildim Alloh roziligi uçun bugungi şom namozining sunnatini ökişga",
+   "yatsi_ilk_sunnet": "Niyat kildim Alloh roziligi uçun bugungi hufton namozining avvalgi sunnatini ökişga",
+   "yatsi_farz": "Niyat kildim Alloh roziligi uçun bugungi hufton namozining farzini ökişga",
+   "yatsi_son_sunnet": "Niyat kildim Alloh roziligi uçun bugungi hufton namozining keyingi sunnatini ökişga",
+   "yatsi_vitir": "Niyat kildim Alloh roziligi uçun vitr namozini ökişga",
+   "kaza_sabah_farz": "Niyat kildim Alloh roziligi uçun kazo bölgan birinçi bomdod namozining farzini ökişga",
+   "kaza_ogle_farz": "Niyat kildim Alloh roziligi uçun kazo bölgan birinçi peşin namozining farzini ökişga",
+   "kaza_ikindi_farz": "Niyat kildim Alloh roziligi uçun kazo bölgan birinçi asr namozining farzini ökişga",
+   "kaza_aksam_farz": "Niyat kildim Alloh roziligi uçun kazo bölgan birinçi şom namozining farzini ökişga",
+   "kaza_yatsi_farz": "Niyat kildim Alloh roziligi uçun kazo bölgan birinçi hufton namozining farzini ökişga",
+   "kaza_yatsi_vitir": "Niyat kildim Alloh roziligi uçun kazo bölgan birinçi vitr namozini ökişga"
+  },
+  "check": {
+   "sabah_sunnet": "Niyat qildim Alloh roziligi uchun bugungi bomdod namozining sunnatini o'qishga",
+   "sabah_farz": "Niyat qildim Alloh roziligi uchun bugungi bomdod namozining farzini o'qishga",
+   "ogle_ilk_sunnet": "Niyat qildim Alloh roziligi uchun bugungi peshin namozining avvalgi sunnatini o'qishga",
+   "ogle_farz": "Niyat qildim Alloh roziligi uchun bugungi peshin namozining farzini o'qishga",
+   "ogle_son_sunnet": "Niyat qildim Alloh roziligi uchun bugungi peshin namozining keyingi sunnatini o'qishga",
+   "ikindi_sunnet": "Niyat qildim Alloh roziligi uchun bugungi asr namozining sunnatini o'qishga",
+   "ikindi_farz": "Niyat qildim Alloh roziligi uchun bugungi asr namozining farzini o'qishga",
+   "aksam_farz": "Niyat qildim Alloh roziligi uchun bugungi shom namozining farzini o'qishga",
+   "aksam_sunnet": "Niyat qildim Alloh roziligi uchun bugungi shom namozining sunnatini o'qishga",
+   "yatsi_ilk_sunnet": "Niyat qildim Alloh roziligi uchun bugungi xufton namozining avvalgi sunnatini o'qishga",
+   "yatsi_farz": "Niyat qildim Alloh roziligi uchun bugungi xufton namozining farzini o'qishga",
+   "yatsi_son_sunnet": "Niyat qildim Alloh roziligi uchun bugungi xufton namozining keyingi sunnatini o'qishga",
+   "yatsi_vitir": "Niyat qildim Alloh roziligi uchun vitr namozini o'qishga",
+   "kaza_sabah_farz": "Niyat qildim Alloh roziligi uchun qazo bo'lgan birinchi bomdod namozining farzini o'qishga",
+   "kaza_ogle_farz": "Niyat qildim Alloh roziligi uchun qazo bo'lgan birinchi peshin namozining farzini o'qishga",
+   "kaza_ikindi_farz": "Niyat qildim Alloh roziligi uchun qazo bo'lgan birinchi asr namozining farzini o'qishga",
+   "kaza_aksam_farz": "Niyat qildim Alloh roziligi uchun qazo bo'lgan birinchi shom namozining farzini o'qishga",
+   "kaza_yatsi_farz": "Niyat qildim Alloh roziligi uchun qazo bo'lgan birinchi xufton namozining farzini o'qishga",
+   "kaza_yatsi_vitir": "Niyat qildim Alloh roziligi uchun qazo bo'lgan birinchi vitr namozini o'qishga"
+  }
  }
 }

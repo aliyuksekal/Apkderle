@@ -16,7 +16,9 @@ os.makedirs(out, exist_ok=True)
 torch.manual_seed(7)
 tts = ChatterboxMultilingualTTS.from_pretrained(device='cpu')
 asr = WhisperModel('small', device='cpu', compute_type='int8')
-asr_lang = {'ms': 'ms', 'hi': 'hi'}.get(cfg['model'], cfg['model'])
+asr_lang = cfg.get('asr', cfg['model'])
+# Puanlama için metin (seslendirilen yazımdan farklı olabilir).
+check = cfg.get('check', cfg['texts'])
 
 def norm(t):
     t = unicodedata.normalize('NFKD', t.lower())
@@ -34,7 +36,7 @@ for uid, text in cfg['texts'].items():
         torchaudio.save(path, wav, tts.sr)
         segs, _ = asr.transcribe(path, language=asr_lang, beam_size=5)
         heard = ' '.join(s.text for s in segs)
-        score = difflib.SequenceMatcher(None, norm(text), norm(heard)).ratio()
+        score = difflib.SequenceMatcher(None, norm(check[uid]), norm(heard)).ratio()
         if score > best[0]:
             best = (score, wav, heard)
         print(f'{lang} {uid} deneme {attempt + 1}: {score:.2f} | {heard}', flush=True)
