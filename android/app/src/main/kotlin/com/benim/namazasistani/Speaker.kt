@@ -22,7 +22,7 @@ class Speaker(
     private var pending: Req? = null
     private var appliedVoice: String? = null
 
-    private data class Req(val text: String, val rate: Float, val pitch: Float, val voice: String, val token: Int)
+    private data class Req(val text: String, val rate: Float, val pitch: Float, val voice: String, val lang: String, val token: Int)
     private var current = -1
 
     private lateinit var tts: TextToSpeech
@@ -46,12 +46,26 @@ class Speaker(
                 override fun onStop(id: String?, interrupted: Boolean) { id?.toIntOrNull()?.let(onDone) }
             })
         }
-        pending?.let { pending = null; speak(it.text, it.rate, it.pitch, it.voice, it.token) }
+        pending?.let { pending = null; speak(it.text, it.rate, it.pitch, it.voice, it.lang, it.token) }
+    }
+
+    private var lang = "tr"
+    private var appliedLang: String? = null
+
+    /** Dili değiştirir; o dilde ses paketi yoksa false. */
+    private fun applyLang(code: String): Boolean {
+        if (code == appliedLang) return turkish
+        appliedLang = code
+        appliedVoice = null
+        lang = code
+        val r = tts.setLanguage(Locale(code))
+        turkish = r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED
+        return turkish
     }
 
     private fun turkishVoices(): List<Voice> = try {
         (tts.voices ?: emptySet())
-            .filter { it.locale.language == "tr" }
+            .filter { it.locale.language == lang }
             .sortedWith(compareBy({ it.isNetworkConnectionRequired }, { it.name }))
     } catch (_: Exception) { emptyList() }
 
@@ -66,8 +80,9 @@ class Speaker(
         }
     }
 
-    fun voices(): List<Map<String, Any?>> {
+    fun voices(code: String): List<Map<String, Any?>> {
         if (!ready) return emptyList()
+        applyLang(code)
         return turkishVoices().map {
             mapOf("name" to it.name, "male" to maleGuess(it), "network" to it.isNetworkConnectionRequired)
         }
@@ -81,22 +96,25 @@ class Speaker(
         if (key == appliedVoice) return
         appliedVoice = key
         if (v != null) try { tts.voice = v } catch (_: Exception) {}
-        else tts.setLanguage(Locale("tr", "TR"))
+        else tts.setLanguage(Locale(lang))
     }
 
-    fun status(): Map<String, Boolean> = mapOf("ready" to ready, "turkish" to turkish)
+    fun status(code: String): Map<String, Boolean> {
+        if (ready) applyLang(code)
+        return mapOf("ready" to ready, "turkish" to turkish)
+    }
 
     /** false: konuşma motoru yok (çağıran süreye göre devam eder). */
-    fun speak(text: String, rate: Float, pitch: Float, voice: String, token: Int): Boolean {
+    fun speak(text: String, rate: Float, pitch: Float, voice: String, lang: String, token: Int): Boolean {
         if (!initialized) {
-            pending = Req(text, rate, pitch, voice, token)
+            pending = Req(text, rate, pitch, voice, lang, token)
             return true
         }
         if (!ready) {
             onDone(token)
             return false
         }
-        if (!turkish) {
+        if (!applyLang(lang)) {
             onDone(token)
             return false
         }

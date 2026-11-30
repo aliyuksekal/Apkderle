@@ -1,3 +1,4 @@
+import 'i18n.dart';
 import 'dart:async';
 
 import 'package:flutter/services.dart';
@@ -23,7 +24,7 @@ class AssetAudio {
     final c = _done;
     _done = null;
     if (m['event'] == 'error') {
-      _problems.add('Ses çalınamadı. ${m['detail'] ?? ''}'.trim());
+      _problems.add(tx('Ses çalınamadı. {0}', [m['detail'] ?? '']).trim());
       c?.complete(false);
     } else {
       c?.complete(true);
@@ -44,12 +45,14 @@ class AssetAudio {
         'speed': speed,
       });
       if (vol == 0) {
-        _problems.add('Telefonun medya sesi kapalı. Ses tuşuyla sesi açın.');
+        _problems.add(
+          tx('Telefonun medya sesi kapalı. Ses tuşuyla sesi açın.'),
+        );
       }
     } on MissingPluginException {
       _finish(false);
     } on PlatformException catch (e) {
-      _problems.add('Ses çalınamadı: ${e.message}');
+      _problems.add(tx('Ses çalınamadı: {0}', [e.message]));
       _finish(false);
     }
     return c.future;

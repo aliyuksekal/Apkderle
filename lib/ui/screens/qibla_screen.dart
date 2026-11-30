@@ -1,3 +1,4 @@
+import '../../core/i18n.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -21,7 +22,7 @@ class QiblaScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = context.settings;
     return Scaffold(
-      appBar: AppBar(title: const Text('Kıble + Dua')),
+      appBar: AppBar(title: Text(tx('Kıble + Dua'))),
       body: SafeArea(
         child: ListenableBuilder(
           listenable: s,
@@ -31,9 +32,10 @@ class QiblaScreen extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
               children: [
                 if (place == null)
-                  const NoticeBox(
-                    text:
-                        'Kıble yönünü hesaplamak için önce Ana Sayfa\'dan şehrinizi seçin.',
+                  NoticeBox(
+                    text: tx(
+                      'Kıble yönünü hesaplamak için önce Ana Sayfa\'dan şehrinizi seçin.',
+                    ),
                     warning: true,
                   )
                 else
@@ -128,12 +130,15 @@ class _CompassState extends State<_Compass> {
     if (noSensor || (r == null && !widget.active)) {
       return Column(
         children: [
-          _QiblaValue(text: 'Kıble yönü: $q°'),
+          _QiblaValue(text: tx('Kıble yönü: {0}°', [q])),
           const SizedBox(height: 12),
           NoticeBox(
             text: noSensor
-                ? 'Bu telefonda pusula algılayıcısı bulunamadı. Kıble, kuzeyden saat yönünde $q° (${compassPoint(qibla)}) yöndedir. Bir pusula veya güneşin konumuyla yönü bulabilirsiniz.'
-                : 'Pusula hazırlanıyor…',
+                ? tx(
+                    'Bu telefonda pusula algılayıcısı bulunamadı. Kıble, kuzeyden saat yönünde {0}° ({1}) yöndedir. Bir pusula veya güneşin konumuyla yönü bulabilirsiniz.',
+                    [q, compassPoint(qibla)],
+                  )
+                : tx('Pusula hazırlanıyor…'),
             warning: noSensor,
           ),
         ],
@@ -145,13 +150,13 @@ class _CompassState extends State<_Compass> {
     final aligned = r != null && _wasAligned;
     final String hint;
     if (r == null) {
-      hint = 'Pusula hazırlanıyor…';
+      hint = tx('Pusula hazırlanıyor…');
     } else if (aligned) {
-      hint = 'Kıble bulundu ✓';
+      hint = tx('Kıble bulundu ✓');
     } else if (diff > 0) {
-      hint = 'Sağa dönün (${diff.abs().round()}°)';
+      hint = tx('Sağa dönün ({0}°)', [diff.abs().round()]);
     } else {
-      hint = 'Sola dönün (${diff.abs().round()}°)';
+      hint = tx('Sola dönün ({0}°)', [diff.abs().round()]);
     }
 
     return LayoutBuilder(
@@ -161,7 +166,7 @@ class _CompassState extends State<_Compass> {
           children: [
             Semantics(
               liveRegion: true,
-              label: 'Kıble yönü $q derece. $hint',
+              label: tx('Kıble yönü {0} derece. {1}', [q, hint]),
               excludeSemantics: true,
               child: SizedBox(
                 width: size,
@@ -177,7 +182,7 @@ class _CompassState extends State<_Compass> {
               ),
             ),
             const SizedBox(height: 14),
-            _QiblaValue(text: 'Kıble yönünüz: $q°'),
+            _QiblaValue(text: tx('Kıble yönünüz: {0}°', [q])),
             const SizedBox(height: 8),
             Text(
               hint,
@@ -191,16 +196,18 @@ class _CompassState extends State<_Compass> {
             ),
             if (r != null && r.needsCalibration) ...[
               const SizedBox(height: 12),
-              const NoticeBox(
+              NoticeBox(
                 warning: true,
-                text:
-                    'Pusula ayarı zayıf. Telefonu düz tutun ve havada birkaç kez sekiz (8) çizin. Mıknatıs, hoparlör ve metal eşyalardan uzak durun.',
+                text: tx(
+                  'Pusula ayarı zayıf. Telefonu düz tutun ve havada birkaç kez sekiz (8) çizin. Mıknatıs, hoparlör ve metal eşyalardan uzak durun.',
+                ),
               ),
             ] else ...[
               const SizedBox(height: 12),
-              const NoticeBox(
-                text:
-                    'Telefonu yere paralel, düz tutun. Yön, manyetik sapma düzeltilerek coğrafi kuzeye göre gösterilir.',
+              NoticeBox(
+                text: tx(
+                  'Telefonu yere paralel, düz tutun. Yön, manyetik sapma düzeltilerek coğrafi kuzeye göre gösterilir.',
+                ),
               ),
             ],
           ],
@@ -275,18 +282,18 @@ class _DialPainter extends CustomPainter {
       );
     }
 
-    // Yön harfleri (Türkçe: K, D, G, B)
-    const letters = {'K': 0.0, 'D': 90.0, 'G': 180.0, 'B': 270.0};
+    // Yön harfleri (seçili dilde: K, D, G, B / N, E, S, W …)
+    final north = tx('K');
+    final letters = {north: 0.0, tx('D'): 90.0, tx('G'): 180.0, tx('B'): 270.0};
     letters.forEach((l, deg) {
       final a = deg * math.pi / 180;
       final tp = TextPainter(
         text: TextSpan(
           text: l,
           style: TextStyle(
-            fontFamily: 'Roboto',
             fontSize: r * .16,
             fontWeight: FontWeight.w800,
-            color: l == 'K' ? cs.secondary : cs.onPrimary,
+            color: l == north ? cs.secondary : cs.onPrimary,
           ),
         ),
         textDirection: TextDirection.ltr,

@@ -1,3 +1,4 @@
+import '../../core/i18n.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/settings.dart';
@@ -14,8 +15,8 @@ class VoiceScreen extends StatefulWidget {
 }
 
 class _VoiceScreenState extends State<VoiceScreen> {
-  static const sample =
-      'Allâhü ekber. Sübhânekellâhümme ve bi hamdik, ve tebârakesmük.';
+  static String get sample =>
+      tx('Allâhü ekber. Sübhânekellâhümme ve bi hamdik, ve tebârakesmük.');
   late Future<List<TtsVoice>> _voices = Speech.instance.voices();
 
   @override
@@ -34,18 +35,22 @@ class _VoiceScreenState extends State<VoiceScreen> {
 
   String _label(TtsVoice v, int i) {
     final g = switch (v.male) {
-      true => ' · erkek',
-      false => ' · kadın',
+      true => tx(' · erkek'),
+      false => tx(' · kadın'),
       null => '',
     };
-    return 'Ses ${i + 1}$g${v.network ? ' · internet ister' : ''}';
+    return tx('Ses {0}{1}{2}', [
+      i + 1,
+      g,
+      v.network ? tx(' · internet ister') : '',
+    ]);
   }
 
   @override
   Widget build(BuildContext context) {
     final s = context.settings;
     return Scaffold(
-      appBar: AppBar(title: const Text('Hoca Sesi')),
+      appBar: AppBar(title: Text(tx('Hoca Sesi'))),
       body: FutureBuilder<List<TtsVoice>>(
         future: _voices,
         builder: (context, snap) {
@@ -53,15 +58,16 @@ class _VoiceScreenState extends State<VoiceScreen> {
           return ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              const NoticeBox(
-                text:
-                    'Fatiha ve sureleri hafız okur. Niyet, tekbir ve duaları telefonun konuşma sesi okur. Her sesi 🔊 ile dinleyin, beğendiğinize dokunun.',
+              NoticeBox(
+                text: tx(
+                  'Namazda her şeyi hafız ve hocamız okur. Telefonun konuşma sesi yalnızca duyuruları ve Büyüklerimiz Modu\'nda dokunduğunuz yazıları okur. Her sesi 🔊 ile dinleyin, beğendiğinize dokunun.',
+                ),
               ),
               const SizedBox(height: 12),
               SwitchListTile(
                 secondary: const Icon(Icons.graphic_eq_rounded, size: 32),
-                title: const Text('Kalın ses'),
-                subtitle: const Text('Sesi erkek sesine yaklaştırır'),
+                title: Text(tx('Kalın ses')),
+                subtitle: Text(tx('Sesi erkek sesine yaklaştırır')),
                 value: s.deepVoice,
                 onChanged: s.setDeepVoice,
               ),
@@ -73,7 +79,7 @@ class _VoiceScreenState extends State<VoiceScreen> {
                   children: [
                     ListTile(
                       leading: const Radio<String>(value: ''),
-                      title: const Text('Otomatik (erkek ses varsa o)'),
+                      title: Text(tx('Otomatik (erkek ses varsa o)')),
                       trailing: IconButton(
                         iconSize: 34,
                         icon: const Icon(Icons.volume_up_rounded),
@@ -96,10 +102,12 @@ class _VoiceScreenState extends State<VoiceScreen> {
                 ),
               ),
               if (snap.connectionState == ConnectionState.done && list.isEmpty)
-                const Padding(
+                Padding(
                   padding: EdgeInsets.symmetric(vertical: 12),
                   child: Text(
-                    'Telefonda Türkçe ses bulunamadı. Aşağıdan konuşma ayarlarını açıp "Google Konuşma Hizmetleri"nde Türkçe sesi indirin.',
+                    tx(
+                      'Telefonda bu dil için konuşma sesi bulunamadı. Aşağıdan konuşma ayarlarını açıp "Google Konuşma Hizmetleri"nde bu dilin sesini indirin.',
+                    ),
                   ),
                 ),
               const SizedBox(height: 12),
@@ -108,12 +116,12 @@ class _VoiceScreenState extends State<VoiceScreen> {
                   await Speech.instance.openSettings();
                 },
                 icon: const Icon(Icons.settings_voice_rounded),
-                label: const Text('Telefonun konuşma ayarları'),
+                label: Text(tx('Telefonun konuşma ayarları')),
               ),
               TextButton(
                 onPressed: () =>
                     setState(() => _voices = Speech.instance.voices()),
-                child: const Text('Sesleri yenile'),
+                child: Text(tx('Sesleri yenile')),
               ),
             ],
           );

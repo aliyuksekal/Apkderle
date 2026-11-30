@@ -1,3 +1,4 @@
+import 'i18n.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -10,14 +11,14 @@ enum ReadingSpeed { slow, normal, fast }
 enum ZikrAnnounce { everyTap, everyTen, off }
 
 extension MadhabLabel on Madhab {
-  String get label => this == Madhab.hanefi ? 'Hanefi' : 'Şafi';
+  String get label => this == Madhab.hanefi ? tx('Hanefi') : tx('Şafi');
 }
 
 extension ReadingSpeedX on ReadingSpeed {
   String get label => switch (this) {
-    ReadingSpeed.slow => 'Yavaş',
-    ReadingSpeed.normal => 'Normal',
-    ReadingSpeed.fast => 'Hızlı',
+    ReadingSpeed.slow => tx('Yavaş'),
+    ReadingSpeed.normal => tx('Normal'),
+    ReadingSpeed.fast => tx('Hızlı'),
   };
 
   /// Hafız kaydının çalma hızı (perde korunur).
@@ -33,6 +34,13 @@ extension ReadingSpeedX on ReadingSpeed {
     ReadingSpeed.slow => 1.0,
     ReadingSpeed.normal => 1.12,
     ReadingSpeed.fast => 1.25,
+  };
+
+  /// Secdeden ayağa kalkış tekbirinden sonra bekleme (saniye).
+  int get riseSeconds => switch (this) {
+    ReadingSpeed.slow => 6,
+    ReadingSpeed.normal => 5,
+    ReadingSpeed.fast => 4,
   };
 
   double get speechRate => switch (this) {
@@ -76,6 +84,22 @@ class AppSettings extends ChangeNotifier {
     Speech.instance
       ..voice = ttsVoice
       ..pitch = deepVoice ? 0.82 : 1.0;
+  }
+
+  static const _kLang = 'app_lang';
+
+  /// Uygulama dili (ilk açılışta telefonun dili).
+  AppLang get appLang {
+    final c = _p.getString(_kLang);
+    return c == null ? deviceLang() : langFromCode(c);
+  }
+
+  bool get langChosen => _p.getString(_kLang) != null;
+
+  Future<void> setAppLang(AppLang l) async {
+    await _p.setString(_kLang, l.code);
+    await I18n.load(l);
+    notifyListeners();
   }
 
   static const _kVoice = 'tts_voice';
@@ -122,7 +146,7 @@ class AppSettings extends ChangeNotifier {
   Madhab get madhab =>
       Madhab.values.asNameMap()[_p.getString(_kMadhab)] ?? Madhab.hanefi;
   List<String> get knownSurahs =>
-      _p.getStringList(_kSurahs) ?? const ['Fatiha', 'İhlas'];
+      _p.getStringList(_kSurahs) ?? ['Fatiha', 'İhlas'];
   ReadingSpeed get readingSpeed =>
       ReadingSpeed.values.asNameMap()[_p.getString(_kSpeed)] ??
       ReadingSpeed.slow;

@@ -1,3 +1,4 @@
+import 'i18n.dart';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -65,7 +66,7 @@ class ReminderSettings extends ChangeNotifier {
       prayers = ((m['prayers'] as List?) ?? const [])
           .map((e) => PrayerName.values.byName(e as String))
           .toSet();
-      medicines = ((m['medicines'] as List?) ?? const [])
+      medicines = ((m['medicines'] as List?) ?? [])
           .map((e) => Medicine.fromJson(e as Map<String, dynamic>))
           .toList();
     } catch (_) {}
@@ -92,13 +93,7 @@ class ReminderSettings extends ChangeNotifier {
 
 /// Planlanacak tek bildirim (test edilebilir saf veri).
 class PlannedNotification {
-  const PlannedNotification(
-    this.id,
-    this.atUtc,
-    this.title,
-    this.body,
-    this.channel,
-  );
+  PlannedNotification(this.id, this.atUtc, this.title, this.body, this.channel);
   final int id;
   final DateTime atUtc;
   final String title;
@@ -137,11 +132,11 @@ List<PlannedNotification> planNotifications({
         if (!at.isAfter(nowUtc)) continue;
         final title = p.isPrayer
             ? (r.minutesBefore == 0
-                  ? '${p.label} vakti girdi'
-                  : '${p.label} vaktine ${r.minutesBefore} dk var')
+                  ? tx('{0} vakti girdi', [p.label])
+                  : tx('{0} vaktine {1} dk var', [p.label, r.minutesBefore]))
             : (r.minutesBefore == 0
-                  ? 'Güneş doğdu'
-                  : 'Güneş doğuşuna ${r.minutesBefore} dk var');
+                  ? tx('Güneş doğdu')
+                  : tx('Güneş doğuşuna {0} dk var', [r.minutesBefore]));
         out.add(
           PlannedNotification(
             d * 10 + p.index,
@@ -173,7 +168,7 @@ List<PlannedNotification> planNotifications({
           PlannedNotification(
             1000 + mi * 200 + ti * 30 + d,
             at,
-            'İlaç vakti',
+            tx('İlaç vakti'),
             '${m.name} • ${m.times[ti]}',
             'ilac',
           ),
@@ -194,10 +189,10 @@ class ReminderScheduler {
   bool _ready = false;
 
   /// Ezan seçenekleri: kanal kimliği, ad, res/raw dosyası.
-  static const ezanOptions = <String, (String, String?)>{
-    'ezan1': ('Ezan 1', 'ezan1'),
-    'ezan2': ('Ezan 2', 'ezan2'),
-    'bildirim': ('Kısa bildirim sesi', null),
+  static Map<String, (String, String?)> get ezanOptions => {
+    'ezan1': (tx('Ezan 1'), 'ezan1'),
+    'ezan2': (tx('Ezan 2'), 'ezan2'),
+    'bildirim': (tx('Kısa bildirim sesi'), null),
   };
 
   static String vakitChannel(String sound) => 'vakit_$sound';
@@ -216,8 +211,8 @@ class ReminderScheduler {
       await a?.createNotificationChannel(
         AndroidNotificationChannel(
           vakitChannel(e.key),
-          'Namaz vakti — ${e.value.$1}',
-          description: 'Vakit girince hatırlatma',
+          tx('Namaz vakti — {0}', [e.value.$1]),
+          description: tx('Vakit girince hatırlatma'),
           importance: Importance.max,
           sound: raw == null ? null : RawResourceAndroidNotificationSound(raw),
           audioAttributesUsage: raw == null
@@ -227,10 +222,10 @@ class ReminderScheduler {
       );
     }
     await a?.createNotificationChannel(
-      const AndroidNotificationChannel(
+      AndroidNotificationChannel(
         'ilac',
-        'İlaç hatırlatma',
-        description: 'İlaç saatleri',
+        tx('İlaç hatırlatma'),
+        description: tx('İlaç saatleri'),
         importance: Importance.max,
       ),
     );
@@ -244,8 +239,8 @@ class ReminderScheduler {
       android: AndroidNotificationDetails(
         isVakit ? vakitChannel(r.ezanSound) : 'ilac',
         isVakit
-            ? 'Namaz vakti — ${ezanOptions[r.ezanSound]?.$1 ?? ''}'
-            : 'İlaç hatırlatma',
+            ? tx('Namaz vakti — {0}', [ezanOptions[r.ezanSound]?.$1 ?? ''])
+            : tx('İlaç hatırlatma'),
         importance: Importance.max,
         priority: Priority.max,
         category: isVakit
@@ -267,17 +262,17 @@ class ReminderScheduler {
     try {
       await _init();
       if (await _android?.areNotificationsEnabled() == false) {
-        return 'Bildirim izni kapalı. Telefon ayarlarından açın.';
+        return tx('Bildirim izni kapalı. Telefon ayarlarından açın.');
       }
       await _plugin.show(
         id: 9999,
-        title: 'Deneme: Öğle vakti girdi',
-        body: 'Bildirimler çalışıyor.',
+        title: tx('Deneme: Öğle vakti girdi'),
+        body: tx('Bildirimler çalışıyor.'),
         notificationDetails: _details('vakit', r),
       );
       return null;
     } catch (e) {
-      return 'Bildirim gösterilemedi: $e';
+      return tx('Bildirim gösterilemedi: {0}', [e]);
     }
   }
 
@@ -292,8 +287,8 @@ class ReminderScheduler {
           DateTime.now().toUtc().add(const Duration(minutes: 1)),
           tz.UTC,
         ),
-        title: 'Deneme: 1 dakika doldu',
-        body: 'Zamanlı bildirimler çalışıyor.',
+        title: tx('Deneme: 1 dakika doldu'),
+        body: tx('Zamanlı bildirimler çalışıyor.'),
         androidScheduleMode: exact
             ? AndroidScheduleMode.exactAllowWhileIdle
             : AndroidScheduleMode.inexactAllowWhileIdle,
@@ -301,9 +296,11 @@ class ReminderScheduler {
       );
       return exact
           ? null
-          : 'Tam zamanlı alarm izni kapalı; bildirim birkaç dakika gecikebilir.';
+          : tx(
+              'Tam zamanlı alarm izni kapalı; bildirim birkaç dakika gecikebilir.',
+            );
     } catch (e) {
-      return 'Bildirim kurulamadı: $e';
+      return tx('Bildirim kurulamadı: {0}', [e]);
     }
   }
 

@@ -1,3 +1,4 @@
+import '../../core/i18n.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/native.dart';
@@ -8,6 +9,7 @@ import '../../core/vibration_patterns.dart';
 import '../app_scope.dart';
 import '../widgets.dart';
 import 'city_picker_screen.dart';
+import 'language_screen.dart';
 import 'pro_screens.dart';
 import 'voice_screen.dart';
 
@@ -18,7 +20,7 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = context.settings;
     return Scaffold(
-      appBar: AppBar(title: const Text('Profil / Ayarlar')),
+      appBar: AppBar(title: Text(tx('Profil / Ayarlar'))),
       body: SafeArea(
         child: ListenableBuilder(
           listenable: s,
@@ -31,8 +33,8 @@ class ProfileScreen extends StatelessWidget {
                   children: [
                     ListTile(
                       leading: const Icon(Icons.location_on_rounded, size: 34),
-                      title: const Text('Şehir Seçimi'),
-                      subtitle: Text(place?.name ?? 'Seçilmedi'),
+                      title: Text(tx('Şehir Seçimi')),
+                      subtitle: Text(place?.name ?? tx('Seçilmedi')),
                       trailing: const Icon(
                         Icons.chevron_right_rounded,
                         size: 32,
@@ -42,25 +44,23 @@ class ProfileScreen extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 12),
-                _PremiumTile(
-                  onTap: () => _push(context, const PremiumScreen()),
-                ),
+                _PremiumTile(onTap: () => _push(context, PremiumScreen())),
                 const SizedBox(height: 12),
                 _Card(
                   children: [
-                    _sectionTitle(context, 'Pro Özellikler'),
+                    _sectionTitle(context, tx('Pro Özellikler')),
                     _proTile(
                       context,
                       Icons.notifications_active_rounded,
-                      'Namaz + İlaç Hatırlatma',
-                      'Vakit ve ilaç saatinde bildirim',
+                      tx('Namaz + İlaç Hatırlatma'),
+                      tx('Vakit ve ilaç saatinde bildirim'),
                       const RemindersScreen(),
                     ),
                     _proTile(
                       context,
                       Icons.calculate_rounded,
-                      'Kaza Namazı Sayacı',
-                      'Kılınmayan vakitler otomatik sayılır',
+                      tx('Kaza Namazı Sayacı'),
+                      tx('Kılınmayan vakitler otomatik sayılır'),
                       const KazaScreen(),
                     ),
                     SwitchListTile(
@@ -70,14 +70,16 @@ class ProfileScreen extends StatelessWidget {
                             : Icons.lock_rounded,
                         size: 32,
                       ),
-                      title: const Text('Büyüklerimiz Modu'),
-                      subtitle: const Text(
-                        'Çok büyük yazı, sade ana ekran; dokunulan her şey sesli okunur',
+                      title: Text(tx('Büyüklerimiz Modu')),
+                      subtitle: Text(
+                        tx(
+                          'Çok büyük yazı, sade ana ekran; dokunulan her şey sesli okunur',
+                        ),
                       ),
                       value: s.nineMode && context.premium.isPremium,
                       onChanged: (v) {
                         if (!context.premium.isPremium) {
-                          _push(context, const PremiumScreen());
+                          _push(context, PremiumScreen());
                           return;
                         }
                         s.setNineMode(v);
@@ -88,23 +90,37 @@ class ProfileScreen extends StatelessWidget {
                 const SizedBox(height: 12),
                 _Card(
                   children: [
-                    _sectionTitle(context, 'Kolay Kullanım'),
+                    _sectionTitle(context, tx('Kolay Kullanım')),
                     SwitchListTile(
                       secondary: const Icon(
                         Icons.text_increase_rounded,
                         size: 32,
                       ),
-                      title: const Text('Büyük Yazı ve Kolay Kullanım'),
+                      title: Text(tx('Büyük Yazı ve Kolay Kullanım')),
                       value: s.largeText,
                       onChanged: s.setLargeText,
                     ),
                     ListTile(
+                      leading: const Icon(Icons.language_rounded, size: 32),
+                      title: Text(
+                        I18n.lang == AppLang.tr
+                            ? 'Dil'
+                            : '${tx('Dil')} / Language',
+                      ),
+                      subtitle: Text(s.appLang.nativeName),
+                      trailing: const Icon(
+                        Icons.chevron_right_rounded,
+                        size: 32,
+                      ),
+                      onTap: () => _push(context, const LanguageScreen()),
+                    ),
+                    ListTile(
                       leading: const Icon(Icons.dark_mode_rounded, size: 32),
-                      title: const Text('Görünüm'),
+                      title: Text(tx('Görünüm')),
                       subtitle: Text(switch (s.themeMode) {
-                        ThemeMode.system => 'Telefona göre',
-                        ThemeMode.light => 'Açık',
-                        ThemeMode.dark => 'Koyu',
+                        ThemeMode.system => tx('Telefona göre'),
+                        ThemeMode.light => tx('Açık'),
+                        ThemeMode.dark => tx('Koyu'),
                       }),
                       trailing: const Icon(
                         Icons.chevron_right_rounded,
@@ -112,13 +128,13 @@ class ProfileScreen extends StatelessWidget {
                       ),
                       onTap: () => _choose<ThemeMode>(
                         context,
-                        title: 'Görünüm',
+                        title: tx('Görünüm'),
                         values: ThemeMode.values,
                         current: s.themeMode,
                         label: (m) => switch (m) {
-                          ThemeMode.system => 'Telefona göre',
-                          ThemeMode.light => 'Açık',
-                          ThemeMode.dark => 'Koyu',
+                          ThemeMode.system => tx('Telefona göre'),
+                          ThemeMode.light => tx('Açık'),
+                          ThemeMode.dark => tx('Koyu'),
                         },
                         onPick: s.setThemeMode,
                       ),
@@ -128,10 +144,10 @@ class ProfileScreen extends StatelessWidget {
                 const SizedBox(height: 12),
                 _Card(
                   children: [
-                    _sectionTitle(context, 'Ses ve Titreşim'),
+                    _sectionTitle(context, tx('Ses ve Titreşim')),
                     ListTile(
                       leading: const Icon(Icons.speed_rounded, size: 32),
-                      title: const Text('Okuma Hızı'),
+                      title: Text(tx('Okuma Hızı')),
                       subtitle: Text(s.readingSpeed.label),
                       trailing: const Icon(
                         Icons.chevron_right_rounded,
@@ -139,7 +155,7 @@ class ProfileScreen extends StatelessWidget {
                       ),
                       onTap: () => _choose<ReadingSpeed>(
                         context,
-                        title: 'Okuma Hızı',
+                        title: tx('Okuma Hızı'),
                         values: ReadingSpeed.values,
                         current: s.readingSpeed,
                         label: (v) => v.label,
@@ -151,9 +167,9 @@ class ProfileScreen extends StatelessWidget {
                         Icons.record_voice_over_rounded,
                         size: 32,
                       ),
-                      title: const Text('Hoca Sesi'),
+                      title: Text(tx('Hoca Sesi')),
                       subtitle: Text(
-                        s.ttsVoice.isEmpty ? 'Otomatik' : 'Seçili ses',
+                        s.ttsVoice.isEmpty ? tx('Otomatik') : tx('Seçili ses'),
                       ),
                       trailing: const Icon(
                         Icons.chevron_right_rounded,
@@ -163,24 +179,24 @@ class ProfileScreen extends StatelessWidget {
                     ),
                     SwitchListTile(
                       secondary: const Icon(Icons.vibration_rounded, size: 32),
-                      title: const Text('Titreşim'),
+                      title: Text(tx('Titreşim')),
                       value: s.vibrationOn,
                       onChanged: s.setVibration,
                     ),
                     ListTile(
                       leading: const Icon(Icons.touch_app_rounded, size: 32),
-                      title: const Text('Titreşim Dilini Dene'),
-                      subtitle: const Text('Rükû, secde, oturma, bitiş'),
+                      title: Text(tx('Titreşim Dilini Dene')),
+                      subtitle: Text(tx('Rükû, secde, oturma, bitiş')),
                       trailing: const Icon(
                         Icons.chevron_right_rounded,
                         size: 32,
                       ),
-                      onTap: () => _push(context, const VibrationTestScreen()),
+                      onTap: () => _push(context, VibrationTestScreen()),
                     ),
                     SwitchListTile(
                       secondary: const Icon(Icons.volume_up_rounded, size: 32),
-                      title: const Text('Sesli Geri Bildirim'),
-                      subtitle: const Text('Zikirmatik dokunuş sesi'),
+                      title: Text(tx('Sesli Geri Bildirim')),
+                      subtitle: Text(tx('Zikirmatik dokunuş sesi')),
                       value: s.soundFeedback,
                       onChanged: s.setSoundFeedback,
                     ),
@@ -189,9 +205,11 @@ class ProfileScreen extends StatelessWidget {
                         Icons.screen_lock_portrait_rounded,
                         size: 32,
                       ),
-                      title: const Text('Ekran kararsa ses devam etsin'),
-                      subtitle: const Text(
-                        'Rehber sırasında kalıcı bir bildirim görünür. Bazı telefonlarda pil tasarrufu ayarından bu uygulamaya izin vermeniz gerekebilir.',
+                      title: Text(tx('Ekran kararsa ses devam etsin')),
+                      subtitle: Text(
+                        tx(
+                          'Rehber sırasında kalıcı bir bildirim görünür. Bazı telefonlarda pil tasarrufu ayarından bu uygulamaya izin vermeniz gerekebilir.',
+                        ),
                       ),
                       isThreeLine: true,
                       value: s.keepAudioScreenOff,
@@ -202,13 +220,11 @@ class ProfileScreen extends StatelessWidget {
                         Icons.record_voice_over_rounded,
                         size: 32,
                       ),
-                      title: const Text(
-                        'Ekran okuyucu zikir sayısını söylesin',
-                      ),
+                      title: Text(tx('Ekran okuyucu zikir sayısını söylesin')),
                       subtitle: Text(switch (s.zikrAnnounce) {
-                        ZikrAnnounce.everyTap => 'Her dokunuşta',
-                        ZikrAnnounce.everyTen => 'Her 10 zikirde',
-                        ZikrAnnounce.off => 'Kapalı',
+                        ZikrAnnounce.everyTap => tx('Her dokunuşta'),
+                        ZikrAnnounce.everyTen => tx('Her 10 zikirde'),
+                        ZikrAnnounce.off => tx('Kapalı'),
                       }),
                       trailing: const Icon(
                         Icons.chevron_right_rounded,
@@ -216,13 +232,13 @@ class ProfileScreen extends StatelessWidget {
                       ),
                       onTap: () => _choose<ZikrAnnounce>(
                         context,
-                        title: 'Zikir sayısını söyleme',
+                        title: tx('Zikir sayısını söyleme'),
                         values: ZikrAnnounce.values,
                         current: s.zikrAnnounce,
                         label: (v) => switch (v) {
-                          ZikrAnnounce.everyTap => 'Her dokunuşta',
-                          ZikrAnnounce.everyTen => 'Her 10 zikirde',
-                          ZikrAnnounce.off => 'Kapalı',
+                          ZikrAnnounce.everyTap => tx('Her dokunuşta'),
+                          ZikrAnnounce.everyTen => tx('Her 10 zikirde'),
+                          ZikrAnnounce.off => tx('Kapalı'),
                         },
                         onPick: s.setZikrAnnounce,
                       ),
@@ -232,18 +248,21 @@ class ProfileScreen extends StatelessWidget {
                 const SizedBox(height: 12),
                 _Card(
                   children: [
-                    _sectionTitle(context, 'Namaz Rehberi'),
+                    _sectionTitle(context, tx('Namaz Rehberi')),
                     ListTile(
                       leading: const Icon(Icons.menu_book_rounded, size: 32),
-                      title: const Text('Mezhep ve Sure Tercihleri'),
+                      title: Text(tx('Mezhep ve Sure Tercihleri')),
                       subtitle: Text(
-                        '${s.madhab.label} • ${s.knownSurahs.length} sure',
+                        tx('{0} • {1} sure', [
+                          s.madhab.label,
+                          s.knownSurahs.length,
+                        ]),
                       ),
                       trailing: const Icon(
                         Icons.chevron_right_rounded,
                         size: 32,
                       ),
-                      onTap: () => _push(context, const MadhabSurahScreen()),
+                      onTap: () => _push(context, MadhabSurahScreen()),
                     ),
                   ],
                 ),
@@ -252,8 +271,8 @@ class ProfileScreen extends StatelessWidget {
                   children: [
                     ListTile(
                       leading: const Icon(Icons.info_rounded, size: 32),
-                      title: const Text('Uygulama Hakkında'),
-                      subtitle: const Text('Gizlilik, izinler, kaynaklar'),
+                      title: Text(tx('Uygulama Hakkında')),
+                      subtitle: Text(tx('Gizlilik, izinler, kaynaklar')),
                       trailing: const Icon(
                         Icons.chevron_right_rounded,
                         size: 32,
@@ -289,7 +308,7 @@ class ProfileScreen extends StatelessWidget {
       trailing: const Icon(Icons.chevron_right_rounded, size: 32),
       onTap: () => pro || lockedOpens
           ? _push(context, page)
-          : _push(context, const PremiumScreen()),
+          : _push(context, PremiumScreen()),
     );
   }
 
@@ -378,15 +397,15 @@ class _PremiumTile extends StatelessWidget {
                   children: [
                     Text(
                       context.premium.isPremium
-                          ? "Pro Paket etkin"
-                          : "Pro Pakete Geç",
+                          ? tx('Pro Paket etkin')
+                          : tx('Pro Pakete Geç'),
                       style: Theme.of(context).textTheme.headlineSmall!
                           .copyWith(color: cs.onSecondary),
                     ),
                     Text(
                       context.premium.isPremium
-                          ? 'Allah razı olsun, destek için teşekkürler'
-                          : 'Sanal imam, aile takibi, hatırlatma…',
+                          ? tx('Allah razı olsun, destek için teşekkürler')
+                          : tx('Sanal imam, hatırlatma, kaza sayacı…'),
                       style: Theme.of(
                         context,
                       ).textTheme.bodyMedium!.copyWith(color: cs.onSecondary),
@@ -416,42 +435,45 @@ class VibrationTestScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final signals = [Signal.ruku, Signal.secde, Signal.transition, Signal.done];
     return Scaffold(
-      appBar: AppBar(title: const Text('Titreşim Dili')),
+      appBar: AppBar(title: Text(tx('Titreşim Dili'))),
       body: SafeArea(
         child: FutureBuilder<bool>(
           future: NativeBridge.instance.hasVibrator(),
           builder: (context, snap) => ListView(
-            padding: const EdgeInsets.all(16),
+            padding: EdgeInsets.all(16),
             children: [
               if (snap.data == false)
-                const Padding(
+                Padding(
                   padding: EdgeInsets.only(bottom: 12),
                   child: NoticeBox(
                     warning: true,
-                    text:
-                        'Bu telefonda titreşim motoru bulunamadı. Rehberde geçişler ekranda büyük yazıyla gösterilir.',
+                    text: tx(
+                      'Bu telefonda titreşim motoru bulunamadı. Rehberde geçişler ekranda büyük yazıyla gösterilir.',
+                    ),
                   ),
                 ),
               if (!context.settings.vibrationOn)
-                const Padding(
+                Padding(
                   padding: EdgeInsets.only(bottom: 12),
                   child: NoticeBox(
                     warning: true,
-                    text: 'Titreşim ayarlardan kapalı. Deneme yine de çalışır.',
+                    text: tx(
+                      'Titreşim ayarlardan kapalı. Deneme yine de çalışır.',
+                    ),
                   ),
                 ),
               for (final s in signals) ...[
                 FilledButton.icon(
                   style: FilledButton.styleFrom(
-                    minimumSize: const Size.fromHeight(76),
+                    minimumSize: Size.fromHeight(76),
                     alignment: Alignment.centerLeft,
                   ),
                   onPressed: () =>
                       NativeBridge.instance.vibrate(s, strong: true),
-                  icon: const Icon(Icons.vibration_rounded, size: 32),
+                  icon: Icon(Icons.vibration_rounded, size: 32),
                   label: Text(s.label),
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: 12),
               ],
             ],
           ),
@@ -468,30 +490,33 @@ class MadhabSurahScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = context.settings;
     return Scaffold(
-      appBar: AppBar(title: const Text('Mezhep ve Sureler')),
+      appBar: AppBar(title: Text(tx('Mezhep ve Sureler'))),
       body: SafeArea(
         child: ListenableBuilder(
           listenable: s,
           builder: (context, _) => ListView(
-            padding: const EdgeInsets.all(16),
+            padding: EdgeInsets.all(16),
             children: [
-              Text('Mezhebiniz', style: Theme.of(context).textTheme.titleLarge),
-              const SizedBox(height: 10),
+              Text(
+                tx('Mezhebiniz'),
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              SizedBox(height: 10),
               for (final m in Madhab.values) ...[
                 ChoiceButton(
                   label: m.label,
                   selected: s.madhab == m,
                   onTap: () => s.setMadhab(m),
                 ),
-                const SizedBox(height: 10),
+                SizedBox(height: 10),
               ],
-              const SizedBox(height: 14),
+              SizedBox(height: 14),
               Text(
-                'Bildiğiniz sureler',
+                tx('Bildiğiniz sureler'),
                 style: Theme.of(context).textTheme.titleLarge,
               ),
               Text(
-                'Rehber yalnızca seçtiğiniz sureleri kullanır.',
+                tx('Rehber yalnızca seçtiğiniz sureleri kullanır.'),
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
               for (final x in kSelectableSurahs)
@@ -504,9 +529,9 @@ class MadhabSurahScreen extends StatelessWidget {
                           v! ? l.add(x) : l.remove(x);
                           s.setKnownSurahs(l);
                         },
-                  title: Text(x),
+                  title: Text(tx(x)),
                   subtitle: x == 'Fatiha'
-                      ? const Text('Her namazda okunur')
+                      ? Text(tx('Her namazda okunur'))
                       : null,
                   controlAffinity: ListTileControlAffinity.leading,
                 ),
@@ -529,41 +554,47 @@ class PremiumScreen extends StatelessWidget {
     final t = Theme.of(context).textTheme;
     final cs = Theme.of(context).colorScheme;
     final store = context.premium;
-    const perks = [
+    final perks = [
       (
         Icons.mosque_rounded,
-        'Sanal İmam (Eller Serbest)',
-        'Hafız Husarî Fatiha ve sureleri okur; rükû, secde ve oturuşlarda titreşimle yönlendirir. Ekran kararsa da devam eder.',
+        tx('Sanal İmam (Eller Serbest)'),
+        tx(
+          'Hafız Husarî Fatiha ve sureleri okur; rükû, secde ve oturuşlarda titreşimle yönlendirir. Ekran kararsa da devam eder.',
+        ),
       ),
       (
         Icons.notifications_active_rounded,
-        'Namaz + İlaç Hatırlatma',
-        'Vakit girince ve ilaç saatinde bildirim.',
+        tx('Namaz + İlaç Hatırlatma'),
+        tx('Vakit girince ve ilaç saatinde bildirim.'),
       ),
       (
         Icons.calculate_rounded,
-        'Kaza Namazı Otomatik Sayacı',
-        'Kılınmayan vakitler kendiliğinden kazaya yazılır; geçmiş borç hesaplanır.',
+        tx('Kaza Namazı Otomatik Sayacı'),
+        tx(
+          'Kılınmayan vakitler kendiliğinden kazaya yazılır; geçmiş borç hesaplanır.',
+        ),
       ),
       (
         Icons.elderly_rounded,
-        'Büyüklerimiz Modu',
-        'Çok büyük yazı, yalnızca en gerekli düğmeler; dokunulan her şey sesli okunur.',
+        tx('Büyüklerimiz Modu'),
+        tx(
+          'Çok büyük yazı, yalnızca en gerekli düğmeler; dokunulan her şey sesli okunur.',
+        ),
       ),
       (
         Icons.block_rounded,
-        'Reklamsız kullanım',
-        'Hiçbir ekranda reklam görünmez.',
+        tx('Reklamsız kullanım'),
+        tx('Hiçbir ekranda reklam görünmez.'),
       ),
       (
         Icons.all_inclusive_rounded,
-        'Tek seferlik ödeme',
-        'Abonelik yok. Aynı Google hesabıyla yeni telefonda da geçerli.',
+        tx('Tek seferlik ödeme'),
+        tx('Abonelik yok. Aynı Google hesabıyla yeni telefonda da geçerli.'),
       ),
     ];
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Pro Paket')),
+      appBar: AppBar(title: Text(tx('Pro Paket'))),
       body: SafeArea(
         child: ListenableBuilder(
           listenable: store,
@@ -578,16 +609,17 @@ class PremiumScreen extends StatelessWidget {
                 color: cs.secondary,
               ),
               Text(
-                store.isPremium ? 'Pro Paket Etkin' : 'Pro Paket',
+                store.isPremium ? tx('Pro Paket Etkin') : tx('Pro Paket'),
                 textAlign: TextAlign.center,
                 style: t.headlineMedium,
               ),
               if (fromGuide && !store.isPremium) ...[
                 const SizedBox(height: 12),
-                const NoticeBox(
+                NoticeBox(
                   icon: Icons.lock_rounded,
-                  text:
-                      "İmamla Kıl (sanal imam) Pro pakete dahildir. Vakitler, zikirmatik, kıble, sesli dualar ve günlük namaz işaretleme ücretsizdir.",
+                  text: tx(
+                    'İmamla Kıl (sanal imam) Pro pakete dahildir. Vakitler, zikirmatik, kıble, sesli dualar ve günlük namaz işaretleme ücretsizdir.',
+                  ),
                 ),
               ],
               const SizedBox(height: 12),
@@ -619,7 +651,7 @@ class PremiumScreen extends StatelessWidget {
                   ),
                   onPressed: () => Navigator.of(context).pop(),
                   icon: const Icon(Icons.check_rounded, size: 32),
-                  label: const Text('Tamam'),
+                  label: Text(tx('Tamam')),
                 )
               else ...[
                 FilledButton(
@@ -638,8 +670,10 @@ class PremiumScreen extends StatelessWidget {
                         )
                       : Text(
                           store.product == null
-                              ? "Pro Paketi Satın Al"
-                              : "Pro Paketi Al — ${store.product!.price}",
+                              ? tx('Pro Paketi Satın Al')
+                              : tx('Pro Paketi Al — {0}', [
+                                  store.product!.price,
+                                ]),
                           textAlign: TextAlign.center,
                         ),
                 ),
@@ -647,7 +681,7 @@ class PremiumScreen extends StatelessWidget {
                 OutlinedButton.icon(
                   onPressed: store.busy ? null : store.restore,
                   icon: const Icon(Icons.restore_rounded),
-                  label: const Text('Satın Alımı Geri Yükle'),
+                  label: Text(tx('Satın Alımı Geri Yükle')),
                 ),
               ],
               if (store.message != null) ...[
@@ -656,7 +690,7 @@ class PremiumScreen extends StatelessWidget {
               ],
               const SizedBox(height: 14),
               Text(
-                'Ödeme Google Play üzerinden yapılır.',
+                tx('Ödeme Google Play üzerinden yapılır.'),
                 textAlign: TextAlign.center,
                 style: t.bodyMedium,
               ),
@@ -680,45 +714,50 @@ class AboutScreen extends StatelessWidget {
     );
     Widget p(String s) => Text(s, style: t.bodyLarge);
     return Scaffold(
-      appBar: AppBar(title: const Text('Hakkında')),
+      appBar: AppBar(title: Text(tx('Hakkında'))),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(20),
           children: [
-            Text('Namaz Asistanı', style: t.headlineMedium),
-            p('Sürüm 0.4.0'),
-            h('Namaz vakitleri'),
+            Text(tx('Namaz Asistanı'), style: t.headlineMedium),
+            p(tx('Sürüm {0}', ['0.5.0'])),
+            h(tx('Namaz vakitleri')),
             p(kMethodDescription),
-            h('Namaz rehberi'),
+            h(tx('Namaz rehberi')),
             p(
-              'Rehber bir öğrenme ve eşlik aracıdır; cemaat imamının yerine geçmez. '
-              'Namaz akışları, niyetler ve okunuşlar uygulamanın imamı tarafından hazırlanıp kontrol edilmiştir.',
+              tx(
+                'Rehber bir öğrenme ve eşlik aracıdır; cemaat imamının yerine geçmez. Namaz akışları, niyetler ve okunuşlar uygulamanın imamı tarafından hazırlanıp kontrol edilmiştir.',
+              ),
             ),
-            h('Gizlilik'),
+            h(tx('Gizlilik')),
             p(
-              'Hesap açmanız gerekmez. Ayarlarınız, zikir sayılarınız ve konumunuz yalnızca telefonunuzda saklanır; hiçbir sunucuya gönderilmez.',
+              tx(
+                'Hesap açmanız gerekmez. Ayarlarınız, zikir sayılarınız ve konumunuz yalnızca telefonunuzda saklanır; hiçbir sunucuya gönderilmez.',
+              ),
             ),
-            h('Reklam'),
+            h(tx('Reklam')),
             p(
-              'Kıble + Dua ve Profil ekranlarının en altında küçük bir reklam alanı (Google AdMob) vardır; Pro Paket ile kalkar. Vakit ekranında, zikirmatikte ve namaz rehberinde reklam gösterilmez. Reklam hizmeti cihazın reklam kimliğini kullanabilir.',
+              tx(
+                'Kıble + Dua ve Profil ekranlarının en altında küçük bir reklam alanı (Google AdMob) vardır; Pro Paket ile kalkar. Vakit ekranında, zikirmatikte ve namaz rehberinde reklam gösterilmez. Reklam hizmeti cihazın reklam kimliğini kullanabilir.',
+              ),
             ),
-            h('Sesli dualar'),
+            h(tx('Sesli dualar')),
             p(
-              "Sûreler ve Kur'an'dan dualar: Hafız Mahmud Halil el-Husarî (EveryAyah.com). Niyetler, tekbirler, tesbihler ve namaz duaları: uygulamanın hocalarının kendi sesi. Arapça metin: Tanzil. Meal: Diyanet İşleri Başkanlığı. Ses dosyaları uygulamanın içindedir, internetsiz çalışır.",
+              tx(
+                'Sûreler ve Kur\'an\'dan dualar: Hafız Mahmud Halil el-Husarî (EveryAyah.com). Niyetler, tekbirler, tesbihler ve namaz duaları: uygulamanın hocalarının kendi sesi. Arapça metin: Tanzil. Meal: Diyanet İşleri Başkanlığı. Ses dosyaları uygulamanın içindedir, internetsiz çalışır.',
+              ),
             ),
-            h('İzinler'),
+            h(tx('İzinler')),
             p(
-              '• İnternet: reklam alanı ve Google Play satın alma için.\n'
-              '• Konum: yalnızca "Konumumu Kullan" derseniz, vakit ve kıble hesabı için.\n'
-              '• Bildirim: namaz rehberi sırasında "Durdur" düğmeli kalıcı bildirim için.\n'
-              '• Titreşim: zikir ve rehber işaretleri için.\n'
-              '• Ön plan hizmeti: ekran kararınca rehberin devam etmesi için.',
+              tx(
+                '• İnternet: reklam alanı ve Google Play satın alma için.\n• Konum: yalnızca "Konumumu Kullan" derseniz, vakit ve kıble hesabı için.\n• Bildirim: namaz rehberi sırasında "Durdur" düğmeli kalıcı bildirim için.\n• Titreşim: zikir ve rehber işaretleri için.\n• Ön plan hizmeti: ekran kararınca rehberin devam etmesi için.',
+              ),
             ),
             const SizedBox(height: 16),
             OutlinedButton.icon(
               onPressed: NativeBridge.instance.openAppSettings,
               icon: const Icon(Icons.settings_applications_rounded),
-              label: const Text('Telefon izin ayarlarını aç'),
+              label: Text(tx('Telefon izin ayarlarını aç')),
             ),
           ],
         ),

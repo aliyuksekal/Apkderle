@@ -1,7 +1,9 @@
+import '../../core/i18n.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/settings.dart';
 import '../app_scope.dart';
+import 'language_screen.dart';
 import '../widgets.dart';
 
 /// İlk kurulum — yalnızca 3 soru. Atlanabilir; ayarlardan sonra değişir.
@@ -26,11 +28,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (!context.settings.langChosen) {
+      return const LanguageScreen(firstRun: true);
+    }
     final t = Theme.of(context).textTheme;
     final titles = [
-      'Mezhebiniz?',
-      'Hangi sureleri biliyorsunuz?',
-      'İmam hızı nasıl olsun?',
+      tx('Mezhebiniz?'),
+      tx('Hangi sureleri biliyorsunuz?'),
+      tx('İmam hızı nasıl olsun?'),
     ];
     return Scaffold(
       body: SafeArea(
@@ -42,14 +47,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 children: [
                   Expanded(
                     child: Text(
-                      'Hoş geldiniz',
+                      tx('Hoş geldiniz'),
                       style: t.titleLarge,
-                      semanticsLabel: 'Hoş geldiniz',
+                      semanticsLabel: tx('Hoş geldiniz'),
                     ),
                   ),
                   TextButton(
                     onPressed: () => context.settings.skipOnboarding(),
-                    child: const Text('Atla'),
+                    child: Text(tx('Atla')),
                   ),
                 ],
               ),
@@ -88,7 +93,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   ..._stepBody(),
                   const SizedBox(height: 16),
                   Text(
-                    'Daha sonra ayarlardan değiştirebilirsiniz.',
+                    tx('Daha sonra ayarlardan değiştirebilirsiniz.'),
                     style: t.bodyMedium,
                   ),
                 ],
@@ -103,7 +108,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       child: OutlinedButton.icon(
                         onPressed: () => setState(() => step--),
                         icon: const Icon(Icons.arrow_back_rounded),
-                        label: const Text('Geri'),
+                        label: Text(tx('Geri')),
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -118,7 +123,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           _finish();
                         }
                       },
-                      child: Text(step < 2 ? 'Devam Et' : 'Tamam'),
+                      child: Text(step < 2 ? tx('Devam Et') : tx('Tamam')),
                     ),
                   ),
                 ],
@@ -152,8 +157,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   ? null
                   : (v) =>
                         setState(() => v! ? surahs.add(s) : surahs.remove(s)),
-              title: Text(s),
-              subtitle: s == 'Fatiha' ? const Text('Her namazda okunur') : null,
+              title: Text(tx(s)),
+              subtitle: s == 'Fatiha' ? Text(tx('Her namazda okunur')) : null,
               controlAffinity: ListTileControlAffinity.leading,
               contentPadding: const EdgeInsets.symmetric(horizontal: 4),
               visualDensity: const VisualDensity(vertical: 2),
@@ -164,7 +169,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           for (final s in ReadingSpeed.values) ...[
             ChoiceButton(
               label: s.label,
-              subtitle: s == ReadingSpeed.slow ? 'Önerilen' : null,
+              subtitle: s == ReadingSpeed.slow ? tx('Önerilen') : null,
               selected: speed == s,
               onTap: () => setState(() => speed = s),
             ),

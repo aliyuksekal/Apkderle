@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'i18n.dart';
 
 /// Namaz vakitleri — cihazda, internetsiz astronomik hesaplama.
 ///
@@ -11,32 +12,33 @@ enum PrayerName { imsak, gunes, ogle, ikindi, aksam, yatsi }
 
 extension PrayerNameX on PrayerName {
   String get label => switch (this) {
-    PrayerName.imsak => 'İmsak',
-    PrayerName.gunes => 'Güneş',
-    PrayerName.ogle => 'Öğle',
-    PrayerName.ikindi => 'İkindi',
-    PrayerName.aksam => 'Akşam',
-    PrayerName.yatsi => 'Yatsı',
+    PrayerName.imsak => tx('İmsak'),
+    PrayerName.gunes => tx('Güneş'),
+    PrayerName.ogle => tx('Öğle'),
+    PrayerName.ikindi => tx('İkindi'),
+    PrayerName.aksam => tx('Akşam'),
+    PrayerName.yatsi => tx('Yatsı'),
   };
 
   /// "İkindi'ye", "Öğle'ye" gibi yönelme hâli.
   String get dative => switch (this) {
-    PrayerName.imsak => "İmsak'a",
-    PrayerName.gunes => "Güneş'e",
-    PrayerName.ogle => "Öğle'ye",
-    PrayerName.ikindi => "İkindi'ye",
-    PrayerName.aksam => "Akşam'a",
-    PrayerName.yatsi => "Yatsı'ya",
+    PrayerName.imsak => tx("İmsak'a"),
+    PrayerName.gunes => tx("Güneş'e"),
+    PrayerName.ogle => tx("Öğle'ye"),
+    PrayerName.ikindi => tx("İkindi'ye"),
+    PrayerName.aksam => tx("Akşam'a"),
+    PrayerName.yatsi => tx("Yatsı'ya"),
   };
 
   /// Güneş doğuşu namaz vakti değildir.
   bool get isPrayer => this != PrayerName.gunes;
 }
 
-const String kMethodDescription =
-    'Hesaplama: Diyanet açıları (İmsak 18°, Yatsı 17°, İkindi asr-ı evvel) '
-    've Diyanet temkin düzeltmeleri. Cihazda hesaplanır; resmî Diyanet '
-    'takviminden 1–2 dakika farklı olabilir.';
+String get kMethodDescription => tx(
+  'Hesaplama: Diyanet açıları (İmsak 18°, Yatsı 17°, İkindi asr-ı evvel) '
+  've Diyanet temkin düzeltmeleri. Cihazda hesaplanır; resmî Diyanet '
+  'takviminden 1–2 dakika farklı olabilir.',
+);
 
 class PrayerTimes {
   PrayerTimes._(this.date, this.times, [this.rawMinutes = const {}]);
@@ -109,12 +111,12 @@ NextPrayer findNextPrayer({
 /// "1 sa 12 dk" / "12 dk" / "1 dk'dan az"
 String formatRemaining(Duration d) {
   final totalMin = (d.inSeconds / 60).ceil();
-  if (totalMin <= 0) return "1 dk'dan az";
+  if (totalMin <= 0) return tx("1 dk'dan az");
   final h = totalMin ~/ 60;
   final m = totalMin % 60;
-  if (h == 0) return '$m dk';
-  if (m == 0) return '$h sa';
-  return '$h sa $m dk';
+  if (h == 0) return tx('{0} dk', [m]);
+  if (m == 0) return tx('{0} sa', [h]);
+  return tx('{0} sa {1} dk', [h, m]);
 }
 
 String hhmm(DateTime t) =>

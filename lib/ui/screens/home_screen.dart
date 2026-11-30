@@ -1,3 +1,4 @@
+import '../../core/i18n.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -55,7 +56,7 @@ class _HomeScreenState extends State<HomeScreen> {
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
             children: [
               _Header(
-                cityName: place?.name ?? 'Şehir seçin',
+                cityName: place?.name ?? tx('Şehir seçin'),
                 onCity: _pickCity,
                 onSettings: () => widget.onOpenTab(3),
               ),
@@ -71,16 +72,16 @@ class _HomeScreenState extends State<HomeScreen> {
                   final owned = context.premium.isPremium;
                   return BigActionButton(
                     icon: owned ? Icons.mosque_rounded : Icons.lock_rounded,
-                    label: 'İmamla Kıl',
+                    label: tx('İmamla Kıl'),
                     subtitle: owned
-                        ? 'Hafız sesiyle namaz kıldır'
-                        : 'Pro — hafız sesiyle sanal imam',
+                        ? tx('Hafız sesiyle namaz kıldır')
+                        : tx('Pro — hafız sesiyle sanal imam'),
                     gold: true,
                     onPressed: () => Navigator.of(context).push(
                       MaterialPageRoute(
                         builder: (_) => owned
                             ? const GuideSelectScreen()
-                            : const PremiumScreen(fromGuide: true),
+                            : PremiumScreen(fromGuide: true),
                       ),
                     ),
                   );
@@ -92,7 +93,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   Expanded(
                     child: _Shortcut(
                       icon: Icons.adjust_rounded,
-                      label: 'Zikirmatik',
+                      label: tx('Zikirmatik'),
                       onTap: () => widget.onOpenTab(1),
                     ),
                   ),
@@ -100,7 +101,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   Expanded(
                     child: _Shortcut(
                       icon: Icons.explore_rounded,
-                      label: 'Kıble + Dua',
+                      label: tx('Kıble + Dua'),
                       onTap: () => widget.onOpenTab(2),
                     ),
                   ),
@@ -132,22 +133,26 @@ class _MethodInfo extends StatelessWidget {
             onPressed: () => showDialog<void>(
               context: context,
               builder: (c) => AlertDialog(
-                title: const Text('Vakitler nasıl hesaplanıyor?'),
+                title: Text(tx('Vakitler nasıl hesaplanıyor?')),
                 content: Text(
-                  '$kMethodDescription\n\nKonum: ${place.name} '
-                  '(${place.lat.toStringAsFixed(2)}, ${place.lng.toStringAsFixed(2)})',
+                  tx('{0}\n\nKonum: {1} ({2}, {3})', [
+                    kMethodDescription,
+                    place.name,
+                    place.lat.toStringAsFixed(2),
+                    place.lng.toStringAsFixed(2),
+                  ]),
                   style: Theme.of(c).textTheme.bodyLarge,
                 ),
                 actions: [
                   FilledButton(
                     onPressed: () => Navigator.pop(c),
-                    child: const Text('Tamam'),
+                    child: Text(tx('Tamam')),
                   ),
                 ],
               ),
             ),
             icon: const Icon(Icons.info_outline_rounded),
-            label: const Text('Hesaplama yöntemi'),
+            label: Text(tx('Hesaplama yöntemi')),
           ),
         ),
       ],
@@ -174,7 +179,7 @@ class _Header extends StatelessWidget {
         Expanded(
           child: Semantics(
             button: true,
-            label: 'Şehir: $cityName. Değiştirmek için dokunun.',
+            label: tx('Şehir: {0}. Değiştirmek için dokunun.', [cityName]),
             excludeSemantics: true,
             child: InkWell(
               onTap: onCity,
@@ -205,7 +210,7 @@ class _Header extends StatelessWidget {
         IconButton(
           onPressed: onSettings,
           iconSize: 34,
-          tooltip: 'Ayarlar',
+          tooltip: tx('Ayarlar'),
           icon: const Icon(Icons.settings_rounded),
           constraints: const BoxConstraints(minWidth: 60, minHeight: 60),
         ),
@@ -227,7 +232,7 @@ class _NoCityCard extends StatelessWidget {
         child: Column(
           children: [
             Text(
-              'Namaz vakitleri için şehrinizi seçin',
+              tx('Namaz vakitleri için şehrinizi seçin'),
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.headlineSmall,
             ),
@@ -235,7 +240,7 @@ class _NoCityCard extends StatelessWidget {
             FilledButton.icon(
               onPressed: onPick,
               icon: const Icon(Icons.location_city_rounded, size: 30),
-              label: const Text('Şehir Seç'),
+              label: Text(tx('Şehir Seç')),
             ),
           ],
         ),
@@ -278,8 +283,12 @@ class _TimesSection extends StatelessWidget {
         // Ana kart: "İzmir — İkindi'ye 1 sa 12 dk kaldı"
         Semantics(
           liveRegion: true,
-          label:
-              '${place.name}. ${next.name.dative} ${formatRemaining(next.remaining)} kaldı. Vakit ${hhmm(next.time)}.',
+          label: tx('{0}. {1} {2} kaldı. Vakit {3}.', [
+            place.name,
+            next.name.dative,
+            formatRemaining(next.remaining),
+            hhmm(next.time),
+          ]),
           excludeSemantics: true,
           child: Container(
             width: double.infinity,
@@ -300,7 +309,7 @@ class _TimesSection extends StatelessWidget {
                 FittedBox(
                   fit: BoxFit.scaleDown,
                   child: Text(
-                    '${formatRemaining(next.remaining)} kaldı',
+                    tx('{0} kaldı', [formatRemaining(next.remaining)]),
                     style: t.displaySmall,
                   ),
                 ),
@@ -395,7 +404,10 @@ class _TimeTile extends StatelessWidget {
             if (!name.isPrayer)
               FittedBox(
                 fit: BoxFit.scaleDown,
-                child: Text('doğuş', style: t.labelSmall!.copyWith(color: fg)),
+                child: Text(
+                  tx('doğuş'),
+                  style: t.labelSmall!.copyWith(color: fg),
+                ),
               ),
           ],
         ),

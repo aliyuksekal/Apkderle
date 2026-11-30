@@ -1,3 +1,4 @@
+import 'i18n.dart';
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -53,8 +54,9 @@ class PremiumStore extends ChangeNotifier {
     final iap = _iap;
     final pr = product;
     if (iap == null || !storeAvailable || pr == null) {
-      message =
-          'Google Play mağazasına bağlanılamadı. İnternetinizi kontrol edin; uygulama Google Play\'den yüklenmiş olmalıdır.';
+      message = tx(
+        'Google Play mağazasına bağlanılamadı. İnternetinizi kontrol edin; uygulama Google Play\'den yüklenmiş olmalıdır.',
+      );
       notifyListeners();
       return;
     }
@@ -67,7 +69,7 @@ class PremiumStore extends ChangeNotifier {
       );
     } catch (_) {
       busy = false;
-      message = 'Satın alma başlatılamadı. Lütfen tekrar deneyin.';
+      message = tx('Satın alma başlatılamadı. Lütfen tekrar deneyin.');
       notifyListeners();
     }
   }
@@ -75,7 +77,7 @@ class PremiumStore extends ChangeNotifier {
   Future<void> restore() async {
     final iap = _iap;
     if (iap == null || !storeAvailable) {
-      message = 'Google Play mağazasına bağlanılamadı.';
+      message = tx('Google Play mağazasına bağlanılamadı.');
       notifyListeners();
       return;
     }
@@ -88,8 +90,8 @@ class PremiumStore extends ChangeNotifier {
     if (busy) {
       busy = false;
       message = isPremium
-          ? 'Pro Paket etkin.'
-          : 'Bu Google hesabında Pro Paket satın alımı bulunamadı.';
+          ? tx('Pro Paket etkin.')
+          : tx('Bu Google hesabında Pro Paket satın alımı bulunamadı.');
       notifyListeners();
     }
   }
@@ -102,13 +104,14 @@ class PremiumStore extends ChangeNotifier {
         case PurchaseStatus.restored:
           await _p.setBool(_kPremium, true);
           busy = false;
-          message = 'Pro Paket etkin. Allah razı olsun!';
+          message = tx('Pro Paket etkin. Allah razı olsun!');
         case PurchaseStatus.pending:
-          message =
-              'Ödeme onay bekliyor. Onaylanınca Pro Paket otomatik açılır.';
+          message = tx(
+            'Ödeme onay bekliyor. Onaylanınca Pro Paket otomatik açılır.',
+          );
         case PurchaseStatus.error:
           busy = false;
-          message = 'Ödeme tamamlanamadı. Hesabınızdan para çekilmedi.';
+          message = tx('Ödeme tamamlanamadı. Hesabınızdan para çekilmedi.');
         case PurchaseStatus.canceled:
           busy = false;
           message = null;

@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 
+import 'i18n.dart';
+
 /// Telefonun Türkçe konuşma motoruyla sesli okuma (internetsiz, ses paketi
 /// telefonda yüklüyse). Kotlin tarafı: Speaker.kt
 class Speech {
@@ -38,6 +40,7 @@ class Speech {
         'rate': rate,
         'pitch': pitch,
         'voice': voice,
+        'lang': I18n.lang.code,
         'token': tok,
       });
       if (ok == false) _finish(false);
@@ -68,7 +71,9 @@ class Speech {
   /// Türkçe ses paketi hazır mı? (null: bilinmiyor / test ortamı)
   Future<bool?> turkishReady() async {
     try {
-      final m = await _ch.invokeMethod<Map<Object?, Object?>>('ttsStatus');
+      final m = await _ch.invokeMethod<Map<Object?, Object?>>('ttsStatus', {
+        'lang': I18n.lang.code,
+      });
       if (m == null) return null;
       if (m['ready'] != true) return null; // henüz başlatılıyor
       return m['turkish'] == true;
@@ -80,7 +85,11 @@ class Speech {
   /// Telefondaki Türkçe sesler.
   Future<List<TtsVoice>> voices() async {
     try {
-      final l = await _ch.invokeMethod<List<Object?>>('ttsVoices') ?? const [];
+      final l =
+          await _ch.invokeMethod<List<Object?>>('ttsVoices', {
+            'lang': I18n.lang.code,
+          }) ??
+          const [];
       return [
         for (final e in l.cast<Map<Object?, Object?>>())
           TtsVoice(

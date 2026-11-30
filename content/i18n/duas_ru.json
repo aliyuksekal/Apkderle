@@ -1,0 +1,440 @@
+{
+"subhaneke": [
+{
+"transliteration": "Subhanakallahumma wa bihamdika, wa tabarakasmuka, wa ta'ala jadduka, wa la ilaha ghairuk.",
+"meaning": "О Аллах, Ты пречист, и Тебе хвала. Благословенно Твоё имя, превыше всего Твоё величие, и нет божества, кроме Тебя."
+}
+],
+"tahiyyat": [
+{
+"transliteration": "At-tahiyyatu lillahi was-salawatu wat-tayyibat. As-salamu 'alaika ayyuhan-nabiyyu wa rahmatullahi wa barakatuh. As-salamu 'alaina wa 'ala 'ibadillahis-salihin. Ash-hadu an la ilaha illallah, wa ash-hadu anna Muhammadan 'abduhu wa rasuluh.",
+"meaning": "Все приветствия, молитвы и благие дела принадлежат Аллаху. Мир тебе, о Пророк, милость Аллаха и Его благословение. Мир нам и праведным рабам Аллаха. Свидетельствую, что нет божества, кроме Аллаха, и свидетельствую, что Мухаммад — Его раб и посланник."
+}
+],
+"salli": [
+{
+"transliteration": "Allahumma salli 'ala Muhammadin wa 'ala ali Muhammad, kama sallaita 'ala Ibrahima wa 'ala ali Ibrahim, innaka Hamidun Majid.",
+"meaning": "О Аллах, благослови Мухаммада и семью Мухаммада, как Ты благословил Ибрахима и семью Ибрахима. Воистину, Ты — Достохвальный, Славный."
+}
+],
+"barik": [
+{
+"transliteration": "Allahumma barik 'ala Muhammadin wa 'ala ali Muhammad, kama barakta 'ala Ibrahima wa 'ala ali Ibrahim, innaka Hamidun Majid.",
+"meaning": "О Аллах, ниспошли благодать Мухаммаду и семье Мухаммада, как Ты ниспослал благодать Ибрахиму и семье Ибрахима. Воистину, Ты — Достохвальный, Славный."
+}
+],
+"rabbena_atina": [
+{
+"transliteration": "Wa minhum mai yaqoolu rabbanaaa aatina fid dunyaa hasanatawn wa fil aakhirati hasanatanw wa qinaa azaaban Naar",
+"meaning": "Но среди них есть такие, которые говорят: «Господь наш! Одари нас добром в этом мире и добром в Последней жизни и защити нас от мучений в Огне»"
+}
+],
+"rabbenagfirli": [
+{
+"transliteration": "Rabbanagh fir lee wa liwaalidaiya wa lilmu'mineena Yawma yaqoomul hisaab",
+"meaning": "Господь наш! Прости меня, моих родителей и верующих в тот день, когда будет представлен счет»"
+}
+],
+"kunut1": [
+{
+"transliteration": "Allahumma inna nasta'inuka wa nastaghfiruka wa nastahdik, wa nu'minu bika wa natubu ilaik, wa natawakkalu 'alaika wa nuthni 'alaikal-khaira kullahu nashkuruk, wa la nakfuruka wa nakhla'u wa natruku man yafjuruk.",
+"meaning": "О Аллах, мы просим Тебя о помощи, прощении и наставлении на прямой путь. Мы веруем в Тебя и каемся перед Тобой. Мы уповаем на Тебя и восхваляем Тебя всяким благом; мы благодарим Тебя и не отвергаем Твоих милостей. Мы отрекаемся от тех, кто ослушается Тебя."
+}
+],
+"kunut2": [
+{
+"transliteration": "Allahumma iyyaka na'budu wa laka nusalli wa nasjudu wa ilaika nas'a wa nahfidu, narju rahmataka wa nakhsha 'adhabaka, inna 'adhabaka bil-kuffari mulhiq.",
+"meaning": "О Аллах, Тебе одному мы поклоняемся, Тебе молимся и перед Тобой падаем ниц, к Тебе стремимся и спешим. Мы надеемся на Твою милость и страшимся Твоего наказания. Воистину, Твоё наказание постигнет неверующих."
+}
+],
+"yasin": [
+{
+"transliteration": "Yaa-Seeen",
+"meaning": "Йа. Син"
+},
+{
+"transliteration": "Wal-Qur-aanil-Hakeem",
+"meaning": "Клянусь мудрым Кораном"
+},
+{
+"transliteration": "Innaka laminal mursaleen",
+"meaning": "Воистину, ты - один из посланников"
+},
+{
+"transliteration": "Alaa Siraatim Mustaqeem",
+"meaning": "на прямом пути"
+},
+{
+"transliteration": "Tanzeelal 'Azeezir Raheem",
+"meaning": "Он ниспослан Могущественным, Милосердным"
+},
+{
+"transliteration": "Litunzira qawmam maaa unzira aabaaa'uhum fahum ghaafiloon",
+"meaning": "чтобы ты предостерег людей, отцов которых никто не предостерег, из-за чего они оставались беспечными невеждами"
+},
+{
+"transliteration": "Laqad haqqal qawlu 'alaaa aksarihim fahum laa yu'minoon",
+"meaning": "Относительно большинства из них сбылось Слово, и они не уверуют"
+},
+{
+"transliteration": "Innaa ja'alnaa feee a'naaqihim aghlaalan fahiya ilal azqaani fahum muqmahoon",
+"meaning": "Воистину, Мы наложили на их шеи оковы до самого подбородка, и их головы задраны"
+},
+{
+"transliteration": "Wa ja'alnaa mim baini aydeehim saddanw-wa min khalfihim saddan fa aghshai naahum fahum laa yubsiroon",
+"meaning": "Мы установили преграду перед ними и преграду позади них и накрыли их покрывалом, и они не видят"
+},
+{
+"transliteration": "Wa sawaaa'un 'alaihim 'a-anzartahum am lam tunzirhum laa yu'minoon",
+"meaning": "Им все равно, предостерег ты их или не предостерег. Они не веруют"
+},
+{
+"transliteration": "Innamaa tunziru manit taba 'az-Zikra wa khashiyar Rahmaana bilghaib, fabashshirhu bimaghfiratinw-wa ajrin kareem",
+"meaning": "Ты можешь предостеречь только того, кто последовал за Напоминанием и устрашился Милостивого, не видя Его воочию. Обрадуй его вестью о прощении и щедрой награде"
+},
+{
+"transliteration": "Innaa Nahnu nuhyil mawtaa wa naktubu maa qaddamoo wa aasaarahum; wa kulla shai'in ahsainaahu feee Imaamim Mubeen",
+"meaning": "Воистину, Мы оживляем мертвых и записываем то, что они совершили, и то, что они оставили после себя. Всякую вещь Мы подсчитали в ясном руководстве (Хранимой скрижали)"
+},
+{
+"transliteration": "Wadrib lahum masalan Ashaabal Qaryatih; iz jaaa'ahal mursaloon",
+"meaning": "В качестве притчи приведи им жителей селения, к которым явились посланники"
+},
+{
+"transliteration": "Iz arsalnaaa ilaihimusnaini fakazzaboohumaa fa'azzaznaa bisaalisin faqaalooo innaaa ilaikum mursaloon",
+"meaning": "Когда Мы отправили к ним двух посланников, они сочли их лжецами, и тогда Мы подкрепили их третьим. Они сказали: «Воистину, мы посланы к вам»"
+},
+{
+"transliteration": "Qaaloo maaa antum illaa basharum mislunaa wa maaa anzalar Rahmaanu min shai'in in antum illaa takziboon",
+"meaning": "Они сказали: «Вы - такие же люди, как и мы. Милостивый ничего не ниспосылал, а вы всего лишь лжете»"
+},
+{
+"transliteration": "Qaaloo Rabbunaa ya'lamu innaaa ilaikum lamursaloon",
+"meaning": "Они сказали: «Наш Господь знает, что мы действительно посланы к вам"
+},
+{
+"transliteration": "Wa maa 'alainaaa illal balaaghul mubeen",
+"meaning": "На нас возложена только ясная передача откровения»"
+},
+{
+"transliteration": "Qaaloo innaa tataiyarnaa bikum la'il-lam tantahoo lanar jumannakum wa la-yamassan nakum minnaa 'azaabun aleem",
+"meaning": "Они сказали: «Воистину, мы увидели в вас дурное предзнаменование. Если вы не прекратите, то мы непременно побьем вас камнями и вас коснутся мучительные страдания от нас»"
+},
+{
+"transliteration": "Qaaloo taaa'irukum ma'akum; a'in zukkirtum; bal antum qawmum musrifoon",
+"meaning": "Они сказали: «Ваше дурное предзнаменование обратится против вас самих. Неужели, если вас предостерегают, вы считаете это дурным предзнаменованием? О нет! Вы - народ излишествующий"
+},
+{
+"transliteration": "Wa jaaa'a min aqsal madeenati rajuluny yas'aa qaala yaa qawmit tabi'ul mursaleen",
+"meaning": "С окраины города второпях пришел мужчина и сказал: «О мой народ! Последуйте за посланниками"
+},
+{
+"transliteration": "Ittabi'oo mal-laa yas'alukum ajranw-wa hum muhtadoon",
+"meaning": "Последуйте за теми, кто не просит у вас награды и следует прямым путем"
+},
+{
+"transliteration": "Wa maa liya laaa a'budul lazee fataranee wa ilaihi turja'oon",
+"meaning": "И почему бы мне не поклоняться Тому, Кто сотворил меня и к Кому вы будете возвращены"
+},
+{
+"transliteration": "A-attakhizu min dooniheee aalihatan iny-yuridnir Rahmaanu bidurril-laa tughni 'annee shafaa 'atuhum shai 'anw-wa laa yunqizoon",
+"meaning": "Неужели я стану поклоняться другим богам помимо Него? Ведь если Милостивый пожелает причинить мне зло, то их заступничество ничем не поможет мне, и они не спасут меня"
+},
+{
+"transliteration": "Inneee izal-lafee dalaa-lim-mubeen",
+"meaning": "Вот тогда я окажусь в очевидном заблуждении"
+},
+{
+"transliteration": "Inneee aamantu bi Rabbikum fasma'oon",
+"meaning": "Воистину, я уверовал в вашего Господа. Послушайте же меня»"
+},
+{
+"transliteration": "Qeelad khulil Jannnah; qaala yaa laita qawmee ya'lamoon",
+"meaning": "Ему было сказано: «Войди в Рай!». Он сказал: «О, если бы мой народ знал"
+},
+{
+"transliteration": "Bimaa ghafara lee Rabbee wa ja'alanee minal mukrameen",
+"meaning": "за что мой Господь простил меня (или что мой Господь простил меня) и что Он сделал меня одним из почитаемых!»"
+},
+{
+"transliteration": "Wa maaa anzalnaa 'alaa qawmihee mim ba'dihee min jundim minas-samaaa'i wa maa kunnaa munzileen",
+"meaning": "После него Мы не ниспослали на его народ никакого войска с неба и не собирались делать этого"
+},
+{
+"transliteration": "In kaanat illaa saihatanw waahidatan fa-izaa hum khaamidoon",
+"meaning": "Был всего лишь один глас, и они затухли"
+},
+{
+"transliteration": "Yaa hasratan 'alal 'ibaad; maa yaateehim mir Rasoolin illaa kaanoo bihee yastahzi 'oon",
+"meaning": "О горе рабам! Не приходил к ним ни один посланник, над которым бы они не издевались"
+},
+{
+"transliteration": "Alam yaraw kam ahlak naa qablahum minal qurooni annahum ilaihim laa yarji'oon",
+"meaning": "Неужели они не видят, сколько поколений Мы погубили до них и что они не вернутся к ним"
+},
+{
+"transliteration": "Wa in kullul lammaa jamee'ul-ladainaa muhdaroon",
+"meaning": "Воистину, все они будут собраны у Нас"
+},
+{
+"transliteration": "Wa Aayatul lahumul ardul maitatu ahyainaahaa wa akhrajnaa minhaa habban faminhu yaakuloon",
+"meaning": "Знамением для них является мертвая земля, которую Мы оживили и извлекли из нее зерно, которым они питаются"
+},
+{
+"transliteration": "Wa ja'alnaa feehaa jannaatim min nakheelinw wa a'naabinw wa fajjarnaa feeha minal 'uyoon",
+"meaning": "Мы создали на ней сады из финиковых пальм и винограда и заставили биться в них источники"
+},
+{
+"transliteration": "Liyaakuloo min samarihee wa maa 'amilat-hu aideehim; afalaa yashkuroon",
+"meaning": "чтобы они вкушали их плоды и то, что создали своими руками (или чтобы они вкушали плоды, которые они не создали своими руками). Неужели они не будут благодарны"
+},
+{
+"transliteration": "Subhaanal lazee khalaqal azwaaja kullahaa mimmaa tumbitul ardu wa min anfusihim wa mimmaa laa ya'lamoon",
+"meaning": "Пречист Тот, Кто сотворил парами то, что растит земля, их самих и то, чего они не знают"
+},
+{
+"transliteration": "Wa Aayatul lahumul lailu naslakhu minhun nahaara fa-izaa hum muzlimoon",
+"meaning": "Знамением для них является ночь, которую Мы отделяем ото дня, и вот они погружаются во мрак"
+},
+{
+"transliteration": "Wash-shamsu tajree limustaqarril lahaa; zaalika taqdeerul 'Azeezil Aleem",
+"meaning": "Солнце плывет к своему местопребыванию. Так предопределил Могущественный, Знающий"
+},
+{
+"transliteration": "Walqamara qaddarnaahu manaazila hattaa 'aada kal'ur joonil qadeem",
+"meaning": "Мы предопределили для луны положения, пока она вновь не становится подобна старой пальмовой ветви"
+},
+{
+"transliteration": "Lash shamsu yambaghee lahaaa an tudrikal qamara wa lal lailu saabiqun nahaar; wa kullun fee falaki yasbahoon",
+"meaning": "Солнцу не надлежит догонять луну, и ночь не опережает день. Каждый плывет по орбите"
+},
+{
+"transliteration": "Wa Aayatul lahum annaa hamalnaa zurriyatahum fil fulkil mashhoon",
+"meaning": "Знамением для них является то, что Мы перенесли их потомство в переполненном ковчеге"
+},
+{
+"transliteration": "Wa khalaqnaa lahum mim-mislihee maa yarkaboon",
+"meaning": "Мы создали для них по его подобию то, на что они садятся"
+},
+{
+"transliteration": "Wa in nashaa nughriqhum falaa sareekha lahum wa laa hum yunqazoon",
+"meaning": "Если Мы пожелаем, то потопим их, и тогда никто не спасет их, и сами они не спасутся"
+},
+{
+"transliteration": "Illaa rahmatam minnaa wa mataa'an ilaa heen",
+"meaning": "если только Мы не окажем им милость и не позволим им пользоваться благами до определенного времени"
+},
+{
+"transliteration": "Wa izaa qeela lahumuttaqoo maa baina aideekum wa maa khalfakum la'allakum turhamoon",
+"meaning": "Когда им говорят: «Бойтесь того, что перед вами, и того, что после вас, чтобы вы были помилованы», - они не отвечают"
+},
+{
+"transliteration": "Wa maa taateehim min aayatim min ayataati Rabbihim illaa kaanoo 'anhaa mu'rideen",
+"meaning": "Какое бы знамение из знамений их Господа не явилось к ним, они непременно отворачиваются от него"
+},
+{
+"transliteration": "Wa izaa qeela lahum anfiqoo mimmaa razaqakumul laahu qaalal lazeena kafaroo lillazeena aamanooo anut'imu mal-law yashaaa'ul laahu at'amahooo in antum illaa fee dalaalim mubeen",
+"meaning": "Когда им говорят: «Расходуйте из того, чем вас наделил Аллах», - неверующие говорят верующим: «Неужели мы будем кормить того, кого накормил бы Аллах, если бы пожелал? Воистину, вы лишь находитесь в очевидном заблуждении»"
+},
+{
+"transliteration": "Wa yaqooloona mataa haazal wa'du in kuntum saadiqeen",
+"meaning": "Они говорят: «Когда сбудется это обещание, если вы говорите правду?»"
+},
+{
+"transliteration": "Maa yanzuroona illaa saihatanw waahidatan taa khuzuhum wa hum yakhissimoon",
+"meaning": "Им нечего ожидать, кроме одного только гласа, который поразит их тогда, когда они будут препираться"
+},
+{
+"transliteration": "Falaa yastatee'oona taw siyatanw-wa laaa ilaaa ahlihim yarji'oon",
+"meaning": "Они не смогут ни оставить завещание, ни вернуться к своим семьям"
+},
+{
+"transliteration": "Wa nufikha fis-soori faizaa hum minal ajdaasi ilaa Rabbihim yansiloon",
+"meaning": "Протрубят в Рог, и вот они устремляются к своему Господу из могил"
+},
+{
+"transliteration": "Qaaloo yaa wailanaa mam ba'asanaa mim marqadinaa; haaza maa wa'adar Rahmanu wa sadaqal mursaloon",
+"meaning": "Они скажут: «О горе нам! Кто поднял нас с места, где мы спали?». Это - то, что обещал Милостивый, и посланники говорили правду»"
+},
+{
+"transliteration": "In kaanat illaa saihatanw waahidatan fa-izaa hum jamee'ul ladainaa muhdaroon",
+"meaning": "Будет один только глас, и все они будут собраны у Нас"
+},
+{
+"transliteration": "Fal-Yawma laa tuzlamu nafsun shai'anw-wa laa tujzawna illaa maa kuntum ta'maloon",
+"meaning": "Сегодня ни одной душе не будет причинено никакой несправедливости, и вам воздастся только за то, что вы совершали"
+},
+{
+"transliteration": "Inna Ashaabal jannatil Yawma fee shughulin faakihoon",
+"meaning": "Воистину, обитатели Рая сегодня будут заняты тем, что будут наслаждаться"
+},
+{
+"transliteration": "Hum wa azwaajuhum fee zilaalin 'alal araaa'iki muttaki'oon",
+"meaning": "Они и их супруги будут лежать в тенях на ложах, прислонившись"
+},
+{
+"transliteration": "Lahum feehaa faakiha tunw-wa lahum maa yadda'oon",
+"meaning": "Там для них есть фрукты и все, что они потребуют"
+},
+{
+"transliteration": "Salaamun qawlam mir Rabbir Raheem",
+"meaning": "Милосердный Господь приветствует их словом: «Мир!»"
+},
+{
+"transliteration": "Wamtaazul Yawma ayyuhal mujrimoon",
+"meaning": "Отделитесь сегодня, грешники"
+},
+{
+"transliteration": "Alam a'had ilaikum yaa Baneee Aadama al-laa ta'budush Shaitaana innahoo lakum 'aduwwum mubeen",
+"meaning": "Разве Я не завещал вам, сыны Адама, не поклоняться дьяволу, который является вашим явным врагом"
+},
+{
+"transliteration": "Wa ani'budoonee; haazaa Siraatum Mustaqeem",
+"meaning": "и поклоняться Мне? Это - прямой путь"
+},
+{
+"transliteration": "Wa laqad adalla minkum jibillan kaseeraa; afalam takoonoo ta'qiloon",
+"meaning": "Он уже ввел в заблуждение многих из вас. Неужели вы не разумеете"
+},
+{
+"transliteration": "Haazihee Jahannamul latee kuntum too'adoon",
+"meaning": "Вот Геенна, которая была вам обещана"
+},
+{
+"transliteration": "Islawhal Yawma bimaa kuntum takfuroon",
+"meaning": "Горите в ней сегодня за то, что вы не веровали»"
+},
+{
+"transliteration": "Al-Yawma nakhtimu 'alaaa afwaahihim wa tukallimunaaa aideehim wa tashhadu arjuluhum bimaa kaanoo yaksiboon",
+"meaning": "Сегодня Мы запечатаем их уста. Их руки будут говорить с Нами, а их ноги будут свидетельствовать о том, что они приобретали"
+},
+{
+"transliteration": "Wa law nashaaa'u lata masna 'alaaa aiyunihim fasta baqus-siraata fa-annaa yubsiroon",
+"meaning": "Если Мы пожелаем, то лишим их зрения, и тогда они бросятся к Пути. Но как они будут видеть"
+},
+{
+"transliteration": "Wa law nashaaa'u lamasakhnaahum 'alaa makaanatihim famas-tataa'oo mudiyyanw-wa laa yarji'oon",
+"meaning": "Если Мы пожелаем, то обезобразим их на их местах, и тогда они не смогут ни двинуться вперед, ни вернуться"
+},
+{
+"transliteration": "Wa man nu 'ammirhu nunakkishu fil-khalq; afalaa ya'qiloon",
+"meaning": "Тому, кому Мы даруем долгую жизнь, Мы придаем противоположный облик. Неужели они не разумеют"
+},
+{
+"transliteration": "Wa maa 'allamnaahush shi'ra wa maa yambaghee lah; in huwa illaa zikrunw-wa Qur-aanum mubeen",
+"meaning": "Мы не учили его (Мухаммада) поэзии, и не подобает ему это. Это - не что иное, как Напоминание и ясный Коран"
+},
+{
+"transliteration": "Liyunzira man kaana haiyanw-wa yahiqqal qawlu 'alal-kaafireen",
+"meaning": "чтобы он предостерегал тех, кто жив, и чтобы сбылось Слово относительно неверующих"
+},
+{
+"transliteration": "Awalam yaraw annaa khalaqnaa lahum mimmaa 'amilat aideenaaa an'aaman fahum lahaa maalikoon",
+"meaning": "Неужели они не видят, что из того, что совершили Наши руки (Мы Сами), Мы создали для них скот, и что они им владеют"
+},
+{
+"transliteration": "Wa zallalnaahaa lahum faminhaa rakoobuhum wa minhaa yaakuloon",
+"meaning": "Мы сделали его подвластным им. На одних из них они ездят верхом, а другими питаются"
+},
+{
+"transliteration": "Wa lahum feehaa manaa fi'u wa mashaarib; afalaa yashkuroon",
+"meaning": "Они приносят им пользу и питье. Неужели они не будут благодарны"
+},
+{
+"transliteration": "Wattakhazoo min doonil laahi aalihatal la'allahum yunsaroon",
+"meaning": "Но они поклоняются вместо Аллаха другим богам в надежде на то, что им окажут помощь"
+},
+{
+"transliteration": "Laa yastatee'oona nasrahum wa hum lahum jundum muhdaroon",
+"meaning": "Они не могут помочь им, хотя они являются для них готовым войском (язычники готовы сражаться за своих идолов, или идолы будут в Последней жизни готовым войском против язычников)"
+},
+{
+"transliteration": "Falaa yahzunka qawluhum; innaa na'lamu maa yusirroona wa maa yu'linoon",
+"meaning": "Пусть их речи не печалят тебя. Мы знаем то, что они скрывают, и то, что они обнаруживают"
+},
+{
+"transliteration": "Awalam yaral insaanu annaa khalaqnaahu min nutfatin fa-izaa huwa khaseemum mubeen",
+"meaning": "Неужели человек не видит, что Мы сотворили его из капли? И вот он открыто препирается"
+},
+{
+"transliteration": "Wa daraba lanaa maslanw-wa nasiya khalqahoo qaala mai-yuhyil'izaama wa hiya rameem",
+"meaning": "Он привел Нам притчу и забыл о своем сотворении. Он сказал: «Кто оживит кости, которые истлели?»"
+},
+{
+"transliteration": "Qul yuh yeehal lazeee ansha ahaaa awwala marrah; wa Huwa bikulli khalqin 'Aleem",
+"meaning": "Скажи: «Оживит их Тот, Кто создал их в первый раз. Он ведает о всяком творении»"
+},
+{
+"transliteration": "Allazee ja'ala lakum minash shajaril akhdari naaran fa-izaaa antum minhu tooqidoon",
+"meaning": "Он создал для вас огонь из зеленого дерева, и теперь вы разжигаете огонь от него"
+},
+{
+"transliteration": "Awa laisal lazee khalaqas samaawaati wal arda biqaadirin 'alaaa ai-yakhluqa mislahum; balaa wa Huwal Khallaaqul 'Aleem",
+"meaning": "Неужели Тот, Кто сотворил небеса и землю, не способен создать подобных им? Конечно, ведь Он - Творец, Знающий"
+},
+{
+"transliteration": "Innamaa amruhooo izaaa araada shai'an ai-yaqoola lahoo kun fa-yakoon",
+"meaning": "Когда Он желает чего-либо, то стоит Ему сказать: «Будь!». - как это сбывается"
+},
+{
+"transliteration": "Fa Subhaanal lazee biyadihee malakootu kulli shai-inw-wa ilaihi turja'oon",
+"meaning": "Пречист Тот, в Чьей Руке власть над всякой вещью! К Нему вы будете возвращены"
+}
+],
+"ayetel_kursi": [
+{
+"transliteration": "Allahu laaa ilaaha illaa Huwal Haiyul Qaiyoom; laa taakhuzuhoo sinatunw wa laa nawm; lahoo maa fissamaawaati wa maa fil ard; man zal lazee yashfa'u indahooo illaa bi-iznih; ya'lamu maa baina aydeehim wa mww khalfahum wa laa yuheetoona bishai'im min 'ilmihee illaa bimaa shaaa'; wasi'a Kursiyyuhus samaawaati wal arda wa laa ya'ooduho hifzuhumaa; wa Huwal Aliyyul 'Azeem",
+"meaning": "Аллах - нет божества, кроме Него, Живого, Вседержителя. Им не овладевают ни дремота, ни сон. Ему принадлежит то, что на небесах, и то, что на земле. Кто станет заступаться перед Ним без Его дозволения? Он знает их будущее и прошлое. Они постигают из Его знания только то, что Он пожелает. Его Престол (Подножие Трона) объемлет небеса и землю, и не тяготит Его оберегание их. Он - Возвышенный, Великий"
+}
+],
+"nazar": [
+{
+"transliteration": "Wa iny-yakaadul lazeena kafaroo la-yuzliqoonaka biabsaarihim lammaa saml'uz-Zikra wa yaqooloona innahoo lamajnoon",
+"meaning": "Воистину, неверующие готовы заставить тебя поскользнуться своими взглядами, когда они слышат Напоминание, и говорят: «Воистину, он - одержимый!»"
+},
+{
+"transliteration": "Wa maa huwa illaa zikrul lil'aalameen",
+"meaning": "Но это - не что иное, как Напоминание для миров"
+}
+],
+"sinav": [
+{
+"transliteration": "Qaala Rabbish rah lee sadree",
+"meaning": "Муса (Моисей) сказал: «Господи! Раскрой для меня мою грудь"
+},
+{
+"transliteration": "Wa yassir leee amree",
+"meaning": "Облегчи мою миссию"
+},
+{
+"transliteration": "Wahlul 'uqdatam milli saanee",
+"meaning": "Развяжи узел на моем языке"
+},
+{
+"transliteration": "Yafqahoo qawlee",
+"meaning": "чтобы они могли понять мою речь"
+}
+],
+"hastalik": [
+{
+"transliteration": "Wa Ayyooba iz naadaa Rabbahooo annee massaniyad durru wa Anta arhamur raahimeen",
+"meaning": "Помяни также Айюба (Иова), который воззвал к своему Господу: «Воистину, меня коснулось зло, а ведь Ты - Милосерднейший из милосердных»"
+}
+],
+"yolculuk": [
+{
+"transliteration": "Litastawoo 'alaa zuhoorihee summa tazkuroo ni'mata Rabbikum izastawaitum 'alaihi wa taqooloo Subhaanal lazee sakhkhara lana haaza wa maa kunnaa lahoo muqrineen",
+"meaning": "чтобы вы поднимались на их спины (или палубы), а затем поминали милость вашего Господа после того, как поднялись на них, и говорили: «Пречист Тот, Кто подчинил нам это, ведь мы сами на такое были неспособны"
+},
+{
+"transliteration": "Wa innaaa ilaa Rabbinaa lamunqaliboon",
+"meaning": "Воистину, мы вернемся к нашему Господу»"
+}
+],
+"rabbi_cal": [
+{
+"transliteration": "Rabbij 'alnee muqeemas Salaati wa min zurriyyatee Rabbanaa wa taqabbal du'aaa",
+"meaning": "Господи! Включи меня и часть моего потомства в число тех, кто совершает намаз. Господь наш! Прими мою мольбу"
+}
+]
+}

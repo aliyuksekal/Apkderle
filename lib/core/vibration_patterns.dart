@@ -1,3 +1,5 @@
+import 'i18n.dart';
+
 /// Titreşim dili. Desenler Android dalga biçimi olarak verilir:
 /// [bekle, titreş, bekle, titreş, ...] milisaniye.
 enum Signal {
@@ -39,13 +41,13 @@ extension SignalX on Signal {
   };
 
   String get label => switch (this) {
-    Signal.tap => 'Dokunuş',
-    Signal.ruku => 'Rükû (1 kısa)',
-    Signal.secde => 'Secde (2 kısa)',
-    Signal.transition => 'Oturma / kalkma (1 uzun)',
-    Signal.done => 'Namaz bitti (3 uzun)',
-    Signal.zikrGoal => 'Zikir hedefi tamam',
-    Signal.qibla => 'Kıble bulundu',
+    Signal.tap => tx('Dokunuş'),
+    Signal.ruku => tx('Rükû (1 kısa)'),
+    Signal.secde => tx('Secde (2 kısa)'),
+    Signal.transition => tx('Oturma / kalkma (1 uzun)'),
+    Signal.done => tx('Namaz bitti (3 uzun)'),
+    Signal.zikrGoal => tx('Zikir hedefi tamam'),
+    Signal.qibla => tx('Kıble bulundu'),
   };
 
   /// Desendeki titreşim (açık) sayısı.

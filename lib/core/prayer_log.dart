@@ -1,3 +1,4 @@
+import 'i18n.dart';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -13,11 +14,11 @@ enum Farz { sabah, ogle, ikindi, aksam, yatsi }
 
 extension FarzX on Farz {
   String get label => switch (this) {
-    Farz.sabah => 'Sabah',
-    Farz.ogle => 'Öğle',
-    Farz.ikindi => 'İkindi',
-    Farz.aksam => 'Akşam',
-    Farz.yatsi => 'Yatsı',
+    Farz.sabah => tx('Sabah'),
+    Farz.ogle => tx('Öğle'),
+    Farz.ikindi => tx('İkindi'),
+    Farz.aksam => tx('Akşam'),
+    Farz.yatsi => tx('Yatsı'),
   };
 
   /// Vaktin başladığı an.
@@ -41,7 +42,7 @@ const List<String> kKazaKeys = [
 ];
 
 String kazaLabel(String k) =>
-    k == 'vitir' ? 'Vitir' : Farz.values.byName(k).label;
+    k == 'vitir' ? tx('Vitir') : Farz.values.byName(k).label;
 
 /// Günlük "kıldım" işaretleri ve kaza namazı sayacı. Her şey cihazda.
 ///

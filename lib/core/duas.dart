@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
+import 'i18n.dart';
+
 /// Duadaki tek parça (ayet ya da dua metni).
 class DuaVerse {
   DuaVerse.fromJson(Map<String, dynamic> j)
@@ -24,7 +26,7 @@ class Dua {
   Dua.fromJson(Map<String, dynamic> j)
     : id = j['id'] as String,
       title = j['title'] as String,
-      category = j['category'] as String? ?? 'Dualar',
+      category = j['category'] as String? ?? tx('Dualar'),
       reference = j['reference'] as String?,
       verses = ((j['verses'] as List?) ?? const [])
           .map((e) => DuaVerse.fromJson(e as Map<String, dynamic>))
@@ -65,8 +67,31 @@ class DuaLibrary {
 }
 
 Future<DuaLibrary> loadDuas({AssetBundle? bundle}) async {
-  final raw = await (bundle ?? rootBundle).loadString('content/duas.json');
+  final b = bundle ?? rootBundle;
+  final raw = await b.loadString('content/duas.json');
   final j = jsonDecode(raw) as Map<String, dynamic>;
+  // Türkçe dışındaki dillerde anlam ve okunuş o dilin dosyasından gelir.
+  if (I18n.lang != AppLang.tr) {
+    try {
+      final o =
+          jsonDecode(
+                await b.loadString('content/i18n/duas_${I18n.lang.code}.json'),
+              )
+              as Map<String, dynamic>;
+      for (final d in (j['duas'] as List).cast<Map<String, dynamic>>()) {
+        final tr = o[d['id']] as List?;
+        if (tr == null) continue;
+        final vs = (d['verses'] as List).cast<Map<String, dynamic>>();
+        for (var i = 0; i < vs.length && i < tr.length; i++) {
+          final x = tr[i] as Map<String, dynamic>;
+          vs[i]['transliteration'] = x['transliteration'];
+          vs[i]['meaning'] = x['meaning'];
+        }
+      }
+    } catch (_) {
+      // çeviri dosyası yoksa Türkçe kalır
+    }
+  }
   return DuaLibrary(
     (j['duas'] as List)
         .map((e) => Dua.fromJson(e as Map<String, dynamic>))

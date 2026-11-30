@@ -1,3 +1,4 @@
+import '../../core/i18n.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -110,7 +111,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
   Widget _tabs(BuildContext context) {
     final pages = [
       HomeScreen(onOpenTab: go),
-      const ZikrScreen(),
+      ZikrScreen(),
       QiblaScreen(active: index == 2),
       const ProfileScreen(),
     ];
@@ -130,8 +131,8 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
                   adsReady.value &&
                       !context.premium.isPremium &&
                       Ads.tabsWithBanner.contains(index)
-                  ? const BannerSlot()
-                  : const SizedBox.shrink(),
+                  ? BannerSlot()
+                  : SizedBox.shrink(),
             ),
             _BottomBar(index: index, onTap: go),
           ],
@@ -147,11 +148,15 @@ class _BottomBar extends StatelessWidget {
   final int index;
   final ValueChanged<int> onTap;
 
-  static const _items = [
-    (Icons.home_outlined, Icons.home_rounded, 'Ana Sayfa'),
-    (Icons.radio_button_unchecked_rounded, Icons.adjust_rounded, 'Zikirmatik'),
-    (Icons.explore_outlined, Icons.explore_rounded, 'Kıble'),
-    (Icons.person_outline_rounded, Icons.person_rounded, 'Profil'),
+  static List<(IconData, IconData, String)> get _items => [
+    (Icons.home_outlined, Icons.home_rounded, tx('Ana Sayfa')),
+    (
+      Icons.radio_button_unchecked_rounded,
+      Icons.adjust_rounded,
+      tx('Zikirmatik'),
+    ),
+    (Icons.explore_outlined, Icons.explore_rounded, tx('Kıble')),
+    (Icons.person_outline_rounded, Icons.person_rounded, tx('Profil')),
   ];
 
   @override

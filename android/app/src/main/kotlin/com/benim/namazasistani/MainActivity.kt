@@ -56,6 +56,7 @@ class MainActivity : FlutterActivity() {
                             (call.argument<Double>("rate") ?: 1.0).toFloat(),
                             (call.argument<Double>("pitch") ?: 1.0).toFloat(),
                             call.argument<String>("voice") ?: "",
+                            call.argument<String>("lang") ?: "tr",
                             call.argument<Int>("token") ?: 0,
                         )
                         result.success(ok)
@@ -64,8 +65,8 @@ class MainActivity : FlutterActivity() {
                         speaker?.stop()
                         result.success(null)
                     }
-                    "ttsStatus" -> result.success(speaker().status())
-                    "ttsVoices" -> result.success(speaker().voices())
+                    "ttsStatus" -> result.success(speaker().status(call.argument<String>("lang") ?: "tr"))
+                    "ttsVoices" -> result.success(speaker().voices(call.argument<String>("lang") ?: "tr"))
                     "openTtsSettings" -> {
                         try {
                             startActivity(Intent("com.android.settings.TTS_SETTINGS").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))

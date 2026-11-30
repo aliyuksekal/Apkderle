@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:namaz_asistani/core/i18n.dart';
+import 'package:namaz_asistani/core/settings.dart';
 import 'package:namaz_asistani/main.dart';
 import 'package:namaz_asistani/ui/screens/guide_screens.dart';
 import 'package:namaz_asistani/ui/screens/zikr_screen.dart';
@@ -9,6 +11,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 Future<NamazApp> app(Map<String, Object> prefs) async {
   SharedPreferences.setMockInitialValues(prefs);
   final p = await SharedPreferences.getInstance();
+  // Dil belirtilmediyse testler Türkçe metinlerle çalışır.
+  final lang = prefs['app_lang'] as String?;
+  if (lang == null || lang == 'tr') {
+    I18n.setMap(AppLang.tr, const {});
+  } else {
+    await I18n.load(AppSettings(p).appLang);
+  }
   return NamazApp.fromPrefs(p);
 }
 
@@ -27,6 +36,10 @@ void main() {
 
   testWidgets('İlk kurulum: 3 soru, sonra ana sayfa', (tester) async {
     await tester.pumpWidget(await app({}));
+    // İlk açılış: dil seçimi.
+    expect(find.text('English'), findsOneWidget);
+    await tester.tap(find.text('Türkçe'));
+    await tester.pumpAndSettle();
     expect(find.text('Mezhebiniz?'), findsOneWidget);
     await tester.tap(find.text('Şafi'));
     await tester.tap(find.text('Devam Et'));
@@ -43,7 +56,7 @@ void main() {
   });
 
   testWidgets('Atla ile ilk kurulum geçilir', (tester) async {
-    await tester.pumpWidget(await app({}));
+    await tester.pumpWidget(await app({'app_lang': 'tr'}));
     await tester.tap(find.text('Atla'));
     await tester.pumpAndSettle();
     expect(find.text('İmamla Kıl'), findsOneWidget);
@@ -265,5 +278,40 @@ void main() {
     expect(find.text('Kaza: Sabah Farzı'), findsOneWidget);
     expect(find.textContaining('Sünnet'), findsNothing);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('İngilizce: ana sayfa ve sekmeler çevrilmiş', (tester) async {
+    late NamazApp a;
+    await tester.runAsync(() async {
+      a = await app({
+        'app_lang': 'en',
+        'onboarding_done': true,
+        'city_name': 'İzmir',
+      });
+    });
+    await tester.pumpWidget(a);
+    await tester.pump();
+    expect(find.text('Pray with the Imam'), findsOneWidget);
+    expect(find.text('Home'), findsOneWidget);
+    expect(find.text('Profile'), findsOneWidget);
+    expect(find.textContaining('left'), findsWidgets);
+    await tester.runAsync(() => I18n.load(AppLang.tr));
+  });
+
+  testWidgets('Arapça: sağdan sola düzen', (tester) async {
+    late NamazApp a;
+    await tester.runAsync(() async {
+      a = await app({
+        'app_lang': 'ar',
+        'onboarding_done': true,
+        'city_name': 'İzmir',
+      });
+    });
+    await tester.pumpWidget(a);
+    await tester.pump();
+    expect(find.text('صلِّ مع الإمام'), findsOneWidget);
+    final dir = Directionality.of(tester.element(find.text('صلِّ مع الإمام')));
+    expect(dir, TextDirection.rtl);
+    await tester.runAsync(() => I18n.load(AppLang.tr));
   });
 }

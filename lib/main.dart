@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/ads.dart';
 import 'core/audio.dart';
+import 'core/i18n.dart';
 import 'core/premium.dart';
 import 'core/prayer_log.dart';
 import 'core/reminders.dart';
@@ -24,6 +25,7 @@ Future<void> main() async {
   final PremiumStore premium;
   try {
     final prefs = await SharedPreferences.getInstance();
+    await I18n.load(AppSettings(prefs).appLang);
     premium = PremiumStore(prefs);
     runApp(NamazApp.fromPrefs(prefs, premium: premium));
   } catch (e, st) {
@@ -94,14 +96,16 @@ class NamazApp extends StatelessWidget {
       child: ListenableBuilder(
         listenable: Listenable.merge([settings, premium]),
         builder: (context, _) => MaterialApp(
-          title: 'Namaz Asistanı',
+          title: tx('Namaz Asistanı'),
           debugShowCheckedModeBanner: false,
           scaffoldMessengerKey: messengerKey,
           theme: lightTheme,
           darkTheme: darkTheme,
           themeMode: settings.themeMode,
-          locale: const Locale('tr', 'TR'),
-          supportedLocales: const [Locale('tr', 'TR')],
+          // Dil değişince tüm ekranlar yeniden kurulsun.
+          key: ValueKey(settings.appLang),
+          locale: settings.appLang.locale,
+          supportedLocales: [for (final l in AppLang.values) l.locale],
           localizationsDelegates: GlobalMaterialLocalizations.delegates,
           builder: (context, child) {
             // Büyük yazı modu: sistem yazı boyutunun üstüne %15 ekler.
@@ -144,7 +148,10 @@ class _ErrorBox extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       child: SingleChildScrollView(
         child: Text(
-          'Bir hata oluştu. Lütfen bu ekranın görüntüsünü geliştiriciye gönderin.\n\n$text',
+          tx(
+            'Bir hata oluştu. Lütfen bu ekranın görüntüsünü geliştiriciye gönderin.\n\n{0}',
+            [text],
+          ),
           style: const TextStyle(color: Color(0xFF13241D), fontSize: 14),
         ),
       ),

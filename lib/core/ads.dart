@@ -1,3 +1,4 @@
+import 'i18n.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -114,7 +115,7 @@ class _BannerSlotState extends State<BannerSlot> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            'Reklam',
+            tx('Reklam'),
             style: Theme.of(context).textTheme.labelSmall!.copyWith(
               fontSize: 12,
               color: cs.onSurface.withValues(alpha: .6),

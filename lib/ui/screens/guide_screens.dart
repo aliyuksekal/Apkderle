@@ -1,3 +1,4 @@
+import '../../core/i18n.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -49,20 +50,20 @@ class GuideSelectScreen extends StatelessWidget {
     final info = todayInfo(placeFromSettings(context.settings));
     final now = currentVakit(info.times, info.now);
     return Scaffold(
-      appBar: AppBar(title: const Text('İmamla Kıl')),
+      appBar: AppBar(title: Text(tx('İmamla Kıl'))),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            Text('Hangi vakti kılacaksınız?', style: t.headlineSmall),
+            Text(tx('Hangi vakti kılacaksınız?'), style: t.headlineSmall),
             const SizedBox(height: 14),
             for (final v in Vakit.values) ...[
               BigActionButton(
                 icon: Icons.mosque_rounded,
-                label: '${v.label} Namazı',
+                label: tx('{0} Namazı', [v.label]),
                 subtitle: [
                   if (info.times != null) hhmm(info.times![_start(v)]),
-                  if (v == now) 'Şu anki vakit',
+                  if (v == now) tx('Şu anki vakit'),
                 ].join(' • '),
                 gold: v == now,
                 onPressed: () => Navigator.of(context).push(
@@ -76,8 +77,8 @@ class GuideSelectScreen extends StatelessWidget {
             const SizedBox(height: 6),
             BigActionButton(
               icon: Icons.history_rounded,
-              label: 'Kaza Namazı',
-              subtitle: 'Yalnız farzlar, kaza niyetiyle',
+              label: tx('Kaza Namazı'),
+              subtitle: tx('Yalnız farzlar, kaza niyetiyle'),
               onPressed: () => Navigator.of(
                 context,
               ).push(MaterialPageRoute(builder: (_) => const KazaPickScreen())),
@@ -105,28 +106,32 @@ class VakitScreen extends StatelessWidget {
     final farz = units.firstWhere((u) => u.isFard);
     final total = units.fold<int>(0, (a, u) => a + u.rakats);
     return Scaffold(
-      appBar: AppBar(title: Text('${vakit.label} Namazı')),
+      appBar: AppBar(title: Text(tx('{0} Namazı', [vakit.label]))),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
             BigActionButton(
               icon: Icons.playlist_play_rounded,
-              label: 'Hepsini Kıl',
-              subtitle:
-                  '${units.map((u) => u.title.replaceFirst('${vakit.label} ', '')).join(' + ')} • $total rekât',
+              label: tx('Hepsini Kıl'),
+              subtitle: tx('{0} • {1} rekât', [
+                units
+                    .map((u) => u.title.replaceFirst('${vakit.label} ', ''))
+                    .join(' + '),
+                total,
+              ]),
               gold: true,
               onPressed: () => _go(context, units),
             ),
             const SizedBox(height: 12),
             BigActionButton(
               icon: Icons.timer_rounded,
-              label: 'Sadece Farzı Kıl',
-              subtitle: 'Vakit darsa • ${farz.rakats} rekât',
+              label: tx('Sadece Farzı Kıl'),
+              subtitle: tx('Vakit darsa • {0} rekât', [farz.rakats]),
               onPressed: () => _go(context, [farz]),
             ),
             const SizedBox(height: 20),
-            Text('Tek tek kılmak için', style: t.titleLarge),
+            Text(tx('Tek tek kılmak için'), style: t.titleLarge),
             const SizedBox(height: 10),
             for (final u in units) ...[
               _UnitTile(unit: u, onTap: () => _go(context, [u])),
@@ -150,9 +155,9 @@ class _UnitTile extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     final t = Theme.of(context).textTheme;
     final kind = switch (unit.kind) {
-      UnitKind.farz => 'Farz',
-      UnitKind.vitir => 'Vitir',
-      _ => 'Sünnet',
+      UnitKind.farz => tx('Farz'),
+      UnitKind.vitir => tx('Vitir'),
+      _ => tx('Sünnet'),
     };
     return Material(
       color: cs.surfaceContainerHigh,
@@ -186,7 +191,7 @@ class _UnitTile extends StatelessWidget {
                   children: [
                     Text(unit.title, style: t.titleLarge),
                     Text(
-                      badge ?? '$kind • ${unit.rakats} rekât',
+                      badge ?? tx('{0} • {1} rekât', [kind, unit.rakats]),
                       style: t.bodyMedium,
                     ),
                   ],
@@ -211,23 +216,26 @@ class KazaPickScreen extends StatelessWidget {
     final log = context.log;
     final units = kazaUnits(context.settings.madhab);
     return Scaffold(
-      appBar: AppBar(title: const Text('Kaza Namazı')),
+      appBar: AppBar(title: Text(tx('Kaza Namazı'))),
       body: SafeArea(
         child: ListenableBuilder(
           listenable: log,
           builder: (context, _) => ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              const NoticeBox(
-                text:
-                    'Kaza namazında yalnızca farz kılınır (Hanefi mezhebinde vitir de kaza edilir). İmam "kazaya kalan ilk … namazının farzını kılmaya" diye niyet eder.',
+              NoticeBox(
+                text: tx(
+                  'Kaza namazında yalnızca farz kılınır (Hanefi mezhebinde vitir de kaza edilir). İmam "kazaya kalan ilk … namazının farzını kılmaya" diye niyet eder.',
+                ),
               ),
               const SizedBox(height: 14),
               for (final u in units) ...[
                 _UnitTile(
                   unit: u,
-                  badge:
-                      '${u.rakats} rekât • borç: ${log.kaza[u.kazaKey] ?? 0}',
+                  badge: tx('{0} rekât • borç: {1}', [
+                    u.rakats,
+                    log.kaza[u.kazaKey] ?? 0,
+                  ]),
                   onTap: () => Navigator.of(context).push(
                     MaterialPageRoute(
                       builder: (_) => GuidePrepScreen(units: [u]),
@@ -238,7 +246,9 @@ class KazaPickScreen extends StatelessWidget {
               ],
               const SizedBox(height: 6),
               Text(
-                'Rehberle kılınan her kaza, Kaza Sayacı\'ndaki borçtan bir düşer.',
+                tx(
+                  'Rehberle kılınan her kaza, Kaza Sayacı\'ndaki borçtan bir düşer.',
+                ),
                 style: t.bodyMedium,
               ),
             ],
@@ -255,7 +265,8 @@ Future<Map<String, String>> _duaTexts() async {
   return {
     for (final d in lib.duas)
       if (d.category == 'Namaz Duaları')
-        d.id: d.verses.map((v) => v.transliteration ?? '').join(' '),
+        // Arapça/Urduca okuyanlara okunuş yerine Arapça metin.
+        d.id: d.verses.map((v) => v.transliteration ?? v.arabic).join(' '),
   };
 }
 
@@ -292,7 +303,9 @@ class _GuidePrepScreenState extends State<GuidePrepScreen> {
     } catch (e) {
       if (mounted) {
         setState(
-          () => loadError = 'Namaz akışı yüklenemedi. Uygulamayı yeniden açın.',
+          () => loadError = tx(
+            'Namaz akışı yüklenemedi. Uygulamayı yeniden açın.',
+          ),
         );
       }
     }
@@ -300,7 +313,7 @@ class _GuidePrepScreenState extends State<GuidePrepScreen> {
 
   String get _title => widget.units.length == 1
       ? widget.units.single.title
-      : '${widget.units.first.vakit.label} Namazı (hepsi)';
+      : tx('{0} Namazı (hepsi)', [widget.units.first.vakit.label]);
 
   @override
   Widget build(BuildContext context) {
@@ -337,28 +350,35 @@ class _GuidePrepScreenState extends State<GuidePrepScreen> {
             const SizedBox(height: 12),
             NoticeBox(
               icon: Icons.record_voice_over_rounded,
-              text: 'Niyet: ${widget.units.first.niyet}',
+              text: tx('Niyet: {0}', [widget.units.first.niyet]),
             ),
             const SizedBox(height: 12),
             Text(
-              'Telefonu seccadenizin yanına, güvenli bir yere koyun. Ses ve titreşimi kontrol edin.',
+              tx(
+                'Telefonu seccadenizin yanına, güvenli bir yere koyun. Ses ve titreşimi kontrol edin.',
+              ),
               style: t.bodyLarge,
             ),
             const SizedBox(height: 12),
             if (loadError != null) NoticeBox(text: loadError!, warning: true),
             if (tpl != null && !tpl.verified) ...[
-              const NoticeBox(
+              NoticeBox(
                 warning: true,
-                text:
-                    'TASLAK: Bu namaz akışı henüz yetkin bir dinî danışman tarafından onaylanmadı. Öğrenme ve eşlik amaçlı kullanın.',
+                text: tx(
+                  'TASLAK: Bu namaz akışı henüz yetkin bir dinî danışman tarafından onaylanmadı. Öğrenme ve eşlik amaçlı kullanın.',
+                ),
               ),
               const SizedBox(height: 10),
             ],
             NoticeBox(
               icon: Icons.volume_up_rounded,
               text: hasAudio
-                  ? 'Fatiha ve sureleri Hafız Mahmud Halil el-Husarî okur. Niyet, tekbir, tesbih, selam ve namaz dualarını hocamız kendi sesiyle okur.'
-                  : 'Bu namazda ses kaydı yok; rehber titreşim ve ekrandaki büyük yazılarla ilerler.',
+                  ? tx(
+                      'Fatiha ve sureleri Hafız Mahmud Halil el-Husarî okur. Niyet, tekbir, tesbih, selam ve namaz dualarını hocamız kendi sesiyle okur.',
+                    )
+                  : tx(
+                      'Bu namazda ses kaydı yok; rehber titreşim ve ekrandaki büyük yazılarla ilerler.',
+                    ),
             ),
             const SizedBox(height: 10),
             FutureBuilder<bool?>(
@@ -369,16 +389,17 @@ class _GuidePrepScreenState extends State<GuidePrepScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          const NoticeBox(
+                          NoticeBox(
                             warning: true,
-                            text:
-                                'Telefonda Türkçe konuşma sesi yok. Niyet, tekbir ve dualar sesli okunamaz. Aşağıdaki düğmeden "Türkçe" sesini indirin.',
+                            text: tx(
+                              'Telefonda bu dil için konuşma sesi yok. Duyurular sesli okunamaz. Aşağıdaki düğmeden bu dilin sesini indirin.',
+                            ),
                           ),
                           const SizedBox(height: 6),
                           OutlinedButton.icon(
                             onPressed: Speech.instance.openSettings,
                             icon: const Icon(Icons.record_voice_over_rounded),
-                            label: const Text('Konuşma ayarlarını aç'),
+                            label: Text(tx('Konuşma ayarlarını aç')),
                           ),
                         ],
                       ),
@@ -386,10 +407,11 @@ class _GuidePrepScreenState extends State<GuidePrepScreen> {
                   : const SizedBox.shrink(),
             ),
             if (tpl != null && zamm.isEmpty) ...[
-              const NoticeBox(
+              NoticeBox(
                 warning: true,
-                text:
-                    'Fatiha dışında bildiğiniz bir sure seçilmedi. Profil > Mezhep ve Sure Tercihleri\'nden ekleyebilirsiniz.',
+                text: tx(
+                  'Fatiha dışında bildiğiniz bir sure seçilmedi. Profil > Mezhep ve Sure Tercihleri\'nden ekleyebilirsiniz.',
+                ),
               ),
               const SizedBox(height: 10),
             ],
@@ -406,7 +428,7 @@ class _GuidePrepScreenState extends State<GuidePrepScreen> {
                       ], speed: s.readingSpeed.audioRate);
                     },
                     icon: const Icon(Icons.volume_up_rounded, size: 28),
-                    label: const Text('Sesi Dene'),
+                    label: Text(tx('Sesi Dene')),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -417,7 +439,7 @@ class _GuidePrepScreenState extends State<GuidePrepScreen> {
                       strong: true,
                     ),
                     icon: const Icon(Icons.vibration_rounded, size: 28),
-                    label: const Text('Titreşimi Dene'),
+                    label: Text(tx('Titreşimi Dene')),
                   ),
                 ),
               ],
@@ -442,7 +464,7 @@ class _GuidePrepScreenState extends State<GuidePrepScreen> {
                       );
                     },
               icon: const Icon(Icons.play_arrow_rounded, size: 40),
-              label: const Text('Başlat'),
+              label: Text(tx('Başlat')),
             ),
           ],
         ),
@@ -470,11 +492,11 @@ class _GuidePrepScreenState extends State<GuidePrepScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Titreşim dili', style: t.titleLarge),
-          row('1 kısa', 'Rükûya geçiş'),
-          row('2 kısa', 'Secdeye geçiş'),
-          row('1 uzun', 'Oturma / kalkma'),
-          row('3 uzun', 'Namaz bitti'),
+          Text(tx('Titreşim dili'), style: t.titleLarge),
+          row(tx('1 kısa'), tx('Rükûya geçiş')),
+          row(tx('2 kısa'), tx('Secdeye geçiş')),
+          row(tx('1 uzun'), tx('Oturma / kalkma')),
+          row(tx('3 uzun'), tx('Namaz bitti')),
         ],
       ),
     );
@@ -515,7 +537,11 @@ class _GuideRunScreenState extends State<GuideRunScreen> {
       },
       onStep: (st) {
         NativeBridge.instance.updateGuideService(
-          '${st.unit?.title ?? ''} • ${st.rakat}. rekât • ${st.title}',
+          tx('{0} • {1}. rekât • {2}', [
+            st.unit?.title ?? '',
+            st.rakat,
+            st.title,
+          ]),
         );
         // Bir namaz bitince işaretle / kazadan düş.
         if (st.id == 'bitti' || st.id == 'bitti_ara') _completed(st.unit);
@@ -529,7 +555,7 @@ class _GuideRunScreenState extends State<GuideRunScreen> {
     if (s.keepAudioScreenOff) {
       await NativeBridge.instance.requestNotificationPermission();
       await NativeBridge.instance.startGuideService(
-        '${widget.title} — rehber çalışıyor',
+        tx('{0} — rehber çalışıyor', [widget.title]),
       );
     } else {
       await NativeBridge.instance.keepScreenOn(true);
@@ -602,9 +628,9 @@ class _GuideRunScreenState extends State<GuideRunScreen> {
         if (didPop) return;
         if (await confirmDialog(
           context,
-          title: 'Rehber durdurulsun mu?',
-          message: 'Namaz rehberi duracak.',
-          yes: 'Durdur',
+          title: tx('Rehber durdurulsun mu?'),
+          message: tx('Namaz rehberi duracak.'),
+          yes: tx('Durdur'),
         )) {
           _stop();
         }
@@ -624,8 +650,11 @@ class _GuideRunScreenState extends State<GuideRunScreen> {
                 const SizedBox(height: 4),
                 Text(
                   st == null
-                      ? 'Hazırlanın…'
-                      : '${st.rakat}. rekât / ${st.unit?.rakats ?? ''}',
+                      ? tx('Hazırlanın…')
+                      : tx('{0}. rekât / {1}', [
+                          st.rakat,
+                          st.unit?.rakats ?? '',
+                        ]),
                   style: t.headlineSmall!.copyWith(color: cs.secondary),
                 ),
                 const SizedBox(height: 12),
@@ -646,7 +675,7 @@ class _GuideRunScreenState extends State<GuideRunScreen> {
                           Semantics(
                             liveRegion: true,
                             child: Text(
-                              st?.title ?? 'Niyet ile başlayacak',
+                              st?.title ?? tx('Niyet ile başlayacak'),
                               textAlign: TextAlign.center,
                               style: t.displaySmall!.copyWith(
                                 color: cs.onPrimary,
@@ -681,7 +710,7 @@ class _GuideRunScreenState extends State<GuideRunScreen> {
                     ),
                   ),
                 Text(
-                  'Ekrana dokunmanız gerekmez.',
+                  tx('Ekrana dokunmanız gerekmez.'),
                   style: t.bodyLarge!.copyWith(color: cs.onPrimary),
                 ),
                 const SizedBox(height: 16),
@@ -694,15 +723,15 @@ class _GuideRunScreenState extends State<GuideRunScreen> {
                   onPressed: () async {
                     if (await confirmDialog(
                       context,
-                      title: 'Rehber durdurulsun mu?',
-                      message: 'Namaz rehberi duracak.',
-                      yes: 'Durdur',
+                      title: tx('Rehber durdurulsun mu?'),
+                      message: tx('Namaz rehberi duracak.'),
+                      yes: tx('Durdur'),
                     )) {
                       _stop();
                     }
                   },
                   icon: const Icon(Icons.stop_circle_rounded, size: 34),
-                  label: const Text('Durdur'),
+                  label: Text(tx('Durdur')),
                 ),
               ],
             ),
@@ -733,14 +762,14 @@ class GuideDoneScreen extends StatelessWidget {
               Semantics(
                 liveRegion: true,
                 child: Text(
-                  'Namaz Bitti',
+                  tx('Namaz Bitti'),
                   textAlign: TextAlign.center,
                   style: t.headlineLarge,
                 ),
               ),
               const SizedBox(height: 8),
               Text(
-                'Allah kabul etsin.',
+                tx('Allah kabul etsin.'),
                 textAlign: TextAlign.center,
                 style: t.headlineSmall,
               ),
@@ -752,7 +781,7 @@ class GuideDoneScreen extends StatelessWidget {
                 onPressed: () =>
                     Navigator.of(context).popUntil((r) => r.isFirst),
                 icon: const Icon(Icons.home_rounded, size: 32),
-                label: const Text('Ana Sayfaya Dön'),
+                label: Text(tx('Ana Sayfaya Dön')),
               ),
             ],
           ),

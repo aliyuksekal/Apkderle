@@ -50,7 +50,10 @@ class StartActivity : Activity() {
                     i.reason == ApplicationExitInfo.REASON_CRASH_NATIVE ||
                     i.reason == ApplicationExitInfo.REASON_ANR ||
                     i.reason == ApplicationExitInfo.REASON_INITIALIZATION_FAILURE ||
-                    i.reason == ApplicationExitInfo.REASON_SIGNALED
+                    // 9 (SIGKILL) / 15 (SIGTERM): güncelleme, son uygulamalardan
+                    // kaydırma ya da sistemin bellek boşaltması; hata değil.
+                    (i.reason == ApplicationExitInfo.REASON_SIGNALED &&
+                        i.status != 9 && i.status != 15)
                 if (!bad) continue
                 newest = maxOf(newest, i.timestamp)
                 sb.append("Çıkış nedeni: ${reasonName(i.reason)} (durum ${i.status})\n")

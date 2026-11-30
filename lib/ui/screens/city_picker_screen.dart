@@ -1,3 +1,6 @@
+import '../../core/i18n.dart';
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 
@@ -22,10 +25,13 @@ class _CityPickerScreenState extends State<CityPickerScreen> {
     setState(() {
       locating = true;
       error = null;
+      accuracy = null;
     });
     try {
       if (!await Geolocator.isLocationServiceEnabled()) {
-        throw 'Telefonun konum özelliği kapalı. Açıp tekrar deneyin ya da listeden şehrinizi seçin.';
+        throw tx(
+          'Telefonun konum özelliği kapalı. Açıp tekrar deneyin ya da listeden şehrinizi seçin.',
+        );
       }
       var perm = await Geolocator.checkPermission();
       if (perm == LocationPermission.denied) {
@@ -33,14 +39,17 @@ class _CityPickerScreenState extends State<CityPickerScreen> {
       }
       if (perm == LocationPermission.denied ||
           perm == LocationPermission.deniedForever) {
-        throw 'Konum izni verilmedi. Listeden şehrinizi seçebilirsiniz.';
+        throw tx('Konum izni verilmedi. Listeden şehrinizi seçebilirsiniz.');
       }
-      final pos = await Geolocator.getCurrentPosition(
-        locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.low,
-          timeLimit: Duration(seconds: 20),
-        ),
-      );
+      if (perm == LocationPermission.whileInUse ||
+          perm == LocationPermission.always) {
+        // Yaklaşık konum izni verildiyse tam konumu iste (Android 12+).
+        final acc = await Geolocator.getLocationAccuracy();
+        if (acc == LocationAccuracyStatus.reduced) {
+          await Geolocator.requestPermission();
+        }
+      }
+      final pos = await _precisePosition();
       if (!mounted) return;
       // Konum yalnızca cihazda saklanır; hiçbir sunucuya gönderilmez.
       await context.settings.setGps(pos.latitude, pos.longitude);
@@ -49,10 +58,54 @@ class _CityPickerScreenState extends State<CityPickerScreen> {
       setState(
         () => error = e is String
             ? e
-            : 'Konum alınamadı. Açık alanda tekrar deneyin ya da listeden şehrinizi seçin.',
+            : tx(
+                'Konum alınamadı. Açık alanda tekrar deneyin ya da listeden şehrinizi seçin.',
+              ),
       );
     } finally {
       if (mounted) setState(() => locating = false);
+    }
+  }
+
+  double? accuracy;
+
+  /// GPS uydularından nokta atışı konum: en fazla 40 sn dinler, doğruluk
+  /// 30 m'nin altına inince hemen durur; olmazsa en iyi ölçümü kullanır.
+  Future<Position> _precisePosition() async {
+    Position? best;
+    final done = Completer<Position>();
+    final sub =
+        Geolocator.getPositionStream(
+          locationSettings: AndroidSettings(
+            accuracy: LocationAccuracy.best,
+            distanceFilter: 0,
+            intervalDuration: const Duration(seconds: 1),
+            forceLocationManager: false,
+          ),
+        ).listen(
+          (p) {
+            if (best == null || p.accuracy < best!.accuracy) best = p;
+            if (mounted) setState(() => accuracy = best!.accuracy);
+            if (p.accuracy <= 30 && !done.isCompleted) done.complete(p);
+          },
+          onError: (Object e) {
+            if (!done.isCompleted) done.completeError(e);
+          },
+        );
+    try {
+      return await done.future.timeout(
+        const Duration(seconds: 40),
+        onTimeout: () async {
+          if (best != null) return best!;
+          final last = await Geolocator.getLastKnownPosition();
+          if (last != null) return last;
+          throw tx(
+            'Konum alınamadı. Açık alanda tekrar deneyin ya da listeden şehrinizi seçin.',
+          );
+        },
+      );
+    } finally {
+      await sub.cancel();
     }
   }
 
@@ -61,7 +114,7 @@ class _CityPickerScreenState extends State<CityPickerScreen> {
     final list = searchCities(query);
     final current = context.settings.cityName;
     return Scaffold(
-      appBar: AppBar(title: const Text('Şehir Seçimi')),
+      appBar: AppBar(title: Text(tx('Şehir Seçimi'))),
       body: SafeArea(
         child: Column(
           children: [
@@ -82,7 +135,11 @@ class _CityPickerScreenState extends State<CityPickerScreen> {
                           )
                         : const Icon(Icons.my_location_rounded, size: 30),
                     label: Text(
-                      locating ? 'Konum bulunuyor…' : 'Konumumu Kullan',
+                      !locating
+                          ? tx('Konumumu Kullan')
+                          : accuracy == null
+                          ? tx('Uydular aranıyor…')
+                          : tx('Konum bulunuyor… ±{0} m', [accuracy!.round()]),
                     ),
                   ),
                   if (error != null) ...[
@@ -94,7 +151,7 @@ class _CityPickerScreenState extends State<CityPickerScreen> {
                     style: Theme.of(context).textTheme.titleMedium,
                     decoration: InputDecoration(
                       prefixIcon: const Icon(Icons.search_rounded, size: 30),
-                      hintText: 'Şehir ara (ör. İzmir)',
+                      hintText: tx('Şehir ara (ör. İzmir)'),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(16),
                       ),
@@ -112,7 +169,7 @@ class _CityPickerScreenState extends State<CityPickerScreen> {
               child: list.isEmpty
                   ? Center(
                       child: Text(
-                        'Şehir bulunamadı',
+                        tx('Şehir bulunamadı'),
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                     )

@@ -1,0 +1,440 @@
+{
+"subhaneke": [
+{
+"transliteration": "Subhanakallahumma wa bihamdika, wa tabarakasmuka, wa ta'ala jadduka, wa la ilaha ghairuk.",
+"meaning": "Ô Allah, gloire à Toi et à Toi la louange. Béni soit Ton nom, exaltée soit Ta majesté, et il n'y a pas de divinité en dehors de Toi."
+}
+],
+"tahiyyat": [
+{
+"transliteration": "At-tahiyyatu lillahi was-salawatu wat-tayyibat. As-salamu 'alaika ayyuhan-nabiyyu wa rahmatullahi wa barakatuh. As-salamu 'alaina wa 'ala 'ibadillahis-salihin. Ash-hadu an la ilaha illallah, wa ash-hadu anna Muhammadan 'abduhu wa rasuluh.",
+"meaning": "Les salutations, les prières et les bonnes œuvres sont pour Allah. Que la paix soit sur toi, ô Prophète, ainsi que la miséricorde d'Allah et Ses bénédictions. Que la paix soit sur nous et sur les pieux serviteurs d'Allah. J'atteste qu'il n'y a de divinité qu'Allah, et j'atteste que Muhammad est Son serviteur et Son messager."
+}
+],
+"salli": [
+{
+"transliteration": "Allahumma salli 'ala Muhammadin wa 'ala ali Muhammad, kama sallaita 'ala Ibrahima wa 'ala ali Ibrahim, innaka Hamidun Majid.",
+"meaning": "Ô Allah, prie sur Muhammad et sur la famille de Muhammad, comme Tu as prié sur Ibrahim et sur la famille d'Ibrahim. Tu es certes digne de louange et de gloire."
+}
+],
+"barik": [
+{
+"transliteration": "Allahumma barik 'ala Muhammadin wa 'ala ali Muhammad, kama barakta 'ala Ibrahima wa 'ala ali Ibrahim, innaka Hamidun Majid.",
+"meaning": "Ô Allah, bénis Muhammad et la famille de Muhammad, comme Tu as béni Ibrahim et la famille d'Ibrahim. Tu es certes digne de louange et de gloire."
+}
+],
+"rabbena_atina": [
+{
+"transliteration": "Wa minhum mai yaqoolu rabbanaaa aatina fid dunyaa hasanatawn wa fil aakhirati hasanatanw wa qinaa azaaban Naar",
+"meaning": "Et il est des gens qui disent: «Seigneur! Accorde nous belle part ici-bas, et belle part aussi dans l'au-delà; et protège-nous du châtiment du Feu!»"
+}
+],
+"rabbenagfirli": [
+{
+"transliteration": "Rabbanagh fir lee wa liwaalidaiya wa lilmu'mineena Yawma yaqoomul hisaab",
+"meaning": "O notre Seigneur! pardonne-moi, ainsi qu'à mes père et mère et aux croyants, le jour de la reddition des comptes»"
+}
+],
+"kunut1": [
+{
+"transliteration": "Allahumma inna nasta'inuka wa nastaghfiruka wa nastahdik, wa nu'minu bika wa natubu ilaik, wa natawakkalu 'alaika wa nuthni 'alaikal-khaira kullahu nashkuruk, wa la nakfuruka wa nakhla'u wa natruku man yafjuruk.",
+"meaning": "Ô Allah, nous implorons Ton aide, Ton pardon et Ta guidée. Nous croyons en Toi et nous revenons à Toi repentants. Nous plaçons notre confiance en Toi et nous Te louons de tout bien ; nous Te remercions et ne sommes pas ingrats envers Toi. Nous délaissons quiconque Te désobéit."
+}
+],
+"kunut2": [
+{
+"transliteration": "Allahumma iyyaka na'budu wa laka nusalli wa nasjudu wa ilaika nas'a wa nahfidu, narju rahmataka wa nakhsha 'adhabaka, inna 'adhabaka bil-kuffari mulhiq.",
+"meaning": "Ô Allah, c'est Toi seul que nous adorons, pour Toi nous prions et nous prosternons, vers Toi nous accourons et nous efforçons. Nous espérons Ta miséricorde et craignons Ton châtiment. Ton châtiment atteindra certes les mécréants."
+}
+],
+"yasin": [
+{
+"transliteration": "Yaa-Seeen",
+"meaning": "Yâ Sîn"
+},
+{
+"transliteration": "Wal-Qur-aanil-Hakeem",
+"meaning": "Par le Coran plein de sagesse"
+},
+{
+"transliteration": "Innaka laminal mursaleen",
+"meaning": "Tu (Muhammad) es certes du nombre des messagers"
+},
+{
+"transliteration": "Alaa Siraatim Mustaqeem",
+"meaning": "sur un chemin droit"
+},
+{
+"transliteration": "Tanzeelal 'Azeezir Raheem",
+"meaning": "C'est une révélation de la part du Tout Puissant, du Très Miséricordieux"
+},
+{
+"transliteration": "Litunzira qawmam maaa unzira aabaaa'uhum fahum ghaafiloon",
+"meaning": "pour que tu avertisses un peuple dont les ancêtres n'ont pas été avertis: ils sont donc insouciants"
+},
+{
+"transliteration": "Laqad haqqal qawlu 'alaaa aksarihim fahum laa yu'minoon",
+"meaning": "En effet, la Parole contre la plupart d'entre eux s'est réalisée: ils ne croiront donc pas"
+},
+{
+"transliteration": "Innaa ja'alnaa feee a'naaqihim aghlaalan fahiya ilal azqaani fahum muqmahoon",
+"meaning": "Nous mettrons des carcans à leurs cous, et il y en aura jusqu'aux mentons: et voilà qu'ils iront têtes dressées"
+},
+{
+"transliteration": "Wa ja'alnaa mim baini aydeehim saddanw-wa min khalfihim saddan fa aghshai naahum fahum laa yubsiroon",
+"meaning": "et Nous mettrons une barrière devant eux et une barrière derrière eux; Nous les recouvrirons d'un voile: et voilà qu'ils ne pourront rien voir"
+},
+{
+"transliteration": "Wa sawaaa'un 'alaihim 'a-anzartahum am lam tunzirhum laa yu'minoon",
+"meaning": "Cela leur est égal que tu les avertisses ou que tu ne les avertisses pas: ils ne croiront jamais"
+},
+{
+"transliteration": "Innamaa tunziru manit taba 'az-Zikra wa khashiyar Rahmaana bilghaib, fabashshirhu bimaghfiratinw-wa ajrin kareem",
+"meaning": "Tu avertis seulement celui qui suit le Rappel (le Coran), et craint le Tout Miséricordieux, malgré qu'il ne Le voit pas. Annonce-lui un pardon et une récompense généreuse"
+},
+{
+"transliteration": "Innaa Nahnu nuhyil mawtaa wa naktubu maa qaddamoo wa aasaarahum; wa kulla shai'in ahsainaahu feee Imaamim Mubeen",
+"meaning": "C'est Nous qui ressuscitons les morts et écrivons ce qu'ils ont fait [pour l'au-delà] ainsi que leurs traces. Et Nous avons dénombré toute chose dans un registre explicite"
+},
+{
+"transliteration": "Wadrib lahum masalan Ashaabal Qaryatih; iz jaaa'ahal mursaloon",
+"meaning": "Donne-leur comme exemple les habitants de la cité, quand lui vinrent les envoyés"
+},
+{
+"transliteration": "Iz arsalnaaa ilaihimusnaini fakazzaboohumaa fa'azzaznaa bisaalisin faqaalooo innaaa ilaikum mursaloon",
+"meaning": "Quand Nous leur envoyâmes deux [envoyés] et qu'ils les traitèrent de menteurs. Nous [les] renforçâmes alors par un troisième et ils dirent: «Vraiment, nous sommes envoyés à vous»"
+},
+{
+"transliteration": "Qaaloo maaa antum illaa basharum mislunaa wa maaa anzalar Rahmaanu min shai'in in antum illaa takziboon",
+"meaning": "Mais ils [les gens] dirent: «Vous n'êtes que des hommes comme nous. Le Tout Miséricordieux n'a rien fait descendre et vous ne faites que mentir»"
+},
+{
+"transliteration": "Qaaloo Rabbunaa ya'lamu innaaa ilaikum lamursaloon",
+"meaning": "Ils [les messagers] dirent: «Notre Seigneur sait qu'en vérité nous sommes envoyés à vous"
+},
+{
+"transliteration": "Wa maa 'alainaaa illal balaaghul mubeen",
+"meaning": "et il ne nous incombe que de transmettre clairement (notre message)»"
+},
+{
+"transliteration": "Qaaloo innaa tataiyarnaa bikum la'il-lam tantahoo lanar jumannakum wa la-yamassan nakum minnaa 'azaabun aleem",
+"meaning": "Ils dirent: «Nous voyons en vous un mauvais présage. Si vous ne cessez pas, nous vous lapiderons et un douloureux châtiment de notre part vous touchera»"
+},
+{
+"transliteration": "Qaaloo taaa'irukum ma'akum; a'in zukkirtum; bal antum qawmum musrifoon",
+"meaning": "Ils dirent: «Votre mauvais présage est avec vous-mêmes. Est-ce que (c'est ainsi que vous agissez) quand on vous [le] rappelle? Mais vous êtes des gens outranciers!»"
+},
+{
+"transliteration": "Wa jaaa'a min aqsal madeenati rajuluny yas'aa qaala yaa qawmit tabi'ul mursaleen",
+"meaning": "Et du bout de la ville, un homme vint en toute hâte et dit: «O mon peuple, suivez les messagers"
+},
+{
+"transliteration": "Ittabi'oo mal-laa yas'alukum ajranw-wa hum muhtadoon",
+"meaning": "suivez ceux qui ne vous demandent aucun salaire et qui sont sur la bonne voie"
+},
+{
+"transliteration": "Wa maa liya laaa a'budul lazee fataranee wa ilaihi turja'oon",
+"meaning": "et qu'aurais-je à ne pas adorer Celui qui m'a créé? Et c'est vers Lui que vous serez ramenés"
+},
+{
+"transliteration": "A-attakhizu min dooniheee aalihatan iny-yuridnir Rahmaanu bidurril-laa tughni 'annee shafaa 'atuhum shai 'anw-wa laa yunqizoon",
+"meaning": "Prendrais-je en dehors de Lui des divinités? Si le Tout Miséricordieux me veut du mal, leur intercession de me servira à rien et ils ne me sauveront pas"
+},
+{
+"transliteration": "Inneee izal-lafee dalaa-lim-mubeen",
+"meaning": "Je serai alors dans un égarement évident"
+},
+{
+"transliteration": "Inneee aamantu bi Rabbikum fasma'oon",
+"meaning": "[Mais] je crois en votre Seigneur. Ecoutez-moi donc»"
+},
+{
+"transliteration": "Qeelad khulil Jannnah; qaala yaa laita qawmee ya'lamoon",
+"meaning": "Alors, il [lui] fut dit: «Entre au Paradis». Il dit: «Ah si seulement mon peuple savait"
+},
+{
+"transliteration": "Bimaa ghafara lee Rabbee wa ja'alanee minal mukrameen",
+"meaning": "en raison de quoi mon Seigneur m'a pardonné et mis au nombre des honorés»"
+},
+{
+"transliteration": "Wa maaa anzalnaa 'alaa qawmihee mim ba'dihee min jundim minas-samaaa'i wa maa kunnaa munzileen",
+"meaning": "Et après lui Nous ne fîmes descendre du ciel aucune armée. Nous ne voulions rien faire descendre sur son peuple"
+},
+{
+"transliteration": "In kaanat illaa saihatanw waahidatan fa-izaa hum khaamidoon",
+"meaning": "Ce ne fut qu'un seul Cri et les voilà éteints"
+},
+{
+"transliteration": "Yaa hasratan 'alal 'ibaad; maa yaateehim mir Rasoolin illaa kaanoo bihee yastahzi 'oon",
+"meaning": "Hélas pour les esclaves [les humains]! Jamais il ne leur vient de messager sans qu'ils ne s'en raillent"
+},
+{
+"transliteration": "Alam yaraw kam ahlak naa qablahum minal qurooni annahum ilaihim laa yarji'oon",
+"meaning": "Ne voient-ils pas combien de générations avant eux Nous avons fait périr? Lesquelles ne retourneront jamais parmi eux"
+},
+{
+"transliteration": "Wa in kullul lammaa jamee'ul-ladainaa muhdaroon",
+"meaning": "Et tous sans exception comparaîtront devant Nous"
+},
+{
+"transliteration": "Wa Aayatul lahumul ardul maitatu ahyainaahaa wa akhrajnaa minhaa habban faminhu yaakuloon",
+"meaning": "Une preuve pour eux est la terre morte, à laquelle Nous redonnons la vie, et d'où Nous faisons sortir des grains dont ils mangent"
+},
+{
+"transliteration": "Wa ja'alnaa feehaa jannaatim min nakheelinw wa a'naabinw wa fajjarnaa feeha minal 'uyoon",
+"meaning": "Nous y avons mis des jardins de palmiers et de vignes et y avons fait jaillir des sources"
+},
+{
+"transliteration": "Liyaakuloo min samarihee wa maa 'amilat-hu aideehim; afalaa yashkuroon",
+"meaning": "afin qu'ils mangent de Ses fruits et de ce que leurs mains ont produit. Ne seront-ils pas reconnaissants"
+},
+{
+"transliteration": "Subhaanal lazee khalaqal azwaaja kullahaa mimmaa tumbitul ardu wa min anfusihim wa mimmaa laa ya'lamoon",
+"meaning": "Louange à Celui qui a créé tous les couples de ce que la terre fait pousser, d'eux-mêmes, et de ce qu'ils ne savent pas"
+},
+{
+"transliteration": "Wa Aayatul lahumul lailu naslakhu minhun nahaara fa-izaa hum muzlimoon",
+"meaning": "Et une preuve pour eux est la nuit. Nous en écorchons le jour et ils sont alors dans les ténèbres"
+},
+{
+"transliteration": "Wash-shamsu tajree limustaqarril lahaa; zaalika taqdeerul 'Azeezil Aleem",
+"meaning": "et le soleil court vers un gîte qui lui est assigné; telle est la détermination du Tout Puissant, de l'Omniscient"
+},
+{
+"transliteration": "Walqamara qaddarnaahu manaazila hattaa 'aada kal'ur joonil qadeem",
+"meaning": "Et la lune, Nous lui avons déterminé des phases jusqu'à ce qu'elle devienne comme la palme vieillie"
+},
+{
+"transliteration": "Lash shamsu yambaghee lahaaa an tudrikal qamara wa lal lailu saabiqun nahaar; wa kullun fee falaki yasbahoon",
+"meaning": "Le soleil ne peut rattraper la lune, ni la nuit devancer le jour; et chacun vogue dans une orbite"
+},
+{
+"transliteration": "Wa Aayatul lahum annaa hamalnaa zurriyatahum fil fulkil mashhoon",
+"meaning": "Et un (autre) signe pour eux est que Nous avons transporté leur descendance sur le bateau chargé"
+},
+{
+"transliteration": "Wa khalaqnaa lahum mim-mislihee maa yarkaboon",
+"meaning": "et Nous leur créâmes des semblables sur lesquels ils montent"
+},
+{
+"transliteration": "Wa in nashaa nughriqhum falaa sareekha lahum wa laa hum yunqazoon",
+"meaning": "Et si Nous le voulons, Nous les noyons; pour eux alors, pas de secoureur et ils ne seront pas sauvés"
+},
+{
+"transliteration": "Illaa rahmatam minnaa wa mataa'an ilaa heen",
+"meaning": "sauf par une miséricorde de Notre part, et à titre de jouissance pour un temps"
+},
+{
+"transliteration": "Wa izaa qeela lahumuttaqoo maa baina aideekum wa maa khalfakum la'allakum turhamoon",
+"meaning": "Et quand on leur dit: «Craignez ce qu'il y a devant vous et ce qu'il y a derrière vous afin que vous ayez la miséricorde»"
+},
+{
+"transliteration": "Wa maa taateehim min aayatim min ayataati Rabbihim illaa kaanoo 'anhaa mu'rideen",
+"meaning": "Or, pas une preuve ne leur vient, parmi les preuves de leur Seigneur sans qu'ils ne s'en détournent"
+},
+{
+"transliteration": "Wa izaa qeela lahum anfiqoo mimmaa razaqakumul laahu qaalal lazeena kafaroo lillazeena aamanooo anut'imu mal-law yashaaa'ul laahu at'amahooo in antum illaa fee dalaalim mubeen",
+"meaning": "Et quand on leur dit: «Dépensez de ce qu'Allah vous a attribué», ceux qui ont mécru disent à ceux qui ont cru: «Nourrirons-nous quelqu'un qu'Allah aurait nourri s'Il l'avait voulu? Vous n'êtes que dans un égarement évident»"
+},
+{
+"transliteration": "Wa yaqooloona mataa haazal wa'du in kuntum saadiqeen",
+"meaning": "Et ils disent: «A quand cette promesse si vous êtes véridiques?»"
+},
+{
+"transliteration": "Maa yanzuroona illaa saihatanw waahidatan taa khuzuhum wa hum yakhissimoon",
+"meaning": "Ils n'attendent qu'un seul Cri qui les saisira alors qu'ils seront en train de disputer"
+},
+{
+"transliteration": "Falaa yastatee'oona taw siyatanw-wa laaa ilaaa ahlihim yarji'oon",
+"meaning": "Ils ne pourront donc ni faire de testament, ni retourner chez leurs familles"
+},
+{
+"transliteration": "Wa nufikha fis-soori faizaa hum minal ajdaasi ilaa Rabbihim yansiloon",
+"meaning": "Et on soufflera dans la Trompe, et voilà que, des tombes, ils se précipiteront vers leur Seigneur"
+},
+{
+"transliteration": "Qaaloo yaa wailanaa mam ba'asanaa mim marqadinaa; haaza maa wa'adar Rahmanu wa sadaqal mursaloon",
+"meaning": "en disant: «Malheur à nous! Qui nous a ressuscités de là où nous dormions?» C'est ce que le Tout Miséricordieux avait promis; et les Messagers avaient dit vrai"
+},
+{
+"transliteration": "In kaanat illaa saihatanw waahidatan fa-izaa hum jamee'ul ladainaa muhdaroon",
+"meaning": "Ce ne sera qu'un seul Cri, et voilà qu'ils seront tous amenés devant Nous"
+},
+{
+"transliteration": "Fal-Yawma laa tuzlamu nafsun shai'anw-wa laa tujzawna illaa maa kuntum ta'maloon",
+"meaning": "Ce jour-là, aucune âme ne sera lésée en rien. Et vous ne serez rétribués que selon ce que vous faisiez"
+},
+{
+"transliteration": "Inna Ashaabal jannatil Yawma fee shughulin faakihoon",
+"meaning": "Les gens du Paradis seront, ce jour-là, dans une occupation qui les remplit de bonheur"
+},
+{
+"transliteration": "Hum wa azwaajuhum fee zilaalin 'alal araaa'iki muttaki'oon",
+"meaning": "eux et leurs épouses sont sous des ombrages, accoudés sur les divans"
+},
+{
+"transliteration": "Lahum feehaa faakiha tunw-wa lahum maa yadda'oon",
+"meaning": "Là ils auront des fruits et ils auront ce qu'ils réclameront"
+},
+{
+"transliteration": "Salaamun qawlam mir Rabbir Raheem",
+"meaning": "«Salâm» [paix et salut]! Parole de la part d'un Seigneur Très Miséricordieux"
+},
+{
+"transliteration": "Wamtaazul Yawma ayyuhal mujrimoon",
+"meaning": "«O injustes! Tenez-vous à l'écart ce jour-là"
+},
+{
+"transliteration": "Alam a'had ilaikum yaa Baneee Aadama al-laa ta'budush Shaitaana innahoo lakum 'aduwwum mubeen",
+"meaning": "Ne vous ai-Je pas engagés, enfants d'Adam, à ne pas adorer le Diable? Car il est vraiment pour vous un ennemi déclaré"
+},
+{
+"transliteration": "Wa ani'budoonee; haazaa Siraatum Mustaqeem",
+"meaning": "et [ne vous ai-Je pas engagés] à M'adorer? Voilà un chemin bien droit"
+},
+{
+"transliteration": "Wa laqad adalla minkum jibillan kaseeraa; afalam takoonoo ta'qiloon",
+"meaning": "Et il a très certainement égaré un grand nombre d'entre vous. Ne raisonniez-vous donc pas"
+},
+{
+"transliteration": "Haazihee Jahannamul latee kuntum too'adoon",
+"meaning": "Voici l'Enfer qu'on vous promettait"
+},
+{
+"transliteration": "Islawhal Yawma bimaa kuntum takfuroon",
+"meaning": "Brûlez-y aujourd'hui, pour avoir mécru»"
+},
+{
+"transliteration": "Al-Yawma nakhtimu 'alaaa afwaahihim wa tukallimunaaa aideehim wa tashhadu arjuluhum bimaa kaanoo yaksiboon",
+"meaning": "Ce jour-là, Nous scellerons leurs bouches, tandis que leurs mains Nous parleront et que leurs jambes témoigneront de ce qu'ils avaient accompli"
+},
+{
+"transliteration": "Wa law nashaaa'u lata masna 'alaaa aiyunihim fasta baqus-siraata fa-annaa yubsiroon",
+"meaning": "Et si Nous voulions, Nous effacerions leurs yeux et ils courront vers le chemin. Mais comment alors pourront-ils voir"
+},
+{
+"transliteration": "Wa law nashaaa'u lamasakhnaahum 'alaa makaanatihim famas-tataa'oo mudiyyanw-wa laa yarji'oon",
+"meaning": "Et si Nous voulions, Nous les métamorphoserions sur place; alors ils ne sauront ni avancer ni revenir"
+},
+{
+"transliteration": "Wa man nu 'ammirhu nunakkishu fil-khalq; afalaa ya'qiloon",
+"meaning": "A quiconque Nous accordons une longue vie, Nous faisons baisser sa forme. Ne comprendront-ils donc pas"
+},
+{
+"transliteration": "Wa maa 'allamnaahush shi'ra wa maa yambaghee lah; in huwa illaa zikrunw-wa Qur-aanum mubeen",
+"meaning": "Nous ne lui (à Muhammad) avons pas enseigné la poésie; cela ne lui convient pas non plus. Ceci n'est qu'un rappel et une Lecture [Coran] claire"
+},
+{
+"transliteration": "Liyunzira man kaana haiyanw-wa yahiqqal qawlu 'alal-kaafireen",
+"meaning": "pour qu'il avertisse celui qui est vivant et que la Parole se réalise contre les mécréants"
+},
+{
+"transliteration": "Awalam yaraw annaa khalaqnaa lahum mimmaa 'amilat aideenaaa an'aaman fahum lahaa maalikoon",
+"meaning": "Ne voient-ils donc pas que, parmi ce que Nos mains ont fait, Nous leur avons créé des bestiaux dont ils sont propriétaires"
+},
+{
+"transliteration": "Wa zallalnaahaa lahum faminhaa rakoobuhum wa minhaa yaakuloon",
+"meaning": "et Nous les leur avons soumis: certains leur servent de monture et d'autres de nourriture"
+},
+{
+"transliteration": "Wa lahum feehaa manaa fi'u wa mashaarib; afalaa yashkuroon",
+"meaning": "et ils en retirent d'autres utilités et des boissons. Ne seront-ils donc pas reconnaissants"
+},
+{
+"transliteration": "Wattakhazoo min doonil laahi aalihatal la'allahum yunsaroon",
+"meaning": "Et ils adoptèrent des divinités en dehors d'Allah, dans l'espoir d'être secourus"
+},
+{
+"transliteration": "Laa yastatee'oona nasrahum wa hum lahum jundum muhdaroon",
+"meaning": "Celles-ci ne pourront pas les secourir, elles formeront au contraire une armée dressée contre eux"
+},
+{
+"transliteration": "Falaa yahzunka qawluhum; innaa na'lamu maa yusirroona wa maa yu'linoon",
+"meaning": "Que leurs paroles ne t'affligent donc pas! Nous savons ce qu'ils cachent et ce qu'ils divulguent"
+},
+{
+"transliteration": "Awalam yaral insaanu annaa khalaqnaahu min nutfatin fa-izaa huwa khaseemum mubeen",
+"meaning": "L'homme ne voit-il pas que Nous l'avons créé d'une goutte de sperme? Et le voilà [devenu] un adversaire déclaré"
+},
+{
+"transliteration": "Wa daraba lanaa maslanw-wa nasiya khalqahoo qaala mai-yuhyil'izaama wa hiya rameem",
+"meaning": "Il cite pour Nous un exemple, tandis qu'il oublie sa propre création; il dit: «Qui va redonner la vie à des ossements une fois réduits en poussière?»"
+},
+{
+"transliteration": "Qul yuh yeehal lazeee ansha ahaaa awwala marrah; wa Huwa bikulli khalqin 'Aleem",
+"meaning": "Dis: «Celui qui les a créés une première fois, leur redonnera la vie. Il Se connaît parfaitement à toute création"
+},
+{
+"transliteration": "Allazee ja'ala lakum minash shajaril akhdari naaran fa-izaaa antum minhu tooqidoon",
+"meaning": "c'est Lui qui, de l'arbre vert, a fait pour vous du feu, et voilà que de cela vous allumez"
+},
+{
+"transliteration": "Awa laisal lazee khalaqas samaawaati wal arda biqaadirin 'alaaa ai-yakhluqa mislahum; balaa wa Huwal Khallaaqul 'Aleem",
+"meaning": "Celui qui a créé les cieux et la terre ne sera-t-Il pas capable de créer leur pareil? Oh que si! et Il est le grand Créateur, l'Omniscient"
+},
+{
+"transliteration": "Innamaa amruhooo izaaa araada shai'an ai-yaqoola lahoo kun fa-yakoon",
+"meaning": "Quand Il veut une chose, Son commandement consiste à dire: «Sois», et c'est"
+},
+{
+"transliteration": "Fa Subhaanal lazee biyadihee malakootu kulli shai-inw-wa ilaihi turja'oon",
+"meaning": "Louange donc, à Celui qui détient en Sa main la royauté sur toute chose! Et c'est vers Lui que vous serez ramenés"
+}
+],
+"ayetel_kursi": [
+{
+"transliteration": "Allahu laaa ilaaha illaa Huwal Haiyul Qaiyoom; laa taakhuzuhoo sinatunw wa laa nawm; lahoo maa fissamaawaati wa maa fil ard; man zal lazee yashfa'u indahooo illaa bi-iznih; ya'lamu maa baina aydeehim wa mww khalfahum wa laa yuheetoona bishai'im min 'ilmihee illaa bimaa shaaa'; wasi'a Kursiyyuhus samaawaati wal arda wa laa ya'ooduho hifzuhumaa; wa Huwal Aliyyul 'Azeem",
+"meaning": "Allah! Point de divinité à part Lui, le Vivant, Celui qui subsiste par lui-même «Al-Qayyûm». Ni somnolence ni sommeil ne Le saisissent. A Lui appartient tout ce qui est dans les cieux et sur la terre. Qui peut intercéder auprès de Lui sans Sa permission? Il connaît leur passé et leur futur. Et, de Sa science, ils n'embrassent que ce qu'Il veut. Son Trône «Kursiy», déborde les cieux et la terre, dont la garde ne Lui coûte aucune peine. Et Il est le Très Haut, le Très Grand"
+}
+],
+"nazar": [
+{
+"transliteration": "Wa iny-yakaadul lazeena kafaroo la-yuzliqoonaka biabsaarihim lammaa saml'uz-Zikra wa yaqooloona innahoo lamajnoon",
+"meaning": "Peu s'en faut que ceux qui mécroient ne te transpercent par leurs regards, quand ils entendent le Coran, ils disent: «Il est certes fou!»"
+},
+{
+"transliteration": "Wa maa huwa illaa zikrul lil'aalameen",
+"meaning": "Et ce n'est qu'un Rappel, adressé aux mondes"
+}
+],
+"sinav": [
+{
+"transliteration": "Qaala Rabbish rah lee sadree",
+"meaning": "[Moïse] dit: «Seigneur, ouvre-moi ma poitrine"
+},
+{
+"transliteration": "Wa yassir leee amree",
+"meaning": "et facilite ma mission"
+},
+{
+"transliteration": "Wahlul 'uqdatam milli saanee",
+"meaning": "et dénoue un nœud en ma langue"
+},
+{
+"transliteration": "Yafqahoo qawlee",
+"meaning": "afin qu'ils comprennent mes paroles"
+}
+],
+"hastalik": [
+{
+"transliteration": "Wa Ayyooba iz naadaa Rabbahooo annee massaniyad durru wa Anta arhamur raahimeen",
+"meaning": "Et Job, quand il implora son Seigneur: «Le mal m'a touché. Mais Toi, tu es le plus miséricordieux des miséricordieux»"
+}
+],
+"yolculuk": [
+{
+"transliteration": "Litastawoo 'alaa zuhoorihee summa tazkuroo ni'mata Rabbikum izastawaitum 'alaihi wa taqooloo Subhaanal lazee sakhkhara lana haaza wa maa kunnaa lahoo muqrineen",
+"meaning": "afin que vous vous installiez sur leurs dos, et qu'ensuite, après vous y être installés, vous vous rappeliez le bienfait de votre Seigneur et que vous disiez: «Gloire à Celui qui nous a soumis tout cela alors que nous n'étions pas capables de les dominer"
+},
+{
+"transliteration": "Wa innaaa ilaa Rabbinaa lamunqaliboon",
+"meaning": "C'est vers notre Seigneur que nous retournerons»"
+}
+],
+"rabbi_cal": [
+{
+"transliteration": "Rabbij 'alnee muqeemas Salaati wa min zurriyyatee Rabbanaa wa taqabbal du'aaa",
+"meaning": "O mon Seigneur! Fais que j'accomplisse assidûment la Salât ainsi qu'une partie de ma descendance; exauce ma prière, ô notre Seigneur"
+}
+]
+}

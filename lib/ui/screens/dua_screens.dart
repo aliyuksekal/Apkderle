@@ -1,3 +1,4 @@
+import '../../core/i18n.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/dua_player.dart';
@@ -28,7 +29,7 @@ class SpeakerButton extends StatelessWidget {
     final fg = playing ? cs.onPrimary : cs.onSecondary;
     return Semantics(
       button: true,
-      label: playing ? '$label durdur' : '$label dinle',
+      label: playing ? tx('{0} durdur', [label]) : tx('{0} dinle', [label]),
       excludeSemantics: true,
       child: Material(
         color: enabled ? bg : cs.onSurface.withValues(alpha: .12),
@@ -96,12 +97,12 @@ class _DuaSectionState extends State<DuaSection> {
                       children: [
                         Semantics(
                           header: true,
-                          child: Text(cat, style: t.titleLarge),
+                          child: Text(tx(cat), style: t.titleLarge),
                         ),
                         Text(
                           cat == 'Namaz Duaları'
-                              ? 'Okuyan: Hocamız'
-                              : 'Okuyan: Hafız ${lib.reciter}',
+                              ? tx('Okuyan: Hocamız')
+                              : tx('Okuyan: Hafız {0}', [lib.reciter]),
                           style: t.bodyMedium,
                         ),
                         const SizedBox(height: 4),
@@ -162,13 +163,13 @@ class _DuaRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(dua.title, style: t.titleMedium),
+                  Text(tx(dua.title), style: t.titleMedium),
                   Text(
                     playing
-                        ? 'Okunuyor…'
+                        ? tx('Okunuyor…')
                         : dua.hasAudio
-                        ? (dua.reference ?? '')
-                        : 'Arapça + anlamı (ses kaydı yok)',
+                        ? tx(dua.reference ?? '')
+                        : tx('Arapça + anlamı (ses kaydı yok)'),
                     style: t.bodyMedium,
                   ),
                 ],
@@ -179,7 +180,7 @@ class _DuaRow extends StatelessWidget {
               playing: playing,
               enabled: dua.hasAudio,
               onPressed: onPlay,
-              label: dua.title,
+              label: tx(dua.title),
             ),
           ],
         ),
@@ -237,7 +238,7 @@ class _DuaDetailScreenState extends State<DuaDetailScreen> {
     final t = Theme.of(context).textTheme;
     final cs = Theme.of(context).colorScheme;
     return Scaffold(
-      appBar: AppBar(title: Text(d.title)),
+      appBar: AppBar(title: Text(tx(d.title))),
       body: SafeArea(
         child: ListenableBuilder(
           listenable: player,
@@ -248,7 +249,7 @@ class _DuaDetailScreenState extends State<DuaDetailScreen> {
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
               children: [
                 if (d.reference != null)
-                  Text(d.reference!, style: t.titleSmall),
+                  Text(tx(d.reference!), style: t.titleSmall),
                 const SizedBox(height: 10),
                 FilledButton.icon(
                   style: FilledButton.styleFrom(
@@ -265,8 +266,8 @@ class _DuaDetailScreenState extends State<DuaDetailScreen> {
                   ),
                   label: Text(
                     d.hasAudio
-                        ? (playing ? 'Durdur' : 'Hocadan Dinle')
-                        : 'Ses kaydı henüz yok',
+                        ? (playing ? tx('Durdur') : tx('Hocadan Dinle'))
+                        : tx('Ses kaydı henüz yok'),
                   ),
                 ),
                 if (d.hasAudio)
@@ -274,15 +275,15 @@ class _DuaDetailScreenState extends State<DuaDetailScreen> {
                     padding: const EdgeInsets.only(top: 6),
                     child: Text(
                       d.category == 'Namaz Duaları'
-                          ? 'Okuyan: Hocamız'
-                          : 'Okuyan: Hafız ${widget.reciter}',
+                          ? tx('Okuyan: Hocamız')
+                          : tx('Okuyan: Hafız {0}', [widget.reciter]),
                       textAlign: TextAlign.center,
                       style: t.bodyMedium,
                     ),
                   ),
                 if (d.note != null) ...[
                   const SizedBox(height: 12),
-                  NoticeBox(text: d.note!),
+                  NoticeBox(text: tx(d.note!)),
                 ],
                 const SizedBox(height: 12),
                 for (var i = 0; i < d.verses.length; i++)
@@ -297,7 +298,7 @@ class _DuaDetailScreenState extends State<DuaDetailScreen> {
                   ),
                 if (d.source != null) ...[
                   const SizedBox(height: 8),
-                  Text('Kaynak: ${d.source}', style: t.bodySmall),
+                  Text(tx('Kaynak: {0}', [d.source]), style: t.bodySmall),
                 ],
               ],
             );
@@ -340,7 +341,7 @@ class _VerseCard extends StatelessWidget {
           Row(
             children: [
               if (number != null)
-                Text('$number. ayet', style: t.titleSmall)
+                Text(tx('{0}. ayet', [number]), style: t.titleSmall)
               else
                 const SizedBox.shrink(),
               const Spacer(),
@@ -349,7 +350,7 @@ class _VerseCard extends StatelessWidget {
                   playing: active,
                   enabled: true,
                   onPressed: active ? DuaPlayer.instance.stop : onPlay!,
-                  label: number == null ? 'Dua' : '$number. ayet',
+                  label: number == null ? tx('Dua') : tx('{0}. ayet', [number]),
                   size: 30,
                 ),
             ],
@@ -368,12 +369,12 @@ class _VerseCard extends StatelessWidget {
           ),
           if (verse.transliteration != null) ...[
             const SizedBox(height: 6),
-            Text('Okunuşu', style: t.titleSmall),
+            Text(tx('Okunuşu'), style: t.titleSmall),
             Text(verse.transliteration!, style: t.bodyLarge),
           ],
           if (verse.meaning != null) ...[
             const SizedBox(height: 8),
-            Text('Türkçe anlamı', style: t.titleSmall),
+            Text(tx('Anlamı'), style: t.titleSmall),
             Text(verse.meaning!, style: t.bodyLarge),
           ],
         ],

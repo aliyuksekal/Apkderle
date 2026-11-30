@@ -1,3 +1,4 @@
+import '../../core/i18n.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/place.dart';
@@ -19,7 +20,7 @@ void openPro(BuildContext context, Widget page) {
   final owned = context.premium.isPremium;
   Navigator.of(context).push(
     MaterialPageRoute(
-      builder: (_) => owned ? page : const PremiumScreen(fromGuide: false),
+      builder: (_) => owned ? page : PremiumScreen(fromGuide: false),
     ),
   );
 }
@@ -69,7 +70,7 @@ class TodayMarksCard extends StatelessWidget {
               children: [
                 Semantics(
                   header: true,
-                  child: Text('Bugün kıldıklarım', style: t.titleLarge),
+                  child: Text(tx('Bugün kıldıklarım'), style: t.titleLarge),
                 ),
                 const SizedBox(height: 8),
                 LayoutBuilder(
@@ -195,7 +196,7 @@ class KazaScreen extends StatelessWidget {
     final t = Theme.of(context).textTheme;
     final cs = Theme.of(context).colorScheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('Kaza Sayacı')),
+      appBar: AppBar(title: Text(tx('Kaza Sayacı'))),
       body: SafeArea(
         child: ListenableBuilder(
           listenable: log,
@@ -214,7 +215,7 @@ class KazaScreen extends StatelessWidget {
                   child: Column(
                     children: [
                       Text(
-                        'Toplam kaza borcu',
+                        tx('Toplam kaza borcu'),
                         style: t.titleMedium!.copyWith(color: cs.onPrimary),
                       ),
                       Text(
@@ -232,10 +233,11 @@ class KazaScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 12),
-                const NoticeBox(
+                NoticeBox(
                   icon: Icons.autorenew_rounded,
-                  text:
-                      'Otomatik sayım açık: Bir vaktin süresi çıktığında Ana Sayfa\'daki "Bugün kıldıklarım" bölümünde işaretlenmemişse kazaya eklenir. Sonradan "kıldım" derseniz geri düşülür.',
+                  text: tx(
+                    'Otomatik sayım açık: Bir vaktin süresi çıktığında Ana Sayfa\'daki "Bugün kıldıklarım" bölümünde işaretlenmemişse kazaya eklenir. Sonradan "kıldım" derseniz geri düşülür.',
+                  ),
                 ),
                 const SizedBox(height: 12),
                 for (final k in keys)
@@ -252,14 +254,14 @@ class KazaScreen extends StatelessWidget {
                               children: [
                                 Text(kazaLabel(k), style: t.titleLarge),
                                 Text(
-                                  '${log.kaza[k]} kaza',
+                                  tx('{0} kaza', [log.kaza[k]]),
                                   style: t.headlineSmall,
                                 ),
                               ],
                             ),
                           ),
                           IconButton(
-                            tooltip: '${kazaLabel(k)} kazası ekle',
+                            tooltip: tx('{0} kazası ekle', [kazaLabel(k)]),
                             iconSize: 30,
                             onPressed: () => log.addOne(k),
                             icon: const Icon(Icons.add_rounded),
@@ -272,7 +274,7 @@ class KazaScreen extends StatelessWidget {
                             onPressed: (log.kaza[k] ?? 0) > 0
                                 ? () => log.payOne(k)
                                 : null,
-                            child: const Text('Kıldım'),
+                            child: Text(tx('Kıldım')),
                           ),
                         ],
                       ),
@@ -282,22 +284,22 @@ class KazaScreen extends StatelessWidget {
                 OutlinedButton.icon(
                   onPressed: () => _addDebt(context, hanefi),
                   icon: const Icon(Icons.history_rounded),
-                  label: const Text('Geçmiş borcu hesapla'),
+                  label: Text(tx('Geçmiş borcu hesapla')),
                 ),
                 const SizedBox(height: 10),
                 TextButton.icon(
                   onPressed: () async {
                     if (await confirmDialog(
                       context,
-                      title: 'Sayaçlar sıfırlansın mı?',
-                      message: 'Tüm kaza sayıları 0 olacak.',
-                      yes: 'Sıfırla',
+                      title: tx('Sayaçlar sıfırlansın mı?'),
+                      message: tx('Tüm kaza sayıları 0 olacak.'),
+                      yes: tx('Sıfırla'),
                     )) {
                       await log.resetKaza();
                     }
                   },
                   icon: const Icon(Icons.restart_alt_rounded),
-                  label: const Text('Sayaçları sıfırla'),
+                  label: Text(tx('Sayaçları sıfırla')),
                 ),
               ],
             );
@@ -313,27 +315,30 @@ class KazaScreen extends StatelessWidget {
     final r = await showDialog<int>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Geçmiş borç'),
+        title: Text(tx('Geçmiş borç')),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Namaz kılmadığınız süreyi yazın. Her vakte bu kadar gün eklenir${hanefi ? ' (vitir dahil)' : ''}.',
+                tx(
+                  'Namaz kılmadığınız süreyi yazın. Her vakte bu kadar gün eklenir{0}.',
+                  [hanefi ? tx(' (vitir dahil)') : ''],
+                ),
                 style: Theme.of(c).textTheme.bodyLarge,
               ),
               const SizedBox(height: 12),
               TextField(
                 controller: years,
                 keyboardType: TextInputType.number,
-                decoration: const InputDecoration(labelText: 'Yıl'),
+                decoration: InputDecoration(labelText: tx('Yıl')),
                 style: Theme.of(c).textTheme.titleLarge,
               ),
               TextField(
                 controller: months,
                 keyboardType: TextInputType.number,
-                decoration: const InputDecoration(labelText: 'Ay'),
+                decoration: InputDecoration(labelText: tx('Ay')),
                 style: Theme.of(c).textTheme.titleLarge,
               ),
             ],
@@ -342,7 +347,7 @@ class KazaScreen extends StatelessWidget {
         actions: [
           OutlinedButton(
             onPressed: () => Navigator.pop(c),
-            child: const Text('Vazgeç'),
+            child: Text(tx('Vazgeç')),
           ),
           FilledButton(
             onPressed: () {
@@ -350,7 +355,7 @@ class KazaScreen extends StatelessWidget {
               final m = int.tryParse(months.text.trim()) ?? 0;
               Navigator.pop(c, (y * 365 + m * 30).clamp(0, 365 * 80));
             },
-            child: const Text('Ekle'),
+            child: Text(tx('Ekle')),
           ),
         ],
       ),
@@ -382,7 +387,7 @@ class RemindersScreen extends StatelessWidget {
     final r = context.reminders;
     final t = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('Hatırlatmalar')),
+      appBar: AppBar(title: Text(tx('Hatırlatmalar'))),
       body: SafeArea(
         child: ListenableBuilder(
           listenable: r,
@@ -398,7 +403,7 @@ class RemindersScreen extends StatelessWidget {
                         Icons.notifications_active_rounded,
                         size: 32,
                       ),
-                      title: const Text('Namaz vakti bildirimi'),
+                      title: Text(tx('Namaz vakti bildirimi')),
                       value: r.prayerOn,
                       onChanged: (v) async {
                         r.prayerOn = v;
@@ -412,7 +417,9 @@ class RemindersScreen extends StatelessWidget {
                       for (final p in PrayerName.values)
                         CheckboxListTile(
                           value: r.prayers.contains(p),
-                          title: Text(p.isPrayer ? p.label : 'Güneş (doğuş)'),
+                          title: Text(
+                            p.isPrayer ? p.label : tx('Güneş (doğuş)'),
+                          ),
                           controlAffinity: ListTileControlAffinity.leading,
                           onChanged: (v) {
                             v! ? r.prayers.add(p) : r.prayers.remove(p);
@@ -424,7 +431,7 @@ class RemindersScreen extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('Ne zaman?', style: t.titleMedium),
+                            Text(tx('Ne zaman?'), style: t.titleMedium),
                             const SizedBox(height: 8),
                             Wrap(
                               spacing: 8,
@@ -433,7 +440,9 @@ class RemindersScreen extends StatelessWidget {
                                 for (final m in const [0, 10, 15, 30])
                                   ChoiceChip(
                                     label: Text(
-                                      m == 0 ? 'Vakit girince' : '$m dk önce',
+                                      m == 0
+                                          ? tx('Vakit girince')
+                                          : tx('{0} dk önce', [m]),
                                       style: t.titleSmall,
                                     ),
                                     selected: r.minutesBefore == m,
@@ -462,13 +471,15 @@ class RemindersScreen extends StatelessWidget {
                 children: [
                   const Icon(Icons.medication_rounded, size: 32),
                   const SizedBox(width: 8),
-                  Text('İlaçlarım', style: t.titleLarge),
+                  Text(tx('İlaçlarım'), style: t.titleLarge),
                 ],
               ),
               const SizedBox(height: 6),
               if (r.medicines.isEmpty)
                 Text(
-                  'Henüz ilaç eklenmedi. İlaç adları yalnızca bu telefonda saklanır.',
+                  tx(
+                    'Henüz ilaç eklenmedi. İlaç adları yalnızca bu telefonda saklanır.',
+                  ),
                   style: t.bodyMedium,
                 ),
               for (final m in r.medicines)
@@ -479,15 +490,17 @@ class RemindersScreen extends StatelessWidget {
                     title: Text(m.name),
                     subtitle: Text(m.times.join('  •  ')),
                     trailing: IconButton(
-                      tooltip: '${m.name} sil',
+                      tooltip: tx('{0} sil', [m.name]),
                       iconSize: 30,
                       icon: const Icon(Icons.delete_outline_rounded),
                       onPressed: () async {
                         if (await confirmDialog(
                           context,
-                          title: 'İlaç silinsin mi?',
-                          message: '${m.name} hatırlatmaları kaldırılacak.',
-                          yes: 'Sil',
+                          title: tx('İlaç silinsin mi?'),
+                          message: tx('{0} hatırlatmaları kaldırılacak.', [
+                            m.name,
+                          ]),
+                          yes: tx('Sil'),
                         )) {
                           r.medicines.remove(m);
                           if (context.mounted) await _apply(context);
@@ -504,12 +517,13 @@ class RemindersScreen extends StatelessWidget {
                 ),
                 onPressed: () => _editMedicine(context, null),
                 icon: const Icon(Icons.add_rounded, size: 30),
-                label: const Text('İlaç Ekle'),
+                label: Text(tx('İlaç Ekle')),
               ),
               const SizedBox(height: 14),
-              const NoticeBox(
-                text:
-                    'Hatırlatmalar 14 gün ileriye kurulur ve uygulamayı her açtığınızda yenilenir. Bazı telefonlarda pil tasarrufu ayarından bu uygulamaya izin vermeniz gerekebilir.',
+              NoticeBox(
+                text: tx(
+                  'Hatırlatmalar 14 gün ileriye kurulur ve uygulamayı her açtığınızda yenilenir. Bazı telefonlarda pil tasarrufu ayarından bu uygulamaya izin vermeniz gerekebilir.',
+                ),
               ),
             ],
           ),
@@ -526,7 +540,7 @@ class RemindersScreen extends StatelessWidget {
       context: context,
       builder: (c) => StatefulBuilder(
         builder: (c, set) => AlertDialog(
-          title: Text(m == null ? 'İlaç ekle' : 'İlacı düzenle'),
+          title: Text(m == null ? tx('İlaç ekle') : tx('İlacı düzenle')),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -537,8 +551,8 @@ class RemindersScreen extends StatelessWidget {
                   autofocus: m == null,
                   textCapitalization: TextCapitalization.sentences,
                   style: Theme.of(c).textTheme.titleLarge,
-                  decoration: const InputDecoration(
-                    labelText: 'İlaç adı (ör. Tansiyon ilacı)',
+                  decoration: InputDecoration(
+                    labelText: tx('İlaç adı (ör. Tansiyon ilacı)'),
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -576,7 +590,7 @@ class RemindersScreen extends StatelessWidget {
                     }
                   },
                   icon: const Icon(Icons.schedule_rounded),
-                  label: const Text('Saat ekle'),
+                  label: Text(tx('Saat ekle')),
                 ),
               ],
             ),
@@ -584,13 +598,13 @@ class RemindersScreen extends StatelessWidget {
           actions: [
             OutlinedButton(
               onPressed: () => Navigator.pop(c, false),
-              child: const Text('Vazgeç'),
+              child: Text(tx('Vazgeç')),
             ),
             FilledButton(
               onPressed: name.text.trim().isEmpty || times.isEmpty
                   ? null
                   : () => Navigator.pop(c, true),
-              child: const Text('Kaydet'),
+              child: Text(tx('Kaydet')),
             ),
           ],
         ),
@@ -640,7 +654,7 @@ class NineHome extends StatelessWidget {
             listenable: s,
             builder: (context, _) {
               final place = placeFromSettings(s);
-              String headline = 'Şehrinizi seçin';
+              String headline = tx('Şehrinizi seçin');
               String sub = '';
               if (place != null) {
                 final now = place.nowLocal();
@@ -703,7 +717,7 @@ class NineHome extends StatelessWidget {
                   const SizedBox(height: 16),
                   BigActionButton(
                     icon: Icons.mosque_rounded,
-                    label: 'İmamla Kıl',
+                    label: tx('İmamla Kıl'),
                     gold: true,
                     onPressed: () => Navigator.of(context).push(
                       MaterialPageRoute(
@@ -714,17 +728,17 @@ class NineHome extends StatelessWidget {
                   const SizedBox(height: 12),
                   BigActionButton(
                     icon: Icons.adjust_rounded,
-                    label: 'Zikirmatik',
-                    onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => const ZikrScreen()),
-                    ),
+                    label: tx('Zikirmatik'),
+                    onPressed: () => Navigator.of(
+                      context,
+                    ).push(MaterialPageRoute(builder: (_) => ZikrScreen())),
                   ),
                   const SizedBox(height: 28),
                   Center(
                     child: TextButton.icon(
                       onPressed: onExit,
                       icon: const Icon(Icons.settings_rounded),
-                      label: const Text('Ayarlar ve normal görünüm'),
+                      label: Text(tx('Ayarlar ve normal görünüm')),
                     ),
                   ),
                 ],
@@ -779,7 +793,7 @@ class _EzanPickerState extends State<_EzanPicker> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Vakit girince çalacak ses', style: t.titleLarge),
+            Text(tx('Vakit girince çalacak ses'), style: t.titleLarge),
             const SizedBox(height: 6),
             for (final e in ReminderScheduler.ezanOptions.entries)
               Padding(
@@ -810,7 +824,9 @@ class _EzanPickerState extends State<_EzanPicker> {
               ),
             const SizedBox(height: 6),
             Text(
-              'Ezan kayıtları açık lisanslıdır (Wikimedia Commons). Ezan tam çalar; susturmak için bildirimi kaydırın.',
+              tx(
+                'Ezan kayıtları açık lisanslıdır (Wikimedia Commons). Ezan tam çalar; susturmak için bildirimi kaydırın.',
+              ),
               style: t.bodyMedium,
             ),
           ],
@@ -848,30 +864,30 @@ class _NotificationCheckState extends State<_NotificationCheck> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('Bildirimler çalışıyor mu?', style: t.titleLarge),
+            Text(tx('Bildirimler çalışıyor mu?'), style: t.titleLarge),
             const SizedBox(height: 10),
             OutlinedButton.icon(
               onPressed: () => _run(
                 () => ReminderScheduler.instance.showTest(widget.r),
-                'Deneme bildirimi gönderildi.',
+                tx('Deneme bildirimi gönderildi.'),
               ),
               icon: const Icon(Icons.notifications_rounded),
-              label: const Text('Şimdi deneme bildirimi'),
+              label: Text(tx('Şimdi deneme bildirimi')),
             ),
             const SizedBox(height: 8),
             OutlinedButton.icon(
               onPressed: () => _run(
                 () => ReminderScheduler.instance.scheduleTest(widget.r),
-                '1 dakika sonra bildirim gelecek. Ekranı kapatıp bekleyin.',
+                tx('1 dakika sonra bildirim gelecek. Ekranı kapatıp bekleyin.'),
               ),
               icon: const Icon(Icons.timer_rounded),
-              label: const Text('1 dakika sonra dene'),
+              label: Text(tx('1 dakika sonra dene')),
             ),
             const SizedBox(height: 8),
             OutlinedButton.icon(
               onPressed: NativeBridge.instance.openBatterySettings,
               icon: const Icon(Icons.battery_saver_rounded),
-              label: const Text('Pil tasarrufunu kapat'),
+              label: Text(tx('Pil tasarrufunu kapat')),
             ),
             if (msg != null) ...[
               const SizedBox(height: 10),
@@ -879,7 +895,9 @@ class _NotificationCheckState extends State<_NotificationCheck> {
             ],
             const SizedBox(height: 8),
             Text(
-              'Xiaomi, Oppo, Huawei gibi telefonlarda "Pil tasarrufunu kapat" ile bu uygulamaya "Kısıtlama yok" seçin; yoksa bildirimler gecikebilir.',
+              tx(
+                'Xiaomi, Oppo, Huawei gibi telefonlarda "Pil tasarrufunu kapat" ile bu uygulamaya "Kısıtlama yok" seçin; yoksa bildirimler gecikebilir.',
+              ),
               style: t.bodyMedium,
             ),
           ],

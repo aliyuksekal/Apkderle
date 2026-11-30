@@ -1,3 +1,4 @@
+import '../core/i18n.dart';
 import 'package:flutter/material.dart';
 
 /// Ana eylem butonu: büyük, ikon + metin, en az 72 dp yükseklik.
@@ -34,13 +35,13 @@ class BigActionButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(22),
           onTap: onPressed,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 80),
+            constraints: BoxConstraints(minHeight: 80),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+              padding: EdgeInsets.symmetric(horizontal: 20, vertical: 14),
               child: Row(
                 children: [
                   Icon(icon, size: 40, color: fg),
-                  const SizedBox(width: 16),
+                  SizedBox(width: 16),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -101,8 +102,8 @@ class ChoiceButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(18),
           onTap: onTap,
           child: Container(
-            constraints: const BoxConstraints(minHeight: 72),
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+            constraints: BoxConstraints(minHeight: 72),
+            padding: EdgeInsets.symmetric(horizontal: 20, vertical: 12),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(18),
               border: Border.all(
@@ -119,7 +120,7 @@ class ChoiceButton extends StatelessWidget {
                   size: 32,
                   color: selected ? cs.secondary : cs.onSurface,
                 ),
-                const SizedBox(width: 14),
+                SizedBox(width: 14),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -168,7 +169,7 @@ class NoticeBox extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(16),
+      padding: EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: warning ? cs.secondaryContainer : cs.primaryContainer,
         borderRadius: BorderRadius.circular(16),
@@ -181,7 +182,7 @@ class NoticeBox extends StatelessWidget {
             size: 30,
             color: warning ? cs.onSecondaryContainer : cs.onPrimaryContainer,
           ),
-          const SizedBox(width: 12),
+          SizedBox(width: 12),
           Expanded(
             child: Text(
               text,
@@ -203,9 +204,11 @@ Future<bool> confirmDialog(
   BuildContext context, {
   required String title,
   required String message,
-  String yes = 'Evet',
-  String no = 'Vazgeç',
+  String? yes,
+  String? no,
 }) async {
+  final yesText = yes ?? tx('Evet');
+  final noText = no ?? tx('Vazgeç');
   final r = await showDialog<bool>(
     context: context,
     builder: (c) => AlertDialog(
@@ -215,9 +218,12 @@ Future<bool> confirmDialog(
       actions: [
         OutlinedButton(
           onPressed: () => Navigator.pop(c, false),
-          child: Text(no),
+          child: Text(noText),
         ),
-        FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(yes)),
+        FilledButton(
+          onPressed: () => Navigator.pop(c, true),
+          child: Text(yesText),
+        ),
       ],
     ),
   );

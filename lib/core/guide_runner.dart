@@ -70,6 +70,7 @@ class GuideRunner extends ChangeNotifier {
           var wait =
               s.duration * s.minAudioShare - DateTime.now().difference(started);
           if (wait < audioGap) wait = audioGap;
+          if (wait < s.holdAfter) wait = s.holdAfter;
           _timer = Timer(wait, () => _go(i + 1));
         },
         // Ses çalınamazsa süreye göre devam et.

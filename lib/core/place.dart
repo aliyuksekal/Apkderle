@@ -1,3 +1,4 @@
+import 'i18n.dart';
 import 'cities.dart';
 import 'settings.dart';
 
@@ -17,7 +18,7 @@ class Place {
 Place? placeFromSettings(AppSettings s) {
   if (s.cityName == 'GPS' && s.gpsLat != null && s.gpsLng != null) {
     return Place(
-      'Konumum',
+      tx('Konumum'),
       s.gpsLat!,
       s.gpsLng!,
       DateTime.now().timeZoneOffset,

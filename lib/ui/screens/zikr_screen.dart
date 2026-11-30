@@ -1,3 +1,4 @@
+import '../../core/i18n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 
@@ -16,12 +17,12 @@ class ZikrScreen extends StatelessWidget {
     final z = context.zikr;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Zikirmatik'),
+        title: Text(tx('Zikirmatik')),
         actions: [
           IconButton(
-            tooltip: 'Geçmiş',
+            tooltip: tx('Geçmiş'),
             iconSize: 32,
-            icon: const Icon(Icons.bar_chart_rounded),
+            icon: Icon(Icons.bar_chart_rounded),
             onPressed: () => _showHistory(context, z),
           ),
         ],
@@ -35,7 +36,15 @@ class ZikrScreen extends StatelessWidget {
 
   void _showHistory(BuildContext context, ZikrCounter z) {
     final days = z.lastDays(7);
-    const names = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+    final names = [
+      tx('Pzt'),
+      tx('Sal'),
+      tx('Çar'),
+      tx('Per'),
+      tx('Cum'),
+      tx('Cmt'),
+      tx('Paz'),
+    ];
     showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
@@ -44,7 +53,7 @@ class ZikrScreen extends StatelessWidget {
           shrinkWrap: true,
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
           children: [
-            Text('Son 7 gün', style: Theme.of(c).textTheme.headlineSmall),
+            Text(tx('Son 7 gün'), style: Theme.of(c).textTheme.headlineSmall),
             const SizedBox(height: 8),
             for (final d in days.reversed)
               ListTile(
@@ -53,7 +62,7 @@ class ZikrScreen extends StatelessWidget {
                   '${names[DateTime.parse(d.key).weekday - 1]}  ${d.key.substring(8)}.${d.key.substring(5, 7)}',
                 ),
                 trailing: Text(
-                  '${trThousands(d.value)} zikir',
+                  tx('{0} zikir', [trThousands(d.value)]),
                   style: Theme.of(c).textTheme.titleMedium,
                 ),
               ),
@@ -77,7 +86,7 @@ class _Body extends StatelessWidget {
       if (s.soundFeedback) NativeBridge.instance.tone('goal');
       SemanticsService.sendAnnouncement(
         view,
-        'Maşallah! Hedef tamamlandı. ${z.count}',
+        tx('Maşallah! Hedef tamamlandı. {0}', [z.count]),
         TextDirection.ltr,
       );
       return;
@@ -109,7 +118,7 @@ class _Body extends StatelessWidget {
             const SizedBox(height: 8),
             Center(
               child: Semantics(
-                label: '${z.name}, ${z.count} / ${z.target}',
+                label: '${tx(z.name)}, ${z.count} / ${z.target}',
                 excludeSemantics: true,
                 child: Text.rich(
                   TextSpan(
@@ -143,7 +152,7 @@ class _Body extends StatelessWidget {
             Center(
               child: Semantics(
                 button: true,
-                label: 'Artı bir. Şu an ${z.count}',
+                label: tx('Artı bir. Şu an {0}', [z.count]),
                 excludeSemantics: true,
                 child: SizedBox(
                   width: size,
@@ -194,7 +203,7 @@ class _Body extends StatelessWidget {
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Text(
-                          'Maşallah!',
+                          tx('Maşallah!'),
                           style: t.headlineMedium!.copyWith(
                             color: cs.secondary,
                           ),
@@ -216,7 +225,9 @@ class _Body extends StatelessWidget {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      'Bugün toplam ${trThousands(z.todayTotal)} zikir çektin',
+                      tx('Bugün toplam {0} zikir çektin', [
+                        trThousands(z.todayTotal),
+                      ]),
                       style: t.titleMedium,
                     ),
                   ),
@@ -230,7 +241,7 @@ class _Body extends StatelessWidget {
                   child: OutlinedButton.icon(
                     onPressed: z.count == 0 ? null : z.undo,
                     icon: const Icon(Icons.undo_rounded, size: 28),
-                    label: const Text('Geri Al'),
+                    label: Text(tx('Geri Al')),
                   ),
                 ),
                 const SizedBox(width: 16),
@@ -241,22 +252,24 @@ class _Body extends StatelessWidget {
                         : () async {
                             if (await confirmDialog(
                               context,
-                              title: 'Sayaç sıfırlansın mı?',
-                              message:
-                                  'Şu anki sayı (${z.count}) sıfırlanacak. Bugünkü toplam korunur.',
-                              yes: 'Sıfırla',
+                              title: tx('Sayaç sıfırlansın mı?'),
+                              message: tx(
+                                'Şu anki sayı ({0}) sıfırlanacak. Bugünkü toplam korunur.',
+                                [z.count],
+                              ),
+                              yes: tx('Sıfırla'),
                             )) {
                               await z.reset();
                             }
                           },
                     icon: const Icon(Icons.restart_alt_rounded, size: 28),
-                    label: const Text('Sıfırla'),
+                    label: Text(tx('Sıfırla')),
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 20),
-            Text('Hedef', style: t.titleMedium),
+            Text(tx('Hedef'), style: t.titleMedium),
             const SizedBox(height: 8),
             Wrap(
               spacing: 10,
@@ -270,8 +283,8 @@ class _Body extends StatelessWidget {
                   ),
                 _TargetChip(
                   label: kZikrTargets.contains(z.target)
-                      ? 'Özel'
-                      : 'Özel (${z.target})',
+                      ? tx('Özel')
+                      : tx('Özel ({0})', [z.target]),
                   selected: !kZikrTargets.contains(z.target),
                   onTap: () => _customTarget(context),
                 ),
@@ -288,22 +301,22 @@ class _Body extends StatelessWidget {
     final v = await showDialog<int>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Özel hedef'),
+        title: Text(tx('Özel hedef')),
         content: TextField(
           controller: ctrl,
           autofocus: true,
           keyboardType: TextInputType.number,
           style: Theme.of(c).textTheme.headlineSmall,
-          decoration: const InputDecoration(hintText: 'ör. 500'),
+          decoration: InputDecoration(hintText: tx('ör. 500')),
         ),
         actions: [
           OutlinedButton(
             onPressed: () => Navigator.pop(c),
-            child: const Text('Vazgeç'),
+            child: Text(tx('Vazgeç')),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(c, int.tryParse(ctrl.text.trim())),
-            child: const Text('Kaydet'),
+            child: Text(tx('Kaydet')),
           ),
         ],
       ),
@@ -360,7 +373,7 @@ class _ZikrPicker extends StatelessWidget {
     final t = Theme.of(context).textTheme;
     return Semantics(
       button: true,
-      label: 'Zikir: ${z.name}. Değiştirmek için dokunun.',
+      label: tx('Zikir: {0}. Değiştirmek için dokunun.', [tx(z.name)]),
       excludeSemantics: true,
       child: InkWell(
         borderRadius: BorderRadius.circular(14),
@@ -375,7 +388,7 @@ class _ZikrPicker extends StatelessWidget {
                   for (final n in kZikrNames)
                     ListTile(
                       minTileHeight: 64,
-                      title: Text(n),
+                      title: Text(tx(n)),
                       trailing: n == z.name
                           ? const Icon(Icons.check_rounded, size: 30)
                           : null,
@@ -389,9 +402,9 @@ class _ZikrPicker extends StatelessWidget {
             if (z.count == 0 ||
                 await confirmDialog(
                   context,
-                  title: 'Zikir değişsin mi?',
-                  message: 'Şu anki sayaç (${z.count}) sıfırlanacak.',
-                  yes: 'Değiştir',
+                  title: tx('Zikir değişsin mi?'),
+                  message: tx('Şu anki sayaç ({0}) sıfırlanacak.', [z.count]),
+                  yes: tx('Değiştir'),
                 )) {
               await z.setZikr(picked);
             }
@@ -404,7 +417,7 @@ class _ZikrPicker extends StatelessWidget {
             children: [
               Flexible(
                 child: Text(
-                  z.name,
+                  tx(z.name),
                   style: t.headlineMedium,
                   textAlign: TextAlign.center,
                 ),

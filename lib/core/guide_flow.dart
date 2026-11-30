@@ -1,3 +1,4 @@
+import 'i18n.dart';
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
@@ -10,20 +11,20 @@ enum Vakit { sabah, ogle, ikindi, aksam, yatsi }
 
 extension VakitX on Vakit {
   String get label => switch (this) {
-    Vakit.sabah => 'Sabah',
-    Vakit.ogle => 'Öğle',
-    Vakit.ikindi => 'İkindi',
-    Vakit.aksam => 'Akşam',
-    Vakit.yatsi => 'Yatsı',
+    Vakit.sabah => tx('Sabah'),
+    Vakit.ogle => tx('Öğle'),
+    Vakit.ikindi => tx('İkindi'),
+    Vakit.aksam => tx('Akşam'),
+    Vakit.yatsi => tx('Yatsı'),
   };
 
   /// "öğle namazının" gibi tamlayan hâli niyet için.
-  String get genitive => switch (this) {
-    Vakit.sabah => 'sabah namazının',
-    Vakit.ogle => 'öğle namazının',
-    Vakit.ikindi => 'ikindi namazının',
-    Vakit.aksam => 'akşam namazının',
-    Vakit.yatsi => 'yatsı namazının',
+  String get genitiveTr => switch (this) {
+    Vakit.sabah => tx('sabah namazının'),
+    Vakit.ogle => tx('öğle namazının'),
+    Vakit.ikindi => tx('ikindi namazının'),
+    Vakit.aksam => tx('akşam namazının'),
+    Vakit.yatsi => tx('yatsı namazının'),
   };
 }
 
@@ -67,28 +68,30 @@ class PrayerUnit {
   bool get isSunnet =>
       kind == UnitKind.sunnetMuekked || kind == UnitKind.sunnetGayri;
 
-  String get label => '$title — $rakats rekât';
+  String get label => tx('{0} — {1} rekât', [title, rakats]);
 
   /// Kaza sayacındaki anahtar (sabah, ogle, …, vitir).
   String get kazaKey => kind == UnitKind.vitir ? 'vitir' : vakit.name;
 
-  /// İmamın başta söylediği niyet.
+  /// İmamın başta söylediği niyet (seçili dilde).
   String get niyet {
+    final other = I18n.niyet(id.replaceAll('vitir_tek', 'vitir'));
+    if (other != null) return other;
     if (kind == UnitKind.vitir) {
       return kaza
           ? 'Niyet ettim Allah rızası için kazaya kalan ilk vitir namazını kılmaya'
           : 'Niyet ettim Allah rızası için vitir namazını kılmaya';
     }
     if (kaza) {
-      return 'Niyet ettim Allah rızası için kazaya kalan ilk ${vakit.genitive} farzını kılmaya';
+      return 'Niyet ettim Allah rızası için kazaya kalan ilk ${vakit.genitiveTr} farzını kılmaya';
     }
-    return 'Niyet ettim Allah rızası için bugünkü ${vakit.genitive} $niyetPart kılmaya';
+    return 'Niyet ettim Allah rızası için bugünkü ${vakit.genitiveTr} $niyetPart kılmaya';
   }
 
   PrayerUnit asKaza() => PrayerUnit(
     id: 'kaza_$id',
     vakit: vakit,
-    title: 'Kaza: $title',
+    title: tx('Kaza: {0}', [title]),
     rakats: rakats,
     kind: kind,
     niyetPart: niyetPart,
@@ -119,39 +122,39 @@ List<PrayerUnit> unitsFor(Vakit v, Madhab m) {
   final hanefi = m == Madhab.hanefi;
   return switch (v) {
     Vakit.sabah => [
-      _u(v, 'sunnet', 'Sabah Sünneti', 2, mu, 'sünnetini'),
-      _u(v, 'farz', 'Sabah Farzı', 2, f, 'farzını'),
+      _u(v, 'sunnet', tx('Sabah Sünneti'), 2, mu, 'sünnetini'),
+      _u(v, 'farz', tx('Sabah Farzı'), 2, f, 'farzını'),
     ],
     Vakit.ogle => [
       _u(
         v,
         'ilk_sunnet',
-        'Öğle İlk Sünneti',
+        tx('Öğle İlk Sünneti'),
         hanefi ? 4 : 2,
         mu,
         'ilk sünnetini',
       ),
-      _u(v, 'farz', 'Öğle Farzı', 4, f, 'farzını'),
-      _u(v, 'son_sunnet', 'Öğle Son Sünneti', 2, mu, 'son sünnetini'),
+      _u(v, 'farz', tx('Öğle Farzı'), 4, f, 'farzını'),
+      _u(v, 'son_sunnet', tx('Öğle Son Sünneti'), 2, mu, 'son sünnetini'),
     ],
     Vakit.ikindi => [
-      _u(v, 'sunnet', 'İkindi Sünneti', hanefi ? 4 : 2, ga, 'sünnetini'),
-      _u(v, 'farz', 'İkindi Farzı', 4, f, 'farzını'),
+      _u(v, 'sunnet', tx('İkindi Sünneti'), hanefi ? 4 : 2, ga, 'sünnetini'),
+      _u(v, 'farz', tx('İkindi Farzı'), 4, f, 'farzını'),
     ],
     Vakit.aksam => [
-      _u(v, 'farz', 'Akşam Farzı', 3, f, 'farzını'),
-      _u(v, 'sunnet', 'Akşam Sünneti', 2, mu, 'sünnetini'),
+      _u(v, 'farz', tx('Akşam Farzı'), 3, f, 'farzını'),
+      _u(v, 'sunnet', tx('Akşam Sünneti'), 2, mu, 'sünnetini'),
     ],
     Vakit.yatsi => [
       if (hanefi)
-        _u(v, 'ilk_sunnet', 'Yatsı İlk Sünneti', 4, ga, 'ilk sünnetini'),
-      _u(v, 'farz', 'Yatsı Farzı', 4, f, 'farzını'),
-      _u(v, 'son_sunnet', 'Yatsı Son Sünneti', 2, mu, 'son sünnetini'),
+        _u(v, 'ilk_sunnet', tx('Yatsı İlk Sünneti'), 4, ga, 'ilk sünnetini'),
+      _u(v, 'farz', tx('Yatsı Farzı'), 4, f, 'farzını'),
+      _u(v, 'son_sunnet', tx('Yatsı Son Sünneti'), 2, mu, 'son sünnetini'),
       if (hanefi)
-        _u(v, 'vitir', 'Vitir Namazı', 3, vi, 'vitir')
+        _u(v, 'vitir', tx('Vitir Namazı'), 3, vi, 'vitir')
       else ...[
-        _u(v, 'vitir', 'Vitir (2 rekât)', 2, vi, 'vitir'),
-        _u(v, 'vitir_tek', 'Vitir (1 rekât)', 1, vi, 'vitir'),
+        _u(v, 'vitir', tx('Vitir (2 rekât)'), 2, vi, 'vitir'),
+        _u(v, 'vitir_tek', tx('Vitir (1 rekât)'), 1, vi, 'vitir'),
       ],
     ],
   };
@@ -181,7 +184,12 @@ class GuideStep {
     this.detail,
     this.speech,
     this.minAudioShare = 0,
+    this.holdAfter = Duration.zero,
   });
+
+  /// Kayıt bittikten sonra en az bu kadar bekle (ör. secdeden ayağa
+  /// kalkış: yaşlılar hemen kalkamaz).
+  final Duration holdAfter;
 
   /// Kayıt bitince, adım süresinin en az bu oranı dolana kadar bekle
   /// (hareket sesleri kısa; kişinin eğilip kalkmasına zaman kalsın).
@@ -263,8 +271,11 @@ List<GuideStep> buildGuide({
 
   void addBlock(String name, int rakat, {Map<String, String> vars = const {}}) {
     for (final s in template.block(name)) {
-      var title = s['title'] as String;
-      vars.forEach((k, v) => title = title.replaceAll('{$k}', v));
+      // Başlık çevrilir; {surah} gibi yer tutucular da çevrilmiş adla dolar.
+      var title = tx(s['title'] as String);
+      vars.forEach(
+        (k, v) => title = title.replaceAll('{$k}', k == 'surah' ? tx(v) : v),
+      );
       var seconds = (s['seconds'] as num).toDouble();
       final surahName =
           s['surah'] as String? ??
@@ -304,6 +315,9 @@ List<GuideStep> buildGuide({
           signal: sig == null ? null : Signal.values.byName(sig),
           audioFiles: audio,
           minAudioShare: motion.isNotEmpty ? motionStepShare : 0,
+          holdAfter: id == 'tekbir_kalkis'
+              ? Duration(seconds: speed.riseSeconds)
+              : Duration.zero,
           unit: prayer,
           detail: detail.isEmpty ? null : detail,
         ),
@@ -322,7 +336,9 @@ List<GuideStep> buildGuide({
     // Farzlarda zamm-ı sure ilk iki rekâtta; sünnet ve vitirde her rekâtta.
     final readZamm = !prayer.isFard || r <= 2;
     if (readZamm) {
-      final surah = zamm.isEmpty ? 'Zamm-ı sure' : zamm[(r - 1) % zamm.length];
+      final surah = zamm.isEmpty
+          ? tx('Zamm-ı sure')
+          : zamm[(r - 1) % zamm.length];
       addBlock('zamm', r, vars: {'surah': surah});
     }
     // Hanefi vitir: son rekâtta rükûdan önce tekbir ve Kunut duaları.
@@ -374,8 +390,12 @@ List<String> hocaStepAudio(String stepId, PrayerUnit? unit) {
     'secde1_tesbih' || 'secde2_tesbih' => ['secde_tesbih'],
     'kavme' => ['semiallahu', 'rabbena_lekel_hamd'],
     'selam_sag' || 'selam_sol' => ['selam'],
-    'niyet' when unit != null => [
+    'niyet' when unit != null && I18n.lang == AppLang.tr => [
       'niyet_${unit.id.replaceAll('vitir_tek', 'vitir')}',
+    ],
+    // Diğer dillerde: hocanın sesinden yapay zekâyla üretilen niyet.
+    'niyet' when unit != null && I18n.lang.hasNiyetVoice => [
+      'niyet_${unit.id.replaceAll('vitir_tek', 'vitir')}_${I18n.lang.code}',
     ],
     _ => const <String>[],
   };
@@ -394,8 +414,8 @@ String? _speechFor(String id, String title, String detail) {
   final base = title.replaceAll('...', '').replaceAll('…', '').trim();
   if (detail.isNotEmpty) return detail;
   if (id.endsWith('_tesbih')) return List.filled(3, base).join('. ');
-  if (id == 'kavme') return "$base. Rabbenâ leke'l-hamd";
-  if (id == 'zamm') return 'Bildiğiniz bir sûre okunur';
+  if (id == 'kavme') return tx('{0}. Rabbenâ leke\'l-hamd', [base]);
+  if (id == 'zamm') return tx('Bildiğiniz bir sûre okunur');
   if (base.isEmpty) return null;
   return base;
 }
@@ -424,8 +444,8 @@ List<GuideStep> buildSequence({
       out.add(
         GuideStep(
           id: 'bitti_ara',
-          title: '${units[i].title} bitti',
-          speech: '${units[i].title} bitti',
+          title: tx('{0} bitti', [units[i].title]),
+          speech: tx('{0} bitti', [units[i].title]),
           duration: end.duration,
           rakat: end.rakat,
           signal: Signal.transition,
@@ -436,11 +456,10 @@ List<GuideStep> buildSequence({
         out.add(
           GuideStep(
             id: s['id'] as String,
-            title: (s['title'] as String).replaceAll(
-              '{next}',
-              units[i + 1].title,
-            ),
-            speech: 'Sıradaki: ${units[i + 1].title}',
+            title: tx(
+              s['title'] as String,
+            ).replaceAll('{next}', units[i + 1].title),
+            speech: tx('Sıradaki: {0}', [units[i + 1].title]),
             duration: Duration(
               milliseconds: ((s['seconds'] as num) * 1000).round(),
             ),

@@ -1,3 +1,5 @@
+import 'package:namaz_asistani/core/i18n.dart';
+import 'dart:convert';
 import 'dart:io';
 import 'dart:async';
 
@@ -448,5 +450,32 @@ void main() {
         expect(File(f).existsSync(), isTrue, reason: f);
       }
     }
+  });
+
+  test('Her dilde niyet metni ve hoca sesi var', () async {
+    final niyet =
+        jsonDecode(File('content/i18n/niyet.json').readAsStringSync())
+            as Map<String, dynamic>;
+    for (final lang in AppLang.values.where((l) => l != AppLang.tr)) {
+      final table = niyet[lang.code] as Map<String, dynamic>;
+      I18n.setMap(lang, const {});
+      for (final m in Madhab.values) {
+        for (final u in [
+          for (final v in Vakit.values) ...unitsFor(v, m),
+          ...kazaUnits(m),
+        ]) {
+          final id = u.id.replaceAll('vitir_tek', 'vitir');
+          expect(table[id], isNotNull, reason: '${lang.code} $id');
+          final files = hocaStepAudio('niyet', u);
+          if (lang.hasNiyetVoice) {
+            expect(files, ['content/audio/hoca/niyet_${id}_${lang.code}.mp3']);
+            expect(File(files.first).existsSync(), isTrue, reason: files.first);
+          } else {
+            expect(files, isEmpty, reason: 'Bengalce: telefon sesi');
+          }
+        }
+      }
+    }
+    I18n.setMap(AppLang.tr, const {});
   });
 }
