@@ -2,7 +2,7 @@ name: namaz_asistani
 description: "Yaşlı dostu Namaz Asistanı — vakitler, zikirmatik, kıble, dualar ve eller serbest namaz rehberi."
 publish_to: 'none'
 
-version: 0.5.1+1
+version: 0.6.0+1
 
 environment:
   sdk: ^3.8.0
@@ -36,6 +36,7 @@ flutter:
     - content/audio/husary/
     - content/audio/hoca/
     - content/i18n/
+    - assets/img/
   fonts:
     - family: AmiriQuran
       fonts:

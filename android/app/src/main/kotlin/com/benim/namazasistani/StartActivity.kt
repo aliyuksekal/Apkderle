@@ -21,7 +21,12 @@ class StartActivity : Activity() {
         if (report != null) {
             startActivity(Intent(this, CrashActivity::class.java).putExtra("report", report))
         } else {
-            startActivity(Intent(this, MainActivity::class.java).setData(intent?.data))
+            // Açık bir ekran varsa onu öne getir (bildirim/widget dokunuşunda ikinci
+            // bir kopya açılmasın).
+            startActivity(
+                Intent(this, MainActivity::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+            )
         }
         finish()
         overridePendingTransition(0, 0)

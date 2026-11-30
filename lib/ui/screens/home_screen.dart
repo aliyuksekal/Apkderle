@@ -174,6 +174,14 @@ class _Header extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
+    return Padding(
+      // Sağ üst köşedeki uygulama simgesine yer.
+      padding: const EdgeInsetsDirectional.only(end: 34),
+      child: _row(t),
+    );
+  }
+
+  Widget _row(TextTheme t) {
     return Row(
       children: [
         Expanded(

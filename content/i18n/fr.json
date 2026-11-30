@@ -444,5 +444,13 @@
 "Elhamdülillah": "Alhamdoulillah",
 "Lâ ilâhe illallah": "La ilaha illallah",
 "Estağfirullah": "Astaghfiroullah",
-"Salavat": "Salawat"
+"Salavat": "Salawat",
+"Sesli İmam": "Imam Vocal",
+"Zikir": "Dhikr",
+"Sıradaki ilaç": "Prochain médicament",
+"İlaç vakti!": "Heure du médicament !",
+"Vakit {0}": "Heure {0}",
+"Şehir seçmek için uygulamayı açın": "Ouvrez l'application pour choisir une ville",
+"Ezan — Muhsin Kara": "Adhan — Muhsin Kara",
+"Ezan tam çalar; susturmak için bildirimi kaydırın. İlaç hatırlatmaları ezanla değil, kısa bildirim sesiyle gelir.": "L'adhan est joué en entier ; balayez la notification pour l'arrêter. Les rappels de médicament arrivent avec un son de notification court, pas avec l'adhan."
 }

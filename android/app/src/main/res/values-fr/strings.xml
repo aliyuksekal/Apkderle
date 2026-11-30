@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Assistant de prière</string>
+    <string name="app_name">Imam Vocal</string>
+    <string name="widget_desc">Prochaine prière, dhikr et médicament</string>
 </resources>

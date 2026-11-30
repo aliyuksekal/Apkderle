@@ -642,10 +642,13 @@ class _GuideRunScreenState extends State<GuideRunScreen> {
             padding: const EdgeInsets.all(20),
             child: Column(
               children: [
-                Text(
-                  st?.unit?.title ?? widget.title,
-                  textAlign: TextAlign.center,
-                  style: t.titleLarge!.copyWith(color: cs.onPrimary),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 34),
+                  child: Text(
+                    st?.unit?.title ?? widget.title,
+                    textAlign: TextAlign.center,
+                    style: t.titleLarge!.copyWith(color: cs.onPrimary),
+                  ),
                 ),
                 const SizedBox(height: 4),
                 Text(

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Намоз ёрдамчиси</string>
+    <string name="app_name">Овозли имом</string>
+    <string name="widget_desc">Кейинги намоз, зикр ва дори</string>
 </resources>

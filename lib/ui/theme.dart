@@ -115,6 +115,8 @@ ThemeData _base(ColorScheme cs, Color text, Color scaffold) {
       foregroundColor: cs.onPrimary,
       centerTitle: true,
       toolbarHeight: 68,
+      // Sağ köşedeki küçük uygulama simgesine yer.
+      actionsPadding: const EdgeInsetsDirectional.only(end: 40),
       titleTextStyle: t.headlineSmall!.copyWith(color: cs.onPrimary),
       iconTheme: IconThemeData(color: cs.onPrimary, size: 30),
     ),

@@ -61,6 +61,10 @@ class MainActivity : FlutterActivity() {
                         )
                         result.success(ok)
                     }
+                    "widgetUpdate" -> {
+                        PrayerWidget.save(applicationContext, call.argument<String>("json") ?: "{}")
+                        result.success(null)
+                    }
                     "ttsStop" -> {
                         speaker?.stop()
                         result.success(null)

@@ -4,6 +4,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../core/ads.dart';
+import '../../core/home_widget.dart';
 import '../../core/place.dart';
 import '../../core/reminders.dart';
 import '../../main.dart' show adsReady, platformServices;
@@ -74,6 +75,13 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
     if (!mounted || !platformServices) return;
     final scope = context.scopeRead;
     _schedule(scope);
+    WidgetSync.instance.attach(
+      settings: scope.settings,
+      zikr: scope.zikr,
+      reminders: scope.reminders,
+      isPremium: () => scope.premium.isPremium,
+      premium: scope.premium,
+    );
   }
 
   Future<void> _schedule(AppScope scope) async {

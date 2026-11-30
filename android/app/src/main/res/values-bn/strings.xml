@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">নামাজ সহায়ক</string>
+    <string name="app_name">ভয়েস ইমাম</string>
+    <string name="widget_desc">পরবর্তী নামাজ, জিকির ও ওষুধ</string>
 </resources>

@@ -825,7 +825,7 @@ class _EzanPickerState extends State<_EzanPicker> {
             const SizedBox(height: 6),
             Text(
               tx(
-                'Ezan kayıtları açık lisanslıdır (Wikimedia Commons). Ezan tam çalar; susturmak için bildirimi kaydırın.',
+                'Ezan tam çalar; susturmak için bildirimi kaydırın. İlaç hatırlatmaları ezanla değil, kısa bildirim sesiyle gelir.',
               ),
               style: t.bodyMedium,
             ),

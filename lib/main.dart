@@ -11,6 +11,7 @@ import 'core/reminders.dart';
 import 'core/settings.dart';
 import 'core/zikr.dart';
 import 'ui/app_scope.dart';
+import 'ui/corner_logo.dart';
 import 'ui/screens/home_shell.dart';
 import 'ui/screens/onboarding_screen.dart';
 import 'ui/tap_reader.dart';
@@ -96,7 +97,7 @@ class NamazApp extends StatelessWidget {
       child: ListenableBuilder(
         listenable: Listenable.merge([settings, premium]),
         builder: (context, _) => MaterialApp(
-          title: tx('Namaz Asistanı'),
+          title: tx('Sesli İmam'),
           debugShowCheckedModeBanner: false,
           scaffoldMessengerKey: messengerKey,
           theme: lightTheme,
@@ -121,7 +122,7 @@ class NamazApp extends StatelessWidget {
                 listenable: premium,
                 builder: (context, _) => TapReader(
                   enabled: settings.nineMode && premium.isPremium,
-                  child: child!,
+                  child: Stack(children: [child!, const CornerLogo()]),
                 ),
               ),
             );

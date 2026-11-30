@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Asisten Salat</string>
+    <string name="app_name">Imam Bersuara</string>
+    <string name="widget_desc">Salat berikutnya, zikir, dan obat</string>
 </resources>

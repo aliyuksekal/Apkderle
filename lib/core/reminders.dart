@@ -52,8 +52,9 @@ class ReminderSettings extends ChangeNotifier {
 
   List<Medicine> medicines = [];
 
-  /// Vakit bildirimi sesi: 'ezan1', 'ezan2' ya da 'bildirim'.
-  String ezanSound = 'ezan1';
+  /// Vakit bildirimi sesi: 'ezan3' (Muhsin Kara), 'ezan1', 'ezan2' ya da
+  /// 'bildirim'.
+  String ezanSound = 'ezan3';
 
   void _load() {
     final raw = _p.getString(_k);
@@ -62,7 +63,9 @@ class ReminderSettings extends ChangeNotifier {
       final m = jsonDecode(raw) as Map<String, dynamic>;
       prayerOn = m['prayerOn'] as bool? ?? true;
       minutesBefore = m['minutesBefore'] as int? ?? 0;
-      ezanSound = m['ezanSound'] as String? ?? 'ezan1';
+      ezanSound = m['ezanSound'] as String? ?? 'ezan3';
+      // Yeni ezan (Muhsin Kara) bir kez herkese varsayılan yapılır.
+      if (m['ezanV3'] != true) ezanSound = 'ezan3';
       prayers = ((m['prayers'] as List?) ?? const [])
           .map((e) => PrayerName.values.byName(e as String))
           .toSet();
@@ -83,6 +86,7 @@ class ReminderSettings extends ChangeNotifier {
         'prayerOn': prayerOn,
         'minutesBefore': minutesBefore,
         'ezanSound': ezanSound,
+        'ezanV3': true,
         'prayers': prayers.map((e) => e.name).toList(),
         'medicines': medicines.map((e) => e.toJson()).toList(),
       }),
@@ -101,7 +105,12 @@ class PlannedNotification {
   final String channel;
 }
 
-/// Önümüzdeki [days] gün için bildirim listesini üretir.
+/// Telefonların çoğu bir uygulamaya en fazla 500 bekleyen alarm izin verir
+/// (Samsung'da aşılırsa planlama tamamen çöker). Pay bırakarak sınırla.
+const int kMaxPlannedNotifications = 240;
+
+/// Önümüzdeki [days] gün için bildirim listesini üretir (en yakından başlayarak
+/// en fazla [kMaxPlannedNotifications] tane).
 List<PlannedNotification> planNotifications({
   required ReminderSettings r,
   required Place? place,
@@ -176,7 +185,10 @@ List<PlannedNotification> planNotifications({
       }
     }
   }
-  return out;
+  out.sort((a, b) => a.atUtc.compareTo(b.atUtc));
+  return out.length > kMaxPlannedNotifications
+      ? out.sublist(0, kMaxPlannedNotifications)
+      : out;
 }
 
 /// Android bildirimlerini planlar. Uygulama her açıldığında ve ayar
@@ -190,6 +202,7 @@ class ReminderScheduler {
 
   /// Ezan seçenekleri: kanal kimliği, ad, res/raw dosyası.
   static Map<String, (String, String?)> get ezanOptions => {
+    'ezan3': (tx('Ezan — Muhsin Kara'), 'ezan3'),
     'ezan1': (tx('Ezan 1'), 'ezan1'),
     'ezan2': (tx('Ezan 2'), 'ezan2'),
     'bildirim': (tx('Kısa bildirim sesi'), null),

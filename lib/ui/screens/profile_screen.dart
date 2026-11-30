@@ -719,8 +719,8 @@ class AboutScreen extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.all(20),
           children: [
-            Text(tx('Namaz Asistanı'), style: t.headlineMedium),
-            p(tx('Sürüm {0}', ['0.5.1'])),
+            Text(tx('Sesli İmam'), style: t.headlineMedium),
+            p(tx('Sürüm {0}', ['0.6.0'])),
             h(tx('Namaz vakitleri')),
             p(kMethodDescription),
             h(tx('Namaz rehberi')),

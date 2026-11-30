@@ -42,7 +42,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 16, 8, 0),
+              padding: const EdgeInsetsDirectional.fromSTEB(20, 16, 44, 0),
               child: Row(
                 children: [
                   Expanded(

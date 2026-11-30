@@ -25,7 +25,7 @@ class App : Application() {
                 @Suppress("DEPRECATION")
                 val code = if (Build.VERSION.SDK_INT >= 28) pkg.longVersionCode else pkg.versionCode.toLong()
                 val report = buildString {
-                    append("Namaz Asistanı ${pkg.versionName} ($code)\n")
+                    append("Sesli İmam ${pkg.versionName} ($code)\n")
                     append("Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}), ")
                     append("${Build.MANUFACTURER} ${Build.MODEL}\n")
                     append("İş parçacığı: ${thread.name}\n\n")
