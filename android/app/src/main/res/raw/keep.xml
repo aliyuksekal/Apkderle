@@ -1,3 +1,3 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools"
-    tools:keep="@raw/ezan1,@raw/ezan2,@raw/ezan3,@drawable/ic_stat_guide" />
+    tools:keep="@raw/ezan1,@raw/ezan2,@raw/ezan3,@raw/ezan3_sabah,@drawable/ic_stat_guide" />

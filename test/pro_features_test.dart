@@ -118,6 +118,14 @@ void main() {
       final ilac = plan.where((n) => n.channel == 'ilac').toList();
       expect(ilac.length, 2);
       expect(ilac.first.body, contains('Tansiyon ilacı'));
+      // Sabah vaktinde sabah ezanı kanalı kullanılır.
+      r.prayers = {PrayerName.imsak, PrayerName.ogle};
+      final p2 = planNotifications(r: r, place: izmir, nowUtc: now, days: 2);
+      expect(
+        p2.where((n) => n.channel == 'vakit_sabah').length,
+        1, // 19'unun sabahı geçti, 20'sininki kalır
+      );
+      expect(ReminderScheduler.sabahRaw('ezan3'), 'ezan3_sabah');
       expect(
         plan.map((n) => n.id).toSet().length,
         plan.length,

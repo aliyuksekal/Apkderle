@@ -720,7 +720,7 @@ class AboutScreen extends StatelessWidget {
           padding: const EdgeInsets.all(20),
           children: [
             Text(tx('Sesli İmam'), style: t.headlineMedium),
-            p(tx('Sürüm {0}', ['0.6.0'])),
+            p(tx('Sürüm {0}', ['0.6.1'])),
             h(tx('Namaz vakitleri')),
             p(kMethodDescription),
             h(tx('Namaz rehberi')),

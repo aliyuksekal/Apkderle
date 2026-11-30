@@ -152,7 +152,7 @@ List<PlannedNotification> planNotifications({
             at,
             title,
             '${place.name} • ${hhmm(t[p])}',
-            'vakit',
+            p == PrayerName.imsak ? 'vakit_sabah' : 'vakit',
           ),
         );
       }
@@ -210,6 +210,9 @@ class ReminderScheduler {
 
   static String vakitChannel(String sound) => 'vakit_$sound';
 
+  /// Sabah vakti için ayrı kayıt (es-salâtü hayrun mine'n-nevm ile).
+  static String? sabahRaw(String key) => key == 'ezan3' ? 'ezan3_sabah' : null;
+
   Future<void> _init() async {
     if (_ready) return;
     tzdata.initializeTimeZones();
@@ -234,6 +237,20 @@ class ReminderScheduler {
         ),
       );
     }
+    for (final key in ezanOptions.keys) {
+      final raw = sabahRaw(key);
+      if (raw == null) continue;
+      await a?.createNotificationChannel(
+        AndroidNotificationChannel(
+          vakitChannel(raw),
+          tx('Sabah ezanı — {0}', [ezanOptions[key]!.$1]),
+          description: tx('Vakit girince hatırlatma'),
+          importance: Importance.max,
+          sound: RawResourceAndroidNotificationSound(raw),
+          audioAttributesUsage: AudioAttributesUsage.alarm,
+        ),
+      );
+    }
     await a?.createNotificationChannel(
       AndroidNotificationChannel(
         'ilac',
@@ -246,11 +263,12 @@ class ReminderScheduler {
   }
 
   NotificationDetails _details(String channel, ReminderSettings r) {
-    final isVakit = channel == 'vakit';
-    final sound = ezanOptions[r.ezanSound]?.$2;
+    final isVakit = channel.startsWith('vakit');
+    final sabah = channel == 'vakit_sabah' ? sabahRaw(r.ezanSound) : null;
+    final sound = sabah ?? ezanOptions[r.ezanSound]?.$2;
     return NotificationDetails(
       android: AndroidNotificationDetails(
-        isVakit ? vakitChannel(r.ezanSound) : 'ilac',
+        isVakit ? vakitChannel(sabah ?? r.ezanSound) : 'ilac',
         isVakit
             ? tx('Namaz vakti — {0}', [ezanOptions[r.ezanSound]?.$1 ?? ''])
             : tx('İlaç hatırlatma'),

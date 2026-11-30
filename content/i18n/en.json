@@ -452,5 +452,6 @@
 "Vakit {0}": "Time {0}",
 "Şehir seçmek için uygulamayı açın": "Open the app to choose a city",
 "Ezan — Muhsin Kara": "Adhan — Muhsin Kara",
-"Ezan tam çalar; susturmak için bildirimi kaydırın. İlaç hatırlatmaları ezanla değil, kısa bildirim sesiyle gelir.": "The adhan plays in full; swipe the notification to silence it. Medicine reminders come with a short notification sound, not the adhan."
+"Ezan tam çalar; susturmak için bildirimi kaydırın. İlaç hatırlatmaları ezanla değil, kısa bildirim sesiyle gelir.": "The adhan plays in full; swipe the notification to silence it. Medicine reminders come with a short notification sound, not the adhan.",
+"Sabah ezanı — {0}": "Fajr adhan — {0}"
 }
