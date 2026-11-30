@@ -10,7 +10,7 @@ import '../theme.dart';
 import '../widgets.dart';
 import 'city_picker_screen.dart';
 import 'guide_screens.dart';
-import 'pro_screens.dart' show TodayMarksCard;
+import 'pro_screens.dart' show RemindersScreen, TodayMarksCard;
 import 'profile_screen.dart' show PremiumScreen;
 
 class HomeScreen extends StatefulWidget {
@@ -106,6 +106,23 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                 ],
+              ),
+              const SizedBox(height: 12),
+              ListenableBuilder(
+                listenable: context.premium,
+                builder: (context, _) => _Shortcut(
+                  icon: context.premium.isPremium
+                      ? Icons.medication_rounded
+                      : Icons.lock_rounded,
+                  label: tx('İlaç Hatırlatma'),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => context.premium.isPremium
+                          ? const RemindersScreen(medicinesOnly: true)
+                          : PremiumScreen(),
+                    ),
+                  ),
+                ),
               ),
               const SizedBox(height: 14),
               const TodayMarksCard(),

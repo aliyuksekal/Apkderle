@@ -453,5 +453,7 @@
 "Şehir seçmek için uygulamayı açın": "Ouvrez l'application pour choisir une ville",
 "Ezan — Muhsin Kara": "Adhan — Muhsin Kara",
 "Ezan tam çalar; susturmak için bildirimi kaydırın. İlaç hatırlatmaları ezanla değil, kısa bildirim sesiyle gelir.": "L'adhan est joué en entier ; balayez la notification pour l'arrêter. Les rappels de médicament arrivent avec un son de notification court, pas avec l'adhan.",
-"Sabah ezanı — {0}": "Adhan du Fajr — {0}"
+"Sabah ezanı — {0}": "Adhan du Fajr — {0}",
+"İlaç Hatırlatma": "Rappel de médicament",
+"İlaç ekle, saatinde alarm kur": "Ajoutez un médicament, réglez l'alarme à l'heure"
 }

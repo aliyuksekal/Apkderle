@@ -314,4 +314,30 @@ void main() {
     expect(dir, TextDirection.rtl);
     await tester.runAsync(() => I18n.load(AppLang.tr));
   });
+
+  testWidgets('Ana sayfadan İlaç Hatırlatma → İlaçlarım ekranı', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      await app({
+        'onboarding_done': true,
+        'premium_owned': true,
+        'city_name': 'İzmir',
+      }),
+    );
+    await tester.pump();
+    final btn = find.text('İlaç Hatırlatma');
+    await tester.scrollUntilVisible(
+      btn,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(btn);
+    await tester.pumpAndSettle();
+    expect(find.text('İlaçlarım'), findsWidgets);
+    expect(find.text('İlaç Ekle'), findsOneWidget);
+    // Ezan ayarları bu ekranda yok; ilaç bölümü en üstte.
+    expect(find.text('Vakit girince çalacak ses'), findsNothing);
+    expect(find.text('Hoca Sesi'), findsNothing);
+  });
 }

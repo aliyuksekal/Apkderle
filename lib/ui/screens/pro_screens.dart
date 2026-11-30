@@ -370,7 +370,10 @@ class KazaScreen extends StatelessWidget {
 // Namaz + İlaç Hatırlatma (Pro)
 
 class RemindersScreen extends StatelessWidget {
-  const RemindersScreen({super.key});
+  const RemindersScreen({super.key, this.medicinesOnly = false});
+
+  /// true: yalnızca ilaç ekleme / alarm ekranı ("İlaçlarım").
+  final bool medicinesOnly;
 
   Future<void> _apply(BuildContext context) async {
     final scope = context.scopeRead;
@@ -387,86 +390,92 @@ class RemindersScreen extends StatelessWidget {
     final r = context.reminders;
     final t = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: Text(tx('Hatırlatmalar'))),
+      appBar: AppBar(
+        title: Text(medicinesOnly ? tx('İlaçlarım') : tx('Hatırlatmalar')),
+      ),
       body: SafeArea(
         child: ListenableBuilder(
           listenable: r,
           builder: (context, _) => ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              Card(
-                color: Theme.of(context).colorScheme.surfaceContainerHigh,
-                child: Column(
-                  children: [
-                    SwitchListTile(
-                      secondary: const Icon(
-                        Icons.notifications_active_rounded,
-                        size: 32,
-                      ),
-                      title: Text(tx('Namaz vakti bildirimi')),
-                      value: r.prayerOn,
-                      onChanged: (v) async {
-                        r.prayerOn = v;
-                        if (v) {
-                          await ReminderScheduler.instance.requestPermissions();
-                        }
-                        if (context.mounted) await _apply(context);
-                      },
-                    ),
-                    if (r.prayerOn) ...[
-                      for (final p in PrayerName.values)
-                        CheckboxListTile(
-                          value: r.prayers.contains(p),
-                          title: Text(
-                            p.isPrayer ? p.label : tx('Güneş (doğuş)'),
-                          ),
-                          controlAffinity: ListTileControlAffinity.leading,
-                          onChanged: (v) {
-                            v! ? r.prayers.add(p) : r.prayers.remove(p);
-                            _apply(context);
-                          },
+              if (!medicinesOnly)
+                Card(
+                  color: Theme.of(context).colorScheme.surfaceContainerHigh,
+                  child: Column(
+                    children: [
+                      SwitchListTile(
+                        secondary: const Icon(
+                          Icons.notifications_active_rounded,
+                          size: 32,
                         ),
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(16, 8, 16, 14),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(tx('Ne zaman?'), style: t.titleMedium),
-                            const SizedBox(height: 8),
-                            Wrap(
-                              spacing: 8,
-                              runSpacing: 8,
-                              children: [
-                                for (final m in const [0, 10, 15, 30])
-                                  ChoiceChip(
-                                    label: Text(
-                                      m == 0
-                                          ? tx('Vakit girince')
-                                          : tx('{0} dk önce', [m]),
-                                      style: t.titleSmall,
-                                    ),
-                                    selected: r.minutesBefore == m,
-                                    onSelected: (_) {
-                                      r.minutesBefore = m;
-                                      _apply(context);
-                                    },
-                                  ),
-                              ],
+                        title: Text(tx('Namaz vakti bildirimi')),
+                        value: r.prayerOn,
+                        onChanged: (v) async {
+                          r.prayerOn = v;
+                          if (v) {
+                            await ReminderScheduler.instance
+                                .requestPermissions();
+                          }
+                          if (context.mounted) await _apply(context);
+                        },
+                      ),
+                      if (r.prayerOn) ...[
+                        for (final p in PrayerName.values)
+                          CheckboxListTile(
+                            value: r.prayers.contains(p),
+                            title: Text(
+                              p.isPrayer ? p.label : tx('Güneş (doğuş)'),
                             ),
-                          ],
+                            controlAffinity: ListTileControlAffinity.leading,
+                            onChanged: (v) {
+                              v! ? r.prayers.add(p) : r.prayers.remove(p);
+                              _apply(context);
+                            },
+                          ),
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 8, 16, 14),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(tx('Ne zaman?'), style: t.titleMedium),
+                              const SizedBox(height: 8),
+                              Wrap(
+                                spacing: 8,
+                                runSpacing: 8,
+                                children: [
+                                  for (final m in const [0, 10, 15, 30])
+                                    ChoiceChip(
+                                      label: Text(
+                                        m == 0
+                                            ? tx('Vakit girince')
+                                            : tx('{0} dk önce', [m]),
+                                        style: t.titleSmall,
+                                      ),
+                                      selected: r.minutesBefore == m,
+                                      onSelected: (_) {
+                                        r.minutesBefore = m;
+                                        _apply(context);
+                                      },
+                                    ),
+                                ],
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
-              ),
-              if (r.prayerOn) ...[
+              if (r.prayerOn && !medicinesOnly) ...[
                 const SizedBox(height: 12),
                 _EzanPicker(r: r, onChanged: () => _apply(context)),
               ],
-              const SizedBox(height: 12),
-              _NotificationCheck(r: r),
-              const SizedBox(height: 16),
+              if (!medicinesOnly) ...[
+                const SizedBox(height: 12),
+                _NotificationCheck(r: r),
+                const SizedBox(height: 16),
+              ],
               Row(
                 children: [
                   const Icon(Icons.medication_rounded, size: 32),
@@ -519,6 +528,10 @@ class RemindersScreen extends StatelessWidget {
                 icon: const Icon(Icons.add_rounded, size: 30),
                 label: Text(tx('İlaç Ekle')),
               ),
+              if (medicinesOnly) ...[
+                const SizedBox(height: 14),
+                _NotificationCheck(r: r),
+              ],
               const SizedBox(height: 14),
               NoticeBox(
                 text: tx(

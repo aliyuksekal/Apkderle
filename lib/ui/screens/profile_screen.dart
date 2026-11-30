@@ -11,7 +11,6 @@ import '../widgets.dart';
 import 'city_picker_screen.dart';
 import 'language_screen.dart';
 import 'pro_screens.dart';
-import 'voice_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -49,6 +48,13 @@ class ProfileScreen extends StatelessWidget {
                 _Card(
                   children: [
                     _sectionTitle(context, tx('Pro Özellikler')),
+                    _proTile(
+                      context,
+                      Icons.medication_rounded,
+                      tx('İlaçlarım'),
+                      tx('İlaç ekle, saatinde alarm kur'),
+                      const RemindersScreen(medicinesOnly: true),
+                    ),
                     _proTile(
                       context,
                       Icons.notifications_active_rounded,
@@ -161,21 +167,6 @@ class ProfileScreen extends StatelessWidget {
                         label: (v) => v.label,
                         onPick: s.setReadingSpeed,
                       ),
-                    ),
-                    ListTile(
-                      leading: const Icon(
-                        Icons.record_voice_over_rounded,
-                        size: 32,
-                      ),
-                      title: Text(tx('Hoca Sesi')),
-                      subtitle: Text(
-                        s.ttsVoice.isEmpty ? tx('Otomatik') : tx('Seçili ses'),
-                      ),
-                      trailing: const Icon(
-                        Icons.chevron_right_rounded,
-                        size: 32,
-                      ),
-                      onTap: () => _push(context, const VoiceScreen()),
                     ),
                     SwitchListTile(
                       secondary: const Icon(Icons.vibration_rounded, size: 32),
@@ -720,7 +711,7 @@ class AboutScreen extends StatelessWidget {
           padding: const EdgeInsets.all(20),
           children: [
             Text(tx('Sesli İmam'), style: t.headlineMedium),
-            p(tx('Sürüm {0}', ['0.6.1'])),
+            p(tx('Sürüm {0}', ['0.6.2'])),
             h(tx('Namaz vakitleri')),
             p(kMethodDescription),
             h(tx('Namaz rehberi')),

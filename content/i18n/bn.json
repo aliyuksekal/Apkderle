@@ -453,5 +453,7 @@
 "Şehir seçmek için uygulamayı açın": "শহর বেছে নিতে অ্যাপটি খুলুন",
 "Ezan — Muhsin Kara": "আজান — মুহসিন কারা",
 "Ezan tam çalar; susturmak için bildirimi kaydırın. İlaç hatırlatmaları ezanla değil, kısa bildirim sesiyle gelir.": "আজান পুরো বাজে; থামাতে বিজ্ঞপ্তিটি সোয়াইপ করুন। ওষুধের রিমাইন্ডার আজান নয়, ছোট বিজ্ঞপ্তির শব্দে আসে।",
-"Sabah ezanı — {0}": "ফজরের আজান — {0}"
+"Sabah ezanı — {0}": "ফজরের আজান — {0}",
+"İlaç Hatırlatma": "ওষুধের রিমাইন্ডার",
+"İlaç ekle, saatinde alarm kur": "ওষুধ যোগ করুন, সময়মতো অ্যালার্ম দিন"
 }

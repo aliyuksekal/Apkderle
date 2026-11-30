@@ -453,5 +453,7 @@
 "Şehir seçmek için uygulamayı açın": "شہر منتخب کرنے کے لیے ایپ کھولیں",
 "Ezan — Muhsin Kara": "اذان — محسن قارا",
 "Ezan tam çalar; susturmak için bildirimi kaydırın. İlaç hatırlatmaları ezanla değil, kısa bildirim sesiyle gelir.": "اذان مکمل بجتی ہے؛ خاموش کرنے کے لیے اطلاع کو سوائپ کریں۔ دوا کی یاد دہانی اذان کے بجائے مختصر اطلاعی آواز سے آتی ہے۔",
-"Sabah ezanı — {0}": "فجر کی اذان — {0}"
+"Sabah ezanı — {0}": "فجر کی اذان — {0}",
+"İlaç Hatırlatma": "دوا کی یاد دہانی",
+"İlaç ekle, saatinde alarm kur": "دوا شامل کریں، وقت پر الارم لگائیں"
 }
