@@ -84,4 +84,16 @@
         android:textColor="#FFFFFF"
         android:textSize="15sp"
         android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/w_promo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:gravity="center"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textColor="#E8C25A"
+        android:textSize="13sp"
+        android:visibility="gone" />
 </LinearLayout>

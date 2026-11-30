@@ -36,8 +36,20 @@ class MainActivity : FlutterActivity() {
     private var audio: AssetAudio? = null
     private var speaker: Speaker? = null
 
+    /** Widget'tan "Pro ekranını aç" isteği (yalnızca bilinen değer). */
+    private var pendingOpen: String? = null
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        if (intent.getStringExtra("open") == "premium") {
+            channel?.invokeMethod("openScreen", "premium")
+        }
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        if (intent?.getStringExtra("open") == "premium") pendingOpen = "premium"
         val messenger = flutterEngine.dartExecutor.binaryMessenger
 
         channel = MethodChannel(messenger, "namaz/native").also { ch ->
@@ -60,6 +72,18 @@ class MainActivity : FlutterActivity() {
                             call.argument<Int>("token") ?: 0,
                         )
                         result.success(ok)
+                    }
+                    "takeOpenRequest" -> {
+                        result.success(pendingOpen)
+                        pendingOpen = null
+                    }
+                    "openSubscriptions" -> {
+                        val url = "https://play.google.com/store/account/subscriptions" +
+                            "?sku=sesli_imam_pro&package=" + packageName
+                        try {
+                            startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                        } catch (_: Exception) {}
+                        result.success(null)
                     }
                     "widgetUpdate" -> {
                         PrayerWidget.save(applicationContext, call.argument<String>("json") ?: "{}")

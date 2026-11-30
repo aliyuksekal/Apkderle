@@ -140,6 +140,23 @@ class PrayerWidget : AppWidgetProvider() {
             }
             if (upcoming != null) nextWake = minOf(nextWake, upcoming.getLong("t") + 1000)
 
+            // Pro tanıtım satırı: dokununca uygulama Pro ekranıyla açılır.
+            val promo = data?.optString("promo")?.takeIf { it.isNotEmpty() && it != "null" }
+            if (promo != null) {
+                v.setTextViewText(R.id.w_promo, promo)
+                v.setViewVisibility(R.id.w_promo, View.VISIBLE)
+                val pro = ctx.packageManager.getLaunchIntentForPackage(ctx.packageName)
+                    ?.putExtra("open", "premium")
+                if (pro != null) {
+                    v.setOnClickPendingIntent(
+                        R.id.w_promo,
+                        PendingIntent.getActivity(ctx, 7302, pro, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT),
+                    )
+                }
+            } else {
+                v.setViewVisibility(R.id.w_promo, View.GONE)
+            }
+
             mgr.updateAppWidget(ids, v)
 
             // Bir sonraki değişim anında kendini yenile (pil dostu, kesin olmayan alarm).

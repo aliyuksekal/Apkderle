@@ -115,9 +115,27 @@ List<PlannedNotification> planNotifications({
   required ReminderSettings r,
   required Place? place,
   required DateTime nowUtc,
+  DateTime? trialEndUtc,
   int days = 14,
 }) {
   final out = <PlannedNotification>[];
+  // Ücretsiz deneme bitmeden bir gün önce dürüst hatırlatma.
+  if (trialEndUtc != null) {
+    final at = trialEndUtc.subtract(const Duration(days: 1));
+    if (at.isAfter(nowUtc)) {
+      out.add(
+        PlannedNotification(
+          9000,
+          at,
+          tx('Ücretsiz deneme yarın bitiyor'),
+          tx(
+            'Devam etmek istemezseniz Google Play > Abonelikler bölümünden iptal edebilirsiniz.',
+          ),
+          'ilac',
+        ),
+      );
+    }
+  }
   if (r.prayerOn && place != null) {
     final localNow = place.nowLocal(nowUtc);
     for (var d = 0; d < days; d++) {
@@ -365,6 +383,7 @@ class ReminderScheduler {
     required ReminderSettings r,
     required Place? place,
     required bool enabled,
+    DateTime? trialEndUtc,
   }) async {
     try {
       await _init();
@@ -378,6 +397,7 @@ class ReminderScheduler {
         r: r,
         place: place,
         nowUtc: DateTime.now().toUtc(),
+        trialEndUtc: trialEndUtc,
       )) {
         await _plugin.zonedSchedule(
           id: n.id,

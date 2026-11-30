@@ -19,6 +19,7 @@ Map<String, Object?> buildWidgetData({
   required ZikrCounter zikr,
   required List<Medicine> medicines,
   required DateTime nowUtc,
+  bool showPromo = false,
   int days = 7,
 }) {
   final prayers = <Map<String, Object?>>[];
@@ -71,6 +72,8 @@ Map<String, Object?> buildWidgetData({
     'meds': meds.take(60).toList(),
     'zikr': {'name': tx(zikr.name), 'count': zikr.count, 'target': zikr.target},
     'rtl': I18n.lang.rtl,
+    // Pro olmayanlarda küçük, sabit tanıtım satırı (reklam değil).
+    'promo': showPromo ? tx('⭐ Sesli İmam Pro — 7 gün ücretsiz dene') : null,
     'labels': {
       'app': tx('Sesli İmam'),
       'zikr': tx('Zikir'),
@@ -129,6 +132,7 @@ class WidgetSync {
       zikr: z,
       medicines: (_premium?.call() ?? false) ? r.medicines : const [],
       nowUtc: DateTime.now().toUtc(),
+      showPromo: !(_premium?.call() ?? false),
     );
     try {
       await _ch.invokeMethod('widgetUpdate', {'json': jsonEncode(data)});

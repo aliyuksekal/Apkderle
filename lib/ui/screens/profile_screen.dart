@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../core/native.dart';
 import '../../core/place.dart';
 import '../../core/prayer_times.dart';
+import '../../core/premium.dart';
 import '../../core/settings.dart';
 import '../../core/vibration_patterns.dart';
 import '../app_scope.dart';
@@ -554,7 +555,7 @@ class PremiumScreen extends StatelessWidget {
         ),
       ),
       (
-        Icons.notifications_active_rounded,
+        Icons.medication_rounded,
         tx('Namaz + İlaç Hatırlatma'),
         tx('Vakit girince ve ilaç saatinde bildirim.'),
       ),
@@ -577,11 +578,6 @@ class PremiumScreen extends StatelessWidget {
         tx('Reklamsız kullanım'),
         tx('Hiçbir ekranda reklam görünmez.'),
       ),
-      (
-        Icons.all_inclusive_rounded,
-        tx('Tek seferlik ödeme'),
-        tx('Abonelik yok. Aynı Google hesabıyla yeni telefonda da geçerli.'),
-      ),
     ];
 
     return Scaffold(
@@ -596,7 +592,7 @@ class PremiumScreen extends StatelessWidget {
                 store.isPremium
                     ? Icons.verified_rounded
                     : Icons.workspace_premium_rounded,
-                size: 80,
+                size: 72,
                 color: cs.secondary,
               ),
               Text(
@@ -604,6 +600,16 @@ class PremiumScreen extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: t.headlineMedium,
               ),
+              if (!store.isPremium) ...[
+                const SizedBox(height: 6),
+                Text(
+                  tx(
+                    'Annenize, babanıza hediye edin; namazlarını kendi başlarına kılsınlar.',
+                  ),
+                  textAlign: TextAlign.center,
+                  style: t.titleMedium,
+                ),
+              ],
               if (fromGuide && !store.isPremium) ...[
                 const SizedBox(height: 12),
                 NoticeBox(
@@ -616,11 +622,11 @@ class PremiumScreen extends StatelessWidget {
               const SizedBox(height: 12),
               for (final p in perks)
                 Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  padding: const EdgeInsets.symmetric(vertical: 7),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(p.$1, size: 36, color: cs.secondary),
+                      Icon(p.$1, size: 34, color: cs.secondary),
                       const SizedBox(width: 14),
                       Expanded(
                         child: Column(
@@ -634,8 +640,8 @@ class PremiumScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-              const SizedBox(height: 16),
-              if (store.isPremium)
+              const SizedBox(height: 14),
+              if (store.isPremium) ...[
                 FilledButton.icon(
                   style: FilledButton.styleFrom(
                     minimumSize: const Size.fromHeight(72),
@@ -643,30 +649,55 @@ class PremiumScreen extends StatelessWidget {
                   onPressed: () => Navigator.of(context).pop(),
                   icon: const Icon(Icons.check_rounded, size: 32),
                   label: Text(tx('Tamam')),
-                )
-              else ...[
-                FilledButton(
-                  style: FilledButton.styleFrom(
-                    minimumSize: const Size.fromHeight(80),
-                    backgroundColor: cs.secondary,
-                    foregroundColor: cs.onSecondary,
-                    textStyle: t.headlineSmall,
+                ),
+                const SizedBox(height: 10),
+                OutlinedButton.icon(
+                  onPressed: NativeBridge.instance.openSubscriptions,
+                  icon: const Icon(Icons.manage_accounts_rounded),
+                  label: Text(tx('Aboneliği yönet / iptal et')),
+                ),
+              ] else ...[
+                if (store.monthly == null && store.yearly == null)
+                  FilledButton(
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size.fromHeight(76),
+                      backgroundColor: cs.secondary,
+                      foregroundColor: cs.onSecondary,
+                      textStyle: t.headlineSmall,
+                    ),
+                    onPressed: store.busy ? null : () => store.buy(null),
+                    child: Text(tx('Pro Paketi Satın Al')),
                   ),
-                  onPressed: store.busy ? null : store.buy,
-                  child: store.busy
-                      ? const SizedBox(
-                          width: 32,
-                          height: 32,
-                          child: CircularProgressIndicator(strokeWidth: 3),
-                        )
-                      : Text(
-                          store.product == null
-                              ? tx('Pro Paketi Satın Al')
-                              : tx('Pro Paketi Al — {0}', [
-                                  store.product!.price,
-                                ]),
-                          textAlign: TextAlign.center,
-                        ),
+                if (store.yearly != null)
+                  _PlanCard(
+                    plan: store.yearly!,
+                    monthly: store.monthly,
+                    busy: store.busy,
+                    highlight: true,
+                    onBuy: () => store.buy(store.yearly),
+                  ),
+                if (store.monthly != null) ...[
+                  const SizedBox(height: 12),
+                  _PlanCard(
+                    plan: store.monthly!,
+                    busy: store.busy,
+                    onBuy: () => store.buy(store.monthly),
+                  ),
+                ],
+                const SizedBox(height: 12),
+                NoticeBox(
+                  icon: Icons.verified_user_rounded,
+                  text: tx(
+                    'İstediğiniz zaman Google Play\'den iptal edebilirsiniz. Ücretsiz deneme bitmeden iptal ederseniz hiç ücret alınmaz; deneme bitmeden bir gün önce size bildirimle hatırlatırız.',
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  tx(
+                    'Google Play aile paylaşımıyla bir abonelik ailenizde 6 kişiye kadar geçerli.',
+                  ),
+                  textAlign: TextAlign.center,
+                  style: t.bodyMedium,
                 ),
                 const SizedBox(height: 10),
                 OutlinedButton.icon(
@@ -687,6 +718,115 @@ class PremiumScreen extends StatelessWidget {
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Bir abonelik seçeneği: fiyat, deneme, ilk ay indirimi, günlük maliyet.
+class _PlanCard extends StatelessWidget {
+  const _PlanCard({
+    required this.plan,
+    required this.busy,
+    required this.onBuy,
+    this.monthly,
+    this.highlight = false,
+  });
+
+  final PlanOffer plan;
+  final PlanOffer? monthly;
+  final bool busy;
+  final bool highlight;
+  final VoidCallback onBuy;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final cs = Theme.of(context).colorScheme;
+    final symbol = plan.price.replaceAll(RegExp(r'[\d.,\s\u00a0]'), '');
+    final perDay = plan.perDay.toStringAsFixed(2);
+    final perDayText =
+        I18n.lang == AppLang.tr ||
+            I18n.lang == AppLang.de ||
+            I18n.lang == AppLang.fr ||
+            I18n.lang == AppLang.ru
+        ? perDay.replaceAll('.', ',')
+        : perDay;
+    final then = plan.yearly
+        ? tx('Sonra yılda {0}', [plan.price])
+        : plan.introPrice != null
+        ? tx('Sonra ilk ay {0}, ardından ayda {1}', [
+            plan.introPrice,
+            plan.price,
+          ])
+        : tx('Sonra ayda {0}', [plan.price]);
+    int? freeMonths;
+    final m = monthly;
+    if (plan.yearly && m != null && m.priceMicros > 0) {
+      final f = (12 - plan.priceMicros / m.priceMicros).round();
+      if (f >= 1) freeMonths = f;
+    }
+    return Card(
+      color: highlight ? cs.secondaryContainer : cs.surfaceContainerHigh,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+        side: BorderSide(
+          color: highlight ? cs.secondary : cs.outlineVariant,
+          width: highlight ? 2.5 : 1,
+        ),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              plan.yearly ? tx('Yıllık') : tx('Aylık'),
+              style: t.headlineSmall,
+            ),
+            if (freeMonths != null)
+              Text(
+                tx('Aylığa göre {0} ay bedava', [freeMonths]),
+                style: t.titleMedium!.copyWith(
+                  color: cs.primary,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            const SizedBox(height: 4),
+            if (plan.trialDays > 0)
+              Text(
+                tx('İlk {0} gün ücretsiz', [plan.trialDays]),
+                style: t.titleLarge,
+              ),
+            Text(then, style: t.titleMedium),
+            Text(
+              tx('Günde {0}{1} — bir simitten ucuz', [perDayText, symbol]),
+              style: t.bodyMedium,
+            ),
+            const SizedBox(height: 10),
+            FilledButton(
+              style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(64),
+                backgroundColor: highlight ? cs.secondary : null,
+                foregroundColor: highlight ? cs.onSecondary : null,
+                textStyle: t.titleLarge,
+              ),
+              onPressed: busy ? null : onBuy,
+              child: busy
+                  ? const SizedBox(
+                      width: 28,
+                      height: 28,
+                      child: CircularProgressIndicator(strokeWidth: 3),
+                    )
+                  : Text(
+                      plan.trialDays > 0
+                          ? tx('{0} gün ücretsiz dene', [plan.trialDays])
+                          : tx('Abone ol'),
+                      textAlign: TextAlign.center,
+                    ),
+            ),
+          ],
         ),
       ),
     );

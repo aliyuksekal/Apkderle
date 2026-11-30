@@ -25,7 +25,9 @@ class StartActivity : Activity() {
             // bir kopya açılmasın).
             startActivity(
                 Intent(this, MainActivity::class.java)
-                    .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+                    .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                    // Yalnızca bilinen bir değer geçer (widget'taki Pro satırı).
+                    .apply { if (intent?.getStringExtra("open") == "premium") putExtra("open", "premium") },
             )
         }
         finish()

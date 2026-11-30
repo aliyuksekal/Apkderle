@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/ads.dart';
 import '../../core/home_widget.dart';
+import '../../core/native.dart';
 import '../../core/place.dart';
 import '../../core/reminders.dart';
 import '../../main.dart' show adsReady, platformServices;
@@ -38,8 +39,22 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _tick();
       _background();
+      if (platformServices) {
+        NativeBridge.instance.onOpenScreen = _openScreen;
+        NativeBridge.instance.takeOpenRequest().then((s) {
+          if (s != null) _openScreen(s);
+        });
+      }
       context.scopeRead.premium.addListener(_background);
     });
+  }
+
+  void _openScreen(String screen) {
+    if (!mounted || screen != 'premium') return;
+    if (context.scopeRead.premium.isPremium) return;
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => PremiumScreen()));
   }
 
   @override
@@ -94,6 +109,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
       r: scope.reminders,
       place: placeFromSettings(scope.settings),
       enabled: scope.premium.isPremium,
+      trialEndUtc: scope.premium.trialEndUtc,
     );
   }
 
@@ -134,13 +150,25 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
           mainAxisSize: MainAxisSize.min,
           children: [
             ListenableBuilder(
-              listenable: Listenable.merge([adsReady, context.premium]),
-              builder: (context, _) =>
-                  adsReady.value &&
-                      !context.premium.isPremium &&
-                      Ads.tabsWithBanner.contains(index)
-                  ? BannerSlot()
-                  : SizedBox.shrink(),
+              listenable: Listenable.merge([
+                adsReady,
+                context.premium,
+                Ads.homeDismissed,
+              ]),
+              builder: (context, _) {
+                final show =
+                    adsReady.value &&
+                    !context.premium.isPremium &&
+                    Ads.tabsWithBanner.contains(index) &&
+                    !(index == 0 && Ads.homeDismissed.value);
+                if (!show) return const SizedBox.shrink();
+                return BannerSlot(
+                  // Ana sayfadaki reklam X ile bir sonraki açılışa kadar kapanır.
+                  onClose: index == 0
+                      ? () => Ads.homeDismissed.value = true
+                      : null,
+                );
+              },
             ),
             _BottomBar(index: index, onTap: go),
           ],

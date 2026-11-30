@@ -17,6 +17,8 @@ class NativeBridge {
         Speech.instance.onNativeEvent(
           Map<Object?, Object?>.from(call.arguments as Map),
         );
+      } else if (call.method == 'openScreen') {
+        onOpenScreen?.call(call.arguments as String? ?? '');
       } else if (call.method == 'audioEvent') {
         AssetAudio.instance.onNativeEvent(
           Map<Object?, Object?>.from(call.arguments as Map),
@@ -27,6 +29,12 @@ class NativeBridge {
   }
 
   static final NativeBridge instance = NativeBridge._();
+
+  /// Widget'tan gelen "ekran aç" isteği (ör. 'premium').
+  void Function(String screen)? onOpenScreen;
+
+  /// Uygulama widget'tan açıldıysa istenen ekranı bir kez döndürür.
+  Future<String?> takeOpenRequest() => _call<String>('takeOpenRequest');
 
   static const _method = MethodChannel('namaz/native');
   static const _compass = EventChannel('namaz/compass');
@@ -73,6 +81,9 @@ class NativeBridge {
       _call('setCompassLocation', {'lat': lat, 'lng': lng});
 
   Future<void> openAppSettings() => _call('openAppSettings');
+
+  /// Google Play'de bu uygulamanın aboneliği (iptal / değiştir).
+  Future<void> openSubscriptions() => _call('openSubscriptions');
 
   /// Pil tasarrufu ayarları (bildirimler gecikmesin diye).
   Future<void> openBatterySettings() => _call('openBatterySettings');

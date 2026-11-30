@@ -5,6 +5,7 @@ import 'package:namaz_asistani/core/i18n.dart';
 import 'package:namaz_asistani/core/settings.dart';
 import 'package:namaz_asistani/main.dart';
 import 'package:namaz_asistani/ui/screens/guide_screens.dart';
+import 'package:namaz_asistani/ui/screens/home_screen.dart';
 import 'package:namaz_asistani/ui/screens/zikr_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -330,8 +331,14 @@ void main() {
     await tester.scrollUntilVisible(
       btn,
       200,
-      scrollable: find.byType(Scrollable).first,
+      scrollable: find
+          .descendant(
+            of: find.byType(HomeScreen),
+            matching: find.byType(Scrollable),
+          )
+          .first,
     );
+    await tester.pumpAndSettle();
     await tester.tap(btn);
     await tester.pumpAndSettle();
     expect(find.text('İlaçlarım'), findsWidgets);

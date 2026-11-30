@@ -382,6 +382,7 @@ class RemindersScreen extends StatelessWidget {
       r: scope.reminders,
       place: placeFromSettings(scope.settings),
       enabled: scope.premium.isPremium,
+      trialEndUtc: scope.premium.trialEndUtc,
     );
   }
 

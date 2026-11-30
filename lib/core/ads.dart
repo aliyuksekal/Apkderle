@@ -18,7 +18,11 @@ class Ads {
 
   /// Hangi sekmelerde banner görünür. Brifing gereği vakit ekranı (0),
   /// zikirmatik (1) ve namaz rehberinde reklam YOK.
-  static const Set<int> tabsWithBanner = {2, 3};
+  static const Set<int> tabsWithBanner = {0, 2, 3};
+
+  /// Ana sayfa reklamı X ile kapatıldı mı? Uygulama bir sonraki açılışta
+  /// yeniden gösterir (yalnızca bellekte tutulur).
+  static final homeDismissed = ValueNotifier<bool>(false);
 
   static Future<void> init() async {
     try {
@@ -49,7 +53,10 @@ class Ads {
 
 /// Alt kısımdaki küçük reklam alanı. Yüklenemezse hiç yer kaplamaz.
 class BannerSlot extends StatefulWidget {
-  const BannerSlot({super.key});
+  const BannerSlot({super.key, this.onClose});
+
+  /// Verilirse reklamın üstünde, reklamdan ayrı bir "X" düğmesi görünür.
+  final VoidCallback? onClose;
 
   @override
   State<BannerSlot> createState() => _BannerSlotState();
@@ -114,12 +121,33 @@ class _BannerSlotState extends State<BannerSlot> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            tx('Reklam'),
-            style: Theme.of(context).textTheme.labelSmall!.copyWith(
-              fontSize: 12,
-              color: cs.onSurface.withValues(alpha: .6),
-            ),
+          Row(
+            children: [
+              const Spacer(),
+              Text(
+                tx('Reklam'),
+                style: Theme.of(context).textTheme.labelSmall!.copyWith(
+                  fontSize: 12,
+                  color: cs.onSurface.withValues(alpha: .6),
+                ),
+              ),
+              Expanded(
+                child: widget.onClose == null
+                    ? const SizedBox.shrink()
+                    : Align(
+                        alignment: AlignmentDirectional.centerEnd,
+                        // Reklamın dışında, üst satırda: kapatırken reklama
+                        // yanlışlıkla dokunulmaz.
+                        child: IconButton(
+                          tooltip: tx('Reklamı kapat'),
+                          visualDensity: VisualDensity.compact,
+                          iconSize: 24,
+                          icon: const Icon(Icons.close_rounded),
+                          onPressed: widget.onClose,
+                        ),
+                      ),
+              ),
+            ],
           ),
           SizedBox(
             width: ad.size.width.toDouble(),
