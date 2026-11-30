@@ -1,0 +1,38 @@
+name: Niyet Sesleri (çok dilli)
+on:
+  workflow_dispatch:
+    inputs:
+      langs:
+        description: 'Diller (JSON dizi)'
+        default: '["en","ar","id","ms","ur","de","fr","ru"]'
+jobs:
+  ses:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: ${{ fromJSON(github.event.inputs.langs) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Kurulum
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu chatterbox-tts faster-whisper
+      - name: Üret
+        run: python tools/voice/gen_niyet.py ${{ matrix.lang }} out
+      - name: Hoca sesi ayarı (gürültüsüz, sıcak ton, hafif yankı) ve mp3
+        run: |
+          mkdir -p mp3
+          for f in out/niyet_*.wav; do
+            n=$(basename "$f" .wav)
+            ffmpeg -nostdin -v error -y -i "$f" -af "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.15,areverse,highpass=f=75,equalizer=f=160:t=q:w=1:g=2.5,deesser,acompressor=threshold=-22dB:ratio=3:attack=10:release=150:makeup=2,aecho=0.85:0.6:45|85:0.14|0.08,loudnorm=I=-16:TP=-1.5:LRA=7" -ar 44100 -ac 1 -c:a libmp3lame -b:a 64k "mp3/$n.mp3"
+          done
+          cp out/rapor_*.json mp3/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: niyet-${{ matrix.lang }}
+          path: mp3/

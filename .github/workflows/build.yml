@@ -3,6 +3,7 @@ name: APK Derle
 on:
   push:
     branches: [main]
+    paths-ignore: ['tools/**', '.github/workflows/voice.yml']
   workflow_dispatch:
 
 permissions:
