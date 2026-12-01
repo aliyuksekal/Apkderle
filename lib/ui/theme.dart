@@ -18,6 +18,10 @@ class Palette {
   static const nightText = Color(0xFFF6EDD6);
 }
 
+/// Roboto'da olmayan Arap harfleri için yedek yazı tipi. Urduca'da Android'in
+/// kendi seçtiği Nastaliq, büyük yazıda satırları üst üste bindiriyor.
+const kFontFallback = ['NotoNaskhArabic'];
+
 TextTheme _text(Color c) => TextTheme(
   displaySmall: TextStyle(
     fontSize: 40,
@@ -96,7 +100,7 @@ TextTheme _text(Color c) => TextTheme(
     fontWeight: FontWeight.w600,
     color: c,
   ),
-);
+).apply(fontFamilyFallback: kFontFallback);
 
 ThemeData _base(ColorScheme cs, Color text, Color scaffold) {
   final t = _text(text);
@@ -105,6 +109,7 @@ ThemeData _base(ColorScheme cs, Color text, Color scaffold) {
   return ThemeData(
     useMaterial3: true,
     fontFamily: 'Roboto',
+    fontFamilyFallback: kFontFallback,
     colorScheme: cs,
     scaffoldBackgroundColor: scaffold,
     textTheme: t,

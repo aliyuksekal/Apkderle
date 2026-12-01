@@ -39,7 +39,13 @@ Future<void> main() async {
       ?..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: Text(m, style: const TextStyle(fontSize: 20)),
+          content: Text(
+            m,
+            style: const TextStyle(
+              fontSize: 20,
+              fontFamilyFallback: kFontFallback,
+            ),
+          ),
           duration: const Duration(seconds: 6),
         ),
       ),
@@ -153,7 +159,11 @@ class _ErrorBox extends StatelessWidget {
             'Bir hata oluştu. Lütfen bu ekranın görüntüsünü geliştiriciye gönderin.\n\n{0}',
             [text],
           ),
-          style: const TextStyle(color: Color(0xFF13241D), fontSize: 14),
+          style: const TextStyle(
+            color: Color(0xFF13241D),
+            fontSize: 14,
+            fontFamilyFallback: kFontFallback,
+          ),
         ),
       ),
     ),

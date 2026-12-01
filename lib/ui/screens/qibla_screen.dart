@@ -1,3 +1,4 @@
+import '../theme.dart';
 import '../../core/i18n.dart';
 import 'dart:async';
 import 'dart:math' as math;
@@ -294,6 +295,7 @@ class _DialPainter extends CustomPainter {
             fontSize: r * .16,
             fontWeight: FontWeight.w800,
             color: l == north ? cs.secondary : cs.onPrimary,
+            fontFamilyFallback: kFontFallback,
           ),
         ),
         textDirection: TextDirection.ltr,
