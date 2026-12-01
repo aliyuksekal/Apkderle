@@ -397,7 +397,7 @@ class _TimeTile extends StatelessWidget {
     };
     return Semantics(
       label:
-          '${name.label} ${hhmm(time)}${name.isPrayer ? '' : ', güneş doğuşu, namaz vakti değildir'}${highlighted ? ', sıradaki vakit' : ''}',
+          '${name.label} ${hhmm(time)}${name.isPrayer ? '' : tx(', güneş doğuşu, namaz vakti değildir')}${highlighted ? tx(', sıradaki vakit') : ''}',
       excludeSemantics: true,
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),

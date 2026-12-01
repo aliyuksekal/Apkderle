@@ -473,5 +473,11 @@
 "{0} gün ücretsiz dene": "Try {0} days free",
 "Abone ol": "Subscribe",
 "Ücretsiz deneme yarın bitiyor": "Your free trial ends tomorrow",
-"Devam etmek istemezseniz Google Play > Abonelikler bölümünden iptal edebilirsiniz.": "If you don't want to continue, you can cancel in Google Play > Subscriptions."
+"Devam etmek istemezseniz Google Play > Abonelikler bölümünden iptal edebilirsiniz.": "If you don't want to continue, you can cancel in Google Play > Subscriptions.",
+"yaklaşık {0} dk": "about {0} min",
+", güneş doğuşu, namaz vakti değildir": ", sunrise, not a prayer time",
+", sıradaki vakit": ", next prayer",
+", kılındı": ", prayed",
+", kılmadım": ", not prayed",
+", vakti henüz girmedi": ", time has not started yet"
 }

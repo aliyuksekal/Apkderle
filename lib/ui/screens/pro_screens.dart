@@ -136,7 +136,7 @@ class _MarkButton extends StatelessWidget {
       button: true,
       checked: marked,
       label:
-          '${farz.label}${marked ? ', kılındı' : (started ? ', kılmadım' : ', vakti henüz girmedi')}',
+          '${farz.label}${marked ? tx(', kılındı') : (started ? tx(', kılmadım') : tx(', vakti henüz girmedi'))}',
       excludeSemantics: true,
       child: Material(
         color: marked ? cs.primary : cs.surface,

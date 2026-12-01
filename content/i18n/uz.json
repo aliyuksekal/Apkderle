@@ -473,5 +473,11 @@
 "{0} gün ücretsiz dene": "{0} kun bepul sinab koʻrish",
 "Abone ol": "Obuna boʻlish",
 "Ücretsiz deneme yarın bitiyor": "Bepul sinovingiz ertaga tugaydi",
-"Devam etmek istemezseniz Google Play > Abonelikler bölümünden iptal edebilirsiniz.": "Davom ettirishni istamasangiz, Google Play > Obunalar boʻlimidan bekor qilishingiz mumkin."
+"Devam etmek istemezseniz Google Play > Abonelikler bölümünden iptal edebilirsiniz.": "Davom ettirishni istamasangiz, Google Play > Obunalar boʻlimidan bekor qilishingiz mumkin.",
+"yaklaşık {0} dk": "taxminan {0} daqiqa",
+", güneş doğuşu, namaz vakti değildir": ", quyosh chiqishi, namoz vaqti emas",
+", sıradaki vakit": ", keyingi namoz",
+", kılındı": ", oʻqildi",
+", kılmadım": ", oʻqimadim",
+", vakti henüz girmedi": ", vaqti hali kirmadi"
 }

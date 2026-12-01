@@ -473,5 +473,11 @@
 "{0} gün ücretsiz dene": "{0} দিন বিনামূল্যে চেষ্টা করুন",
 "Abone ol": "সাবস্ক্রাইব করুন",
 "Ücretsiz deneme yarın bitiyor": "আপনার বিনামূল্যে ট্রায়াল আগামীকাল শেষ হবে",
-"Devam etmek istemezseniz Google Play > Abonelikler bölümünden iptal edebilirsiniz.": "চালিয়ে যেতে না চাইলে গুগল প্লে > সাবস্ক্রিপশন থেকে বাতিল করতে পারেন।"
+"Devam etmek istemezseniz Google Play > Abonelikler bölümünden iptal edebilirsiniz.": "চালিয়ে যেতে না চাইলে গুগল প্লে > সাবস্ক্রিপশন থেকে বাতিল করতে পারেন।",
+"yaklaşık {0} dk": "প্রায় {0} মিনিট",
+", güneş doğuşu, namaz vakti değildir": ", সূর্যোদয়, নামাজের ওয়াক্ত নয়",
+", sıradaki vakit": ", পরবর্তী নামাজ",
+", kılındı": ", আদায় করা হয়েছে",
+", kılmadım": ", আদায় করিনি",
+", vakti henüz girmedi": ", ওয়াক্ত এখনো শুরু হয়নি"
 }

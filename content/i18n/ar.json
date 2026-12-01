@@ -473,5 +473,11 @@
 "{0} gün ücretsiz dene": "جرّب {0} أيام مجانًا",
 "Abone ol": "اشترك",
 "Ücretsiz deneme yarın bitiyor": "تنتهي تجربتك المجانية غدًا",
-"Devam etmek istemezseniz Google Play > Abonelikler bölümünden iptal edebilirsiniz.": "إذا لم ترغب في المتابعة يمكنك الإلغاء من Google Play > الاشتراكات."
+"Devam etmek istemezseniz Google Play > Abonelikler bölümünden iptal edebilirsiniz.": "إذا لم ترغب في المتابعة يمكنك الإلغاء من Google Play > الاشتراكات.",
+"yaklaşık {0} dk": "حوالي {0} دقيقة",
+", güneş doğuşu, namaz vakti değildir": "، الشروق، ليس وقت صلاة",
+", sıradaki vakit": "، الصلاة التالية",
+", kılındı": "، تمت الصلاة",
+", kılmadım": "، لم أصلِّ",
+", vakti henüz girmedi": "، لم يدخل الوقت بعد"
 }

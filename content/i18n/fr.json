@@ -473,5 +473,11 @@
 "{0} gün ücretsiz dene": "Essayer gratuitement {0} jours",
 "Abone ol": "S'abonner",
 "Ücretsiz deneme yarın bitiyor": "Votre essai gratuit se termine demain",
-"Devam etmek istemezseniz Google Play > Abonelikler bölümünden iptal edebilirsiniz.": "Si vous ne souhaitez pas continuer, vous pouvez annuler dans Google Play > Abonnements."
+"Devam etmek istemezseniz Google Play > Abonelikler bölümünden iptal edebilirsiniz.": "Si vous ne souhaitez pas continuer, vous pouvez annuler dans Google Play > Abonnements.",
+"yaklaşık {0} dk": "environ {0} min",
+", güneş doğuşu, namaz vakti değildir": ", lever du soleil, pas une heure de prière",
+", sıradaki vakit": ", prochaine prière",
+", kılındı": ", priée",
+", kılmadım": ", pas priée",
+", vakti henüz girmedi": ", l'heure n'a pas encore commencé"
 }

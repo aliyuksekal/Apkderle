@@ -344,7 +344,7 @@ class _GuidePrepScreenState extends State<GuidePrepScreen> {
             for (final u in widget.units) Text(u.label, style: t.titleLarge),
             const SizedBox(height: 6),
             Text(
-              '${s.madhab.label} • ${s.readingSpeed.label}${steps.isEmpty ? '' : ' • yaklaşık $minutes dk'}',
+              '${s.madhab.label} • ${s.readingSpeed.label}${steps.isEmpty ? '' : ' • ${tx('yaklaşık {0} dk', [minutes])}'}',
               style: t.titleMedium,
             ),
             const SizedBox(height: 12),

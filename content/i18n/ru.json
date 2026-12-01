@@ -473,5 +473,11 @@
 "{0} gün ücretsiz dene": "Попробовать {0} дней бесплатно",
 "Abone ol": "Подписаться",
 "Ücretsiz deneme yarın bitiyor": "Ваш бесплатный период заканчивается завтра",
-"Devam etmek istemezseniz Google Play > Abonelikler bölümünden iptal edebilirsiniz.": "Если не хотите продолжать, отмените в Google Play > Подписки."
+"Devam etmek istemezseniz Google Play > Abonelikler bölümünden iptal edebilirsiniz.": "Если не хотите продолжать, отмените в Google Play > Подписки.",
+"yaklaşık {0} dk": "около {0} мин",
+", güneş doğuşu, namaz vakti değildir": ", восход солнца, не время намаза",
+", sıradaki vakit": ", следующий намаз",
+", kılındı": ", совершён",
+", kılmadım": ", не совершён",
+", vakti henüz girmedi": ", время ещё не наступило"
 }
