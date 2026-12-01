@@ -241,7 +241,11 @@ class _Body extends StatelessWidget {
                   child: OutlinedButton.icon(
                     onPressed: z.count == 0 ? null : z.undo,
                     icon: const Icon(Icons.undo_rounded, size: 28),
-                    label: Text(tx('Geri Al')),
+                    // Uzun tek kelimeler (Urungkan, Rückgängig) ortadan bölünmesin, küçülsün.
+                    label: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(tx('Geri Al')),
+                    ),
                   ),
                 ),
                 const SizedBox(width: 16),
@@ -263,7 +267,11 @@ class _Body extends StatelessWidget {
                             }
                           },
                     icon: const Icon(Icons.restart_alt_rounded, size: 28),
-                    label: Text(tx('Sıfırla')),
+                    // Uzun tek kelimeler (Urungkan, Rückgängig) ortadan bölünmesin, küçülsün.
+                    label: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(tx('Sıfırla')),
+                    ),
                   ),
                 ),
               ],
