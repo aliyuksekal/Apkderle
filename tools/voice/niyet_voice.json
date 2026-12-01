@@ -236,5 +236,15 @@
    "kaza_yatsi_farz": "Niyat qildim Alloh roziligi uchun qazo bo'lgan birinchi xufton namozining farzini o'qishga",
    "kaza_yatsi_vitir": "Niyat qildim Alloh roziligi uchun qazo bo'lgan birinchi vitr namozini o'qishga"
   }
+ },
+ "tesbihat": {
+  "model": "tr",
+  "texts": {
+   "estagfirullah": "Estağfirullah",
+   "entesselam": "Allahümme entesselâm ve minkesselâm, tebârekte yâ zelcelâli vel ikrâm",
+   "subhanallah": "Sübhânallah",
+   "elhamdulillah": "Elhamdülillah",
+   "tevhid": "Lâ ilâhe illallâhu vahdehû lâ şerîke leh, lehül mülkü ve lehül hamdü ve hüve alâ külli şey'in kadîr"
+  }
  }
 }
