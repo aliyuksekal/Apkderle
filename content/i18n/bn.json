@@ -38,7 +38,7 @@
 "Sıradaki: {0}": "পরবর্তী: {0}",
 "Konumum": "আমার অবস্থান",
 "Vitir": "বিতর",
-"İmsak": "সাহরির শেষ (ইমসাক)",
+"İmsak": "সাহরি শেষ",
 "Güneş": "সূর্যোদয়",
 "İmsak'a": "ফজর পর্যন্ত",
 "Güneş'e": "সূর্যোদয় পর্যন্ত",
@@ -479,5 +479,6 @@
 ", sıradaki vakit": ", পরবর্তী নামাজ",
 ", kılındı": ", আদায় করা হয়েছে",
 ", kılmadım": ", আদায় করিনি",
-", vakti henüz girmedi": ", ওয়াক্ত এখনো শুরু হয়নি"
+", vakti henüz girmedi": ", ওয়াক্ত এখনো শুরু হয়নি",
+"Fatiha ve sureleri Hafız Mahmud Halil el-Husarî okur. Tekbir, tesbih, selam ve namaz dualarını hocamız kendi sesiyle okur; niyet telefonun konuşma sesiyle okunur.": "ফাতিহা ও সূরাগুলো পড়েন হাফেজ মাহমুদ খলিল আল-হুসারি। তাকবির, তাসবিহ, সালাম ও নামাজের দোয়াগুলো আমাদের ইমাম নিজ কণ্ঠে পড়েন; নিয়ত ফোনের কণ্ঠে পড়া হয়।"
 }

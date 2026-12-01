@@ -372,7 +372,11 @@ class _GuidePrepScreenState extends State<GuidePrepScreen> {
             ],
             NoticeBox(
               icon: Icons.volume_up_rounded,
-              text: hasAudio
+              text: hasAudio && !I18n.lang.hasNiyetVoice
+                  ? tx(
+                      'Fatiha ve sureleri Hafız Mahmud Halil el-Husarî okur. Tekbir, tesbih, selam ve namaz dualarını hocamız kendi sesiyle okur; niyet telefonun konuşma sesiyle okunur.',
+                    )
+                  : hasAudio
                   ? tx(
                       'Fatiha ve sureleri Hafız Mahmud Halil el-Husarî okur. Niyet, tekbir, tesbih, selam ve namaz dualarını hocamız kendi sesiyle okur.',
                     )
