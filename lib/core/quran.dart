@@ -245,13 +245,22 @@ class QuranPlayer extends ChangeNotifier {
     final arabic = mode != QuranMode.meal || !Quran.hasMeal;
     final meal = mode != QuranMode.arabic && Quran.hasMeal;
     try {
-      // Fatiha ve Tevbe dışında sure başında besmele.
-      if (arabic && from == 0 && surah.n != 1 && surah.n != 9) {
-        final b = await files.path(1, 1);
-        if (b != null && run == _run) {
-          current = 0;
-          notifyListeners();
-          if (!await AssetAudio.instance.play([b], speed: speed)) return;
+      // Okumaya başlarken önce eûzü, sonra besmele (her başlangıçta,
+      // ortadan başlansa da). Tevbe suresinde besmele çekilmez; Fatiha'nın
+      // ilk ayeti zaten besmeledir.
+      if (arabic) {
+        final opening = <String>['content/audio/husary/euzu.mp3'];
+        final besmele = surah.n != 9 && !(surah.n == 1 && from == 0);
+        if (besmele) {
+          final b = await files.path(1, 1);
+          if (b != null) opening.add(b);
+        }
+        if (run != _run) return;
+        current = from;
+        notifyListeners();
+        for (final o in opening) {
+          if (run != _run) return;
+          if (!await AssetAudio.instance.play([o], speed: speed)) return;
         }
       }
       for (var i = from; i < ayahs.length; i++) {

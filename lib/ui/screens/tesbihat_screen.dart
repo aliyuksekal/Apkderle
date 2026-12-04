@@ -58,7 +58,7 @@ List<TesbihatItem> tesbihatItems() => [
   TesbihatItem(
     tx('Allâhu Ekber'),
     tx('Allah en büyüktür.'),
-    'content/audio/hoca/tekbir.mp3',
+    'content/audio/hoca/tesbihat_allahuekber.mp3',
     33,
   ),
   TesbihatItem(
@@ -115,9 +115,11 @@ class _TesbihatScreenState extends State<TesbihatScreen> {
       for (var c = 1; c <= it.count; c++) {
         if (_stopped || !mounted) return;
         setState(() => count = c);
+        // Sayılan kısa kelimeler doğal hızında okunur; hızlandırınca
+        // "Sübhânallah" gibi kısa kayıtlar bozuk duyuluyor.
         final ok = await AssetAudio.instance.play([
           it.audio,
-        ], speed: it.count > 1 ? rate * 1.1 : rate);
+        ], speed: it.count > 1 ? 1.0 : rate);
         if (!ok) {
           // Ses yoksa (sessiz telefon vb.) sayım yine ilerlesin.
           await Future<void>.delayed(const Duration(milliseconds: 900));
