@@ -4,6 +4,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../core/ads.dart';
+import '../../core/esma.dart';
 import '../../core/home_widget.dart';
 import '../../core/native.dart';
 import '../../core/place.dart';
@@ -12,6 +13,7 @@ import '../../main.dart' show adsReady, platformServices;
 import '../app_scope.dart';
 import 'pro_screens.dart';
 
+import 'esma_screen.dart';
 import 'home_screen.dart';
 import 'profile_screen.dart';
 import 'qibla_screen.dart';
@@ -39,6 +41,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _tick();
       _background();
+      _esma();
       if (platformServices) {
         NativeBridge.instance.onOpenScreen = _openScreen;
         NativeBridge.instance.takeOpenRequest().then((s) {
@@ -69,6 +72,25 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
     if (state == AppLifecycleState.resumed) {
       _tick();
       _background();
+      _esma();
+    }
+  }
+
+  bool _esmaBusy = false;
+
+  /// Günün ilk açılışında Allah'ın isimlerinden biri (sırayla) 5 saniye.
+  Future<void> _esma() async {
+    if (!mounted || !platformServices || _esmaBusy) return;
+    final s = context.scopeRead.settings;
+    if (!s.dailyEsma) return;
+    _esmaBusy = true;
+    try {
+      await EsmaScreen.maybeShow(
+        context,
+        () => Esma.takeToday(s.prefs, DateTime.now()),
+      );
+    } finally {
+      _esmaBusy = false;
     }
   }
 
@@ -110,7 +132,10 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
       place: placeFromSettings(scope.settings),
       enabled: scope.premium.isPremium,
       trialEndUtc: scope.premium.trialEndUtc,
+      hijriOffset: scope.settings.hijriOffset,
     );
+    // Bildirimler yeniden kurulurken paneldeki vakit kartı da silinir.
+    WidgetSync.instance.push();
   }
 
   @override

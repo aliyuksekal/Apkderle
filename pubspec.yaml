@@ -23,6 +23,7 @@ dependencies:
   in_app_purchase_android: ^0.5.5
   flutter_local_notifications: ^23.0.3
   timezone: ^0.11.2
+  hijri: ^3.0.1
 
 dev_dependencies:
   flutter_test:
@@ -36,6 +37,7 @@ flutter:
     - content/flows/
     - content/audio/husary/
     - content/audio/hoca/
+    - content/quran/
     - content/i18n/
     - assets/img/
   fonts:

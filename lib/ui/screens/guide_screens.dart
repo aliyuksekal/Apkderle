@@ -1,3 +1,4 @@
+import 'tesbihat_screen.dart';
 import '../../core/i18n.dart';
 import 'dart:async';
 
@@ -576,7 +577,7 @@ class _GuideRunScreenState extends State<GuideRunScreen> {
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(builder: (_) => const GuideDoneScreen()),
       );
-    } else {
+    } else if (mounted) {
       setState(() {});
     }
   }
@@ -612,6 +613,8 @@ class _GuideRunScreenState extends State<GuideRunScreen> {
   @override
   void dispose() {
     _stopSub?.cancel();
+    // Kapanırken durdurma bildirimi kapanmış ekranı yenilemeye çalışmasın.
+    runner.removeListener(_onChange);
     if (!_closed) {
       runner.stop();
       _cleanup();
@@ -781,6 +784,18 @@ class GuideDoneScreen extends StatelessWidget {
                 style: t.headlineSmall,
               ),
               const SizedBox(height: 40),
+              if (context.settings.tesbihatAfter) ...[
+                BigActionButton(
+                  icon: Icons.adjust_rounded,
+                  label: tx('Tesbihat Çek'),
+                  subtitle: tx('Hocamızın sesiyle, sayarak'),
+                  gold: true,
+                  onPressed: () => Navigator.of(context).pushReplacement(
+                    MaterialPageRoute(builder: (_) => const TesbihatScreen()),
+                  ),
+                ),
+                const SizedBox(height: 14),
+              ],
               FilledButton.icon(
                 style: FilledButton.styleFrom(
                   minimumSize: const Size.fromHeight(72),

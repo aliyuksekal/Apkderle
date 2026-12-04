@@ -1,3 +1,4 @@
+import '../../core/hijri.dart';
 import '../../core/i18n.dart';
 import 'package:flutter/material.dart';
 
@@ -144,6 +145,72 @@ class ProfileScreen extends StatelessWidget {
                           ThemeMode.dark => tx('Koyu'),
                         },
                         onPick: s.setThemeMode,
+                      ),
+                    ),
+                    SwitchListTile(
+                      secondary: const Icon(
+                        Icons.notifications_rounded,
+                        size: 32,
+                      ),
+                      title: Text(tx('Bildirim panelinde vakit kartı')),
+                      subtitle: Text(
+                        tx('Kalan süre, hicri tarih ve ilaç saati'),
+                      ),
+                      value: s.statusCard,
+                      onChanged: (v) async {
+                        if (v) {
+                          await NativeBridge.instance
+                              .requestNotificationPermission();
+                        }
+                        await s.setStatusCard(v);
+                      },
+                    ),
+                    SwitchListTile(
+                      secondary: const Icon(
+                        Icons.auto_awesome_rounded,
+                        size: 32,
+                      ),
+                      title: Text(tx('Günün Esması')),
+                      subtitle: Text(
+                        tx('Her gün ilk açılışta Allah\'ın bir ismi'),
+                      ),
+                      value: s.dailyEsma,
+                      onChanged: s.setDailyEsma,
+                    ),
+                    SwitchListTile(
+                      secondary: const Icon(Icons.adjust_rounded, size: 32),
+                      title: Text(tx('Namazdan sonra tesbihat')),
+                      value: s.tesbihatAfter,
+                      onChanged: s.setTesbihatAfter,
+                    ),
+                    ListTile(
+                      leading: const Icon(
+                        Icons.calendar_month_rounded,
+                        size: 32,
+                      ),
+                      title: Text(tx('Hicri tarih düzeltmesi')),
+                      subtitle: Text(
+                        '${HDate.of(DateTime.now(), offset: s.hijriOffset).text}'
+                        '${s.hijriOffset == 0 ? '' : ' (${s.hijriOffset > 0 ? '+' : ''}${s.hijriOffset})'}',
+                      ),
+                      trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          IconButton(
+                            tooltip: tx('Bir gün geri'),
+                            iconSize: 30,
+                            onPressed: () =>
+                                s.setHijriOffset(s.hijriOffset - 1),
+                            icon: const Icon(Icons.remove_circle_outline),
+                          ),
+                          IconButton(
+                            tooltip: tx('Bir gün ileri'),
+                            iconSize: 30,
+                            onPressed: () =>
+                                s.setHijriOffset(s.hijriOffset + 1),
+                            icon: const Icon(Icons.add_circle_outline),
+                          ),
+                        ],
                       ),
                     ),
                   ],

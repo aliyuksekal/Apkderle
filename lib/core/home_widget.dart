@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import 'hijri.dart';
 import 'i18n.dart';
 import 'place.dart';
 import 'prayer_times.dart';
@@ -21,27 +22,43 @@ Map<String, Object?> buildWidgetData({
   required DateTime nowUtc,
   bool showPromo = false,
   int days = 7,
+  int hijriOffset = 0,
+  bool statusCard = false,
 }) {
   final prayers = <Map<String, Object?>>[];
+  final hijri = <Map<String, Object?>>[];
   if (place != null) {
     final localNow = place.nowLocal(nowUtc);
     for (var d = 0; d < days; d++) {
+      final date = DateTime.utc(
+        localNow.year,
+        localNow.month,
+        localNow.day + d,
+      );
       final t = PrayerTimes.calculate(
         latitude: place.lat,
         longitude: place.lng,
-        date: DateTime.utc(localNow.year, localNow.month, localNow.day + d),
+        date: date,
         utcOffset: place.utcOffset,
       );
+      final ram = isRamadanOn(date, offset: hijriOffset);
       for (final p in PrayerName.values.where((p) => p.isPrayer)) {
         final at = t[p].subtract(place.utcOffset);
         if (!at.isAfter(nowUtc)) continue;
         prayers.add({
           't': at.millisecondsSinceEpoch,
-          'until': p.dative,
-          'name': p.label,
+          'until': p.dativeR(ram),
+          'name': p.labelR(ram),
           'hm': hhmm(t[p]),
         });
       }
+      // Hicri gün (gece yarısından itibaren) ve varsa mübarek gün/gece.
+      final h = HDate.of(date, offset: hijriOffset);
+      final holy = holyDayOn(date, offset: hijriOffset);
+      hijri.add({
+        't': date.subtract(place.utcOffset).millisecondsSinceEpoch,
+        'text': [h.text, ?holy?.kind.todayLine].join(' • '),
+      });
     }
   }
   final meds = <Map<String, Object?>>[];
@@ -72,6 +89,9 @@ Map<String, Object?> buildWidgetData({
     'meds': meds.take(60).toList(),
     'zikr': {'name': tx(zikr.name), 'count': zikr.count, 'target': zikr.target},
     'rtl': I18n.lang.rtl,
+    'hijri': hijri,
+    // Bildirim panelinde sürekli duran vakit kartı.
+    'card': statusCard,
     // Pro olmayanlarda küçük, sabit tanıtım satırı (reklam değil).
     'promo': showPromo ? tx('⭐ Sesli İmam Pro — 7 gün ücretsiz dene') : null,
     'labels': {
@@ -81,6 +101,7 @@ Map<String, Object?> buildWidgetData({
       'medDue': tx('İlaç vakti!'),
       'at': tx('Vakit {0}'),
       'open': tx('Şehir seçmek için uygulamayı açın'),
+      'card': tx('Vakit kartı'),
     },
   };
 }
@@ -133,6 +154,8 @@ class WidgetSync {
       medicines: (_premium?.call() ?? false) ? r.medicines : const [],
       nowUtc: DateTime.now().toUtc(),
       showPromo: !(_premium?.call() ?? false),
+      hijriOffset: s.hijriOffset,
+      statusCard: s.statusCard,
     );
     try {
       await _ch.invokeMethod('widgetUpdate', {'json': jsonEncode(data)});

@@ -1,3 +1,6 @@
+import '../../core/home_widget.dart';
+import '../../core/hijri.dart';
+import 'quran_screens.dart';
 import '../../core/i18n.dart';
 import 'package:flutter/material.dart';
 
@@ -383,7 +386,9 @@ class RemindersScreen extends StatelessWidget {
       place: placeFromSettings(scope.settings),
       enabled: scope.premium.isPremium,
       trialEndUtc: scope.premium.trialEndUtc,
+      hijriOffset: scope.settings.hijriOffset,
     );
+    WidgetSync.instance.push();
   }
 
   @override
@@ -471,6 +476,61 @@ class RemindersScreen extends StatelessWidget {
               if (r.prayerOn && !medicinesOnly) ...[
                 const SizedBox(height: 12),
                 _EzanPicker(r: r, onChanged: () => _apply(context)),
+              ],
+              if (!medicinesOnly) ...[
+                const SizedBox(height: 12),
+                Card(
+                  color: Theme.of(context).colorScheme.surfaceContainerHigh,
+                  child: Column(
+                    children: [
+                      SwitchListTile(
+                        secondary: const Icon(Icons.nightlight_round, size: 32),
+                        title: Text(tx('Kandil ve bayram hatırlatması')),
+                        subtitle: Text(tx('Mübarek gün ve geceler')),
+                        value: r.holyOn,
+                        onChanged: (v) {
+                          r.holyOn = v;
+                          _apply(context);
+                        },
+                      ),
+                      SwitchListTile(
+                        secondary: const Icon(
+                          Icons.free_breakfast_rounded,
+                          size: 32,
+                        ),
+                        title: Text(tx('Sahur hatırlatması')),
+                        subtitle: Text(tx('Yalnızca Ramazan\'da')),
+                        value: r.sahurOn,
+                        onChanged: (v) {
+                          r.sahurOn = v;
+                          _apply(context);
+                        },
+                      ),
+                      if (r.sahurOn)
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+                          child: Wrap(
+                            spacing: 8,
+                            runSpacing: 8,
+                            children: [
+                              for (final m in const [30, 45, 60, 90])
+                                ChoiceChip(
+                                  label: Text(
+                                    tx('İmsaktan {0} dk önce', [m]),
+                                    style: t.titleSmall,
+                                  ),
+                                  selected: r.sahurMinutes == m,
+                                  onSelected: (_) {
+                                    r.sahurMinutes = m;
+                                    _apply(context);
+                                  },
+                                ),
+                            ],
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
               ],
               if (!medicinesOnly) ...[
                 const SizedBox(height: 12),
@@ -670,6 +730,7 @@ class NineHome extends StatelessWidget {
               final place = placeFromSettings(s);
               String headline = tx('Şehrinizi seçin');
               String sub = '';
+              String hijri = '';
               if (place != null) {
                 final now = place.nowLocal();
                 final today = PrayerTimes.calculate(
@@ -689,8 +750,13 @@ class NineHome extends StatelessWidget {
                   tomorrow: tomorrow,
                   nowLocal: now,
                 );
-                headline = '${n.name.dative} ${formatRemaining(n.remaining)}';
-                sub = '${place.name} • ${n.name.label} ${hhmm(n.time)}';
+                final ram = isRamadanOn(n.time, offset: s.hijriOffset);
+                headline =
+                    '${n.name.dativeR(ram)} ${formatRemaining(n.remaining)}';
+                sub = '${place.name} • ${n.name.labelR(ram)} ${hhmm(n.time)}';
+                final h = HDate.of(now, offset: s.hijriOffset);
+                final holy = holyDayOn(now, offset: s.hijriOffset);
+                hijri = [h.text, ?holy?.kind.todayLine].join('\n');
               }
               return ListView(
                 padding: const EdgeInsets.all(16),
@@ -722,6 +788,14 @@ class NineHome extends StatelessWidget {
                                 color: cs.onPrimary,
                               ),
                             ),
+                          if (hijri.isNotEmpty)
+                            Text(
+                              hijri,
+                              textAlign: TextAlign.center,
+                              style: t.titleMedium!.copyWith(
+                                color: cs.secondary,
+                              ),
+                            ),
                         ],
                       ),
                     ),
@@ -746,6 +820,16 @@ class NineHome extends StatelessWidget {
                     onPressed: () => Navigator.of(
                       context,
                     ).push(MaterialPageRoute(builder: (_) => ZikrScreen())),
+                  ),
+                  const SizedBox(height: 12),
+                  BigActionButton(
+                    icon: Icons.menu_book_rounded,
+                    label: tx('Kur\'an-ı Kerim'),
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const QuranListScreen(),
+                      ),
+                    ),
                   ),
                   const SizedBox(height: 28),
                   Center(

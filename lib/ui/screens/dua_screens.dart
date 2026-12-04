@@ -1,3 +1,4 @@
+import 'tesbihat_screen.dart';
 import '../../core/i18n.dart';
 import 'package:flutter/material.dart';
 
@@ -86,6 +87,15 @@ class _DuaSectionState extends State<DuaSection> {
           builder: (context, _) => Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              BigActionButton(
+                icon: Icons.adjust_rounded,
+                label: tx('Namaz Sonrası Tesbihat'),
+                subtitle: tx('Hocamızın sesiyle, sayarak'),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const TesbihatScreen()),
+                ),
+              ),
+              const SizedBox(height: 14),
               for (final cat in lib.categories) ...[
                 Material(
                   color: cs.surfaceContainerHigh,

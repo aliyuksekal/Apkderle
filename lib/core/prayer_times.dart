@@ -32,6 +32,13 @@ extension PrayerNameX on PrayerName {
 
   /// Güneş doğuşu namaz vakti değildir.
   bool get isPrayer => this != PrayerName.gunes;
+
+  /// Ramazan'da akşam vakti "İftar" olarak gösterilir.
+  String labelR(bool ramadan) =>
+      ramadan && this == PrayerName.aksam ? tx('İftar') : label;
+
+  String dativeR(bool ramadan) =>
+      ramadan && this == PrayerName.aksam ? tx("İftar'a") : dative;
 }
 
 String get kMethodDescription => tx(

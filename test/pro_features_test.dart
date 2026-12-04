@@ -138,9 +138,45 @@ void main() {
       final r = ReminderSettings(await SharedPreferences.getInstance());
       expect(r.prayerOn, isTrue);
       r.prayerOn = false;
+      // Kandil/sahur ayrı ayarlar; onlar da kapalıyken hiç bildirim yok.
+      final only = planNotifications(
+        r: r,
+        place: izmir,
+        nowUtc: DateTime.utc(2026),
+      );
+      expect(only.every((n) => n.id >= 5000 && n.id < 7000), isTrue);
+      r.holyOn = false;
+      r.sahurOn = false;
       expect(
         planNotifications(r: r, place: izmir, nowUtc: DateTime.utc(2026)),
         isEmpty,
+      );
+    });
+
+    test('Ramazan: sahur hatırlatması, iftar ve bayram', () async {
+      final r = ReminderSettings(await SharedPreferences.getInstance());
+      // 2027 Ramazan'ının son günleri (bayram 9 Mart 2027).
+      final plan = planNotifications(
+        r: r,
+        place: izmir,
+        nowUtc: DateTime.utc(2027, 3, 1),
+      );
+      final sahur = plan.where((n) => n.title == 'Sahur vakti').toList();
+      expect(sahur, isNotEmpty);
+      // Sahur imsaktan 45 dk önce, yerel saatle gece.
+      final local = sahur.first.atUtc.add(const Duration(hours: 3));
+      expect(local.hour, inInclusiveRange(4, 6));
+      expect(
+        plan.any((n) => n.title.startsWith('İftar vakti')),
+        isTrue,
+        reason: 'Ramazan akşamı iftar olarak bildirilir',
+      );
+      expect(plan.any((n) => n.title == 'Bugün Ramazan Bayramı'), isTrue);
+      expect(plan.any((n) => n.title == 'Bu gece Kadir Gecesi'), isTrue);
+      // Bayramdan sonra sahur yok.
+      expect(
+        sahur.every((n) => n.atUtc.isBefore(DateTime.utc(2027, 3, 9))),
+        isTrue,
       );
     });
   });

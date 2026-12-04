@@ -81,6 +81,14 @@ class AssetAudio(
     }
 
     private fun setSource(mp: MediaPlayer, path: String) {
+        // Telefona indirilmiş dosya (Kur'an ayetleri). Yalnızca uygulamanın kendi klasörü.
+        if (path.startsWith("/")) {
+            val f = File(path).canonicalFile
+            val own = ctx.filesDir.parentFile?.canonicalPath ?: ""
+            require(own.isNotEmpty() && f.path.startsWith(own)) { "izinsiz yol" }
+            mp.setDataSource(f.path)
+            return
+        }
         if (path.startsWith("raw:")) {
             val id = ctx.resources.getIdentifier(path.removePrefix("raw:"), "raw", ctx.packageName)
             ctx.resources.openRawResourceFd(id).use { afd ->

@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
+import 'hijri.dart';
 import 'place.dart';
 import 'prayer_times.dart';
 
@@ -56,6 +57,13 @@ class ReminderSettings extends ChangeNotifier {
   /// 'bildirim'.
   String ezanSound = 'ezan3';
 
+  /// Kandil, bayram ve mübarek gün hatırlatmaları.
+  bool holyOn = true;
+
+  /// Ramazan'da sahur hatırlatması (imsaktan [sahurMinutes] dk önce).
+  bool sahurOn = true;
+  int sahurMinutes = 45;
+
   void _load() {
     final raw = _p.getString(_k);
     if (raw == null) return;
@@ -64,6 +72,9 @@ class ReminderSettings extends ChangeNotifier {
       prayerOn = m['prayerOn'] as bool? ?? true;
       minutesBefore = m['minutesBefore'] as int? ?? 0;
       ezanSound = m['ezanSound'] as String? ?? 'ezan3';
+      holyOn = m['holyOn'] as bool? ?? true;
+      sahurOn = m['sahurOn'] as bool? ?? true;
+      sahurMinutes = m['sahurMinutes'] as int? ?? 45;
       // Yeni ezan (Muhsin Kara) bir kez herkese varsayılan yapılır.
       if (m['ezanV3'] != true) ezanSound = 'ezan3';
       prayers = ((m['prayers'] as List?) ?? const [])
@@ -87,6 +98,9 @@ class ReminderSettings extends ChangeNotifier {
         'minutesBefore': minutesBefore,
         'ezanSound': ezanSound,
         'ezanV3': true,
+        'holyOn': holyOn,
+        'sahurOn': sahurOn,
+        'sahurMinutes': sahurMinutes,
         'prayers': prayers.map((e) => e.name).toList(),
         'medicines': medicines.map((e) => e.toJson()).toList(),
       }),
@@ -117,6 +131,7 @@ List<PlannedNotification> planNotifications({
   required DateTime nowUtc,
   DateTime? trialEndUtc,
   int days = 14,
+  int hijriOffset = 0,
 }) {
   final out = <PlannedNotification>[];
   // Ücretsiz deneme bitmeden bir gün önce dürüst hatırlatma.
@@ -157,10 +172,16 @@ List<PlannedNotification> planNotifications({
             .subtract(place.utcOffset)
             .subtract(Duration(minutes: r.minutesBefore));
         if (!at.isAfter(nowUtc)) continue;
-        final title = p.isPrayer
+        final ram = isRamadanOn(date, offset: hijriOffset);
+        final title = ram && p == PrayerName.aksam && r.minutesBefore == 0
+            ? tx('İftar vakti — Allah kabul etsin')
+            : p.isPrayer
             ? (r.minutesBefore == 0
-                  ? tx('{0} vakti girdi', [p.label])
-                  : tx('{0} vaktine {1} dk var', [p.label, r.minutesBefore]))
+                  ? tx('{0} vakti girdi', [p.labelR(ram)])
+                  : tx('{0} vaktine {1} dk var', [
+                      p.labelR(ram),
+                      r.minutesBefore,
+                    ]))
             : (r.minutesBefore == 0
                   ? tx('Güneş doğdu')
                   : tx('Güneş doğuşuna {0} dk var', [r.minutesBefore]));
@@ -171,6 +192,63 @@ List<PlannedNotification> planNotifications({
             title,
             '${place.name} • ${hhmm(t[p])}',
             p == PrayerName.imsak ? 'vakit_sabah' : 'vakit',
+          ),
+        );
+      }
+    }
+  }
+  // Ramazan'da sahur, kandil ve bayramlar.
+  if (place != null) {
+    final localNow = place.nowLocal(nowUtc);
+    final first = DateTime.utc(localNow.year, localNow.month, localNow.day);
+    if (r.sahurOn) {
+      for (var d = 0; d < days; d++) {
+        final date = first.add(Duration(days: d));
+        if (!isRamadanOn(date, offset: hijriOffset)) continue;
+        final t = PrayerTimes.calculate(
+          latitude: place.lat,
+          longitude: place.lng,
+          date: date,
+          utcOffset: place.utcOffset,
+        );
+        final at = t[PrayerName.imsak]
+            .subtract(place.utcOffset)
+            .subtract(Duration(minutes: r.sahurMinutes));
+        if (!at.isAfter(nowUtc)) continue;
+        out.add(
+          PlannedNotification(
+            6000 + d,
+            at,
+            tx('Sahur vakti'),
+            tx('İmsaka {0} dk var • {1}', [
+              r.sahurMinutes,
+              hhmm(t[PrayerName.imsak]),
+            ]),
+            'vakit_bildirim',
+          ),
+        );
+      }
+    }
+    if (r.holyOn) {
+      final holy = holyDays(
+        first,
+        first.add(Duration(days: days)),
+        offset: hijriOffset,
+      );
+      for (var i = 0; i < holy.length; i++) {
+        final h = holy[i];
+        // Gecelerde öğleden önce, günlerde sabah haber ver.
+        final at = h.date
+            .add(Duration(hours: h.kind.night ? 10 : 8))
+            .subtract(place.utcOffset);
+        if (!at.isAfter(nowUtc)) continue;
+        out.add(
+          PlannedNotification(
+            5000 + i,
+            at,
+            h.kind.todayLine,
+            h.kind.greeting,
+            'vakit_bildirim',
           ),
         );
       }
@@ -281,6 +359,19 @@ class ReminderScheduler {
   }
 
   NotificationDetails _details(String channel, ReminderSettings r) {
+    // Sahur, kandil ve bayram: ezan değil, kısa bildirim sesi.
+    if (channel == 'vakit_bildirim') {
+      return NotificationDetails(
+        android: AndroidNotificationDetails(
+          channel,
+          tx('Namaz vakti — {0}', [ezanOptions['bildirim']!.$1]),
+          importance: Importance.max,
+          priority: Priority.high,
+          category: AndroidNotificationCategory.reminder,
+          visibility: NotificationVisibility.public,
+        ),
+      );
+    }
     final isVakit = channel.startsWith('vakit');
     final sabah = channel == 'vakit_sabah' ? sabahRaw(r.ezanSound) : null;
     final sound = sabah ?? ezanOptions[r.ezanSound]?.$2;
@@ -384,6 +475,7 @@ class ReminderScheduler {
     required Place? place,
     required bool enabled,
     DateTime? trialEndUtc,
+    int hijriOffset = 0,
   }) async {
     try {
       await _init();
@@ -398,6 +490,7 @@ class ReminderScheduler {
         place: place,
         nowUtc: DateTime.now().toUtc(),
         trialEndUtc: trialEndUtc,
+        hijriOffset: hijriOffset,
       )) {
         await _plugin.zonedSchedule(
           id: n.id,

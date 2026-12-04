@@ -160,6 +160,40 @@ class AppSettings extends ChangeNotifier {
   bool get nineMode => _p.getBool(_kNine) ?? false;
   Future<void> setNineMode(bool v) => _set(_p.setBool(_kNine, v));
 
+  /// Kur'an dinleme biçimi: 'arabic', 'both', 'meal'.
+  String get quranMode => _p.getString('quran_mode') ?? 'both';
+  Future<void> setQuranMode(String m) => _set(_p.setString('quran_mode', m));
+
+  /// Kaldığı yer: (sure, ayet) — 1 tabanlı. Yoksa null.
+  (int, int)? get quranLast {
+    final v = _p.getStringList('quran_last');
+    if (v == null || v.length != 2) return null;
+    return (int.tryParse(v[0]) ?? 1, int.tryParse(v[1]) ?? 1);
+  }
+
+  Future<void> setQuranLast(int surah, int ayah) =>
+      _p.setStringList('quran_last', ['$surah', '$ayah']);
+
+  /// Bildirim panelinde sürekli duran vakit kartı.
+  bool get statusCard => _p.getBool('status_card') ?? true;
+  Future<void> setStatusCard(bool v) => _set(_p.setBool('status_card', v));
+
+  /// Açılışta günün Esmaü'l-Hüsnâ'sı (günde bir kez).
+  bool get dailyEsma => _p.getBool('daily_esma') ?? true;
+  Future<void> setDailyEsma(bool v) => _set(_p.setBool('daily_esma', v));
+
+  /// Hicri takvim düzeltmesi (gün): ülkeden ülkeye bir gün fark olabilir.
+  int get hijriOffset => _p.getInt('hijri_offset') ?? 0;
+  Future<void> setHijriOffset(int v) =>
+      _set(_p.setInt('hijri_offset', v.clamp(-2, 2)));
+
+  /// Namazdan sonra tesbihat teklif edilsin.
+  bool get tesbihatAfter => _p.getBool('tesbihat_after') ?? true;
+  Future<void> setTesbihatAfter(bool v) =>
+      _set(_p.setBool('tesbihat_after', v));
+
+  SharedPreferences get prefs => _p;
+
   bool get largeText => _p.getBool(_kLargeText) ?? true;
   bool get vibrationOn => _p.getBool(_kVibration) ?? true;
   bool get soundFeedback => _p.getBool(_kSound) ?? true;

@@ -3,6 +3,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../core/hijri.dart';
 import '../../core/place.dart';
 import '../../core/prayer_times.dart';
 import '../app_scope.dart';
@@ -10,6 +11,7 @@ import '../theme.dart';
 import '../widgets.dart';
 import 'city_picker_screen.dart';
 import 'guide_screens.dart';
+import 'quran_screens.dart';
 import 'pro_screens.dart' show RemindersScreen, TodayMarksCard;
 import 'profile_screen.dart' show PremiumScreen;
 
@@ -108,21 +110,39 @@ class _HomeScreenState extends State<HomeScreen> {
                 ],
               ),
               const SizedBox(height: 12),
-              ListenableBuilder(
-                listenable: context.premium,
-                builder: (context, _) => _Shortcut(
-                  icon: context.premium.isPremium
-                      ? Icons.medication_rounded
-                      : Icons.lock_rounded,
-                  label: tx('İlaç Hatırlatma'),
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => context.premium.isPremium
-                          ? const RemindersScreen(medicinesOnly: true)
-                          : PremiumScreen(),
+              Row(
+                children: [
+                  Expanded(
+                    child: _Shortcut(
+                      icon: Icons.menu_book_rounded,
+                      label: tx('Kur\'an-ı Kerim'),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => const QuranListScreen(),
+                        ),
+                      ),
                     ),
                   ),
-                ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: ListenableBuilder(
+                      listenable: context.premium,
+                      builder: (context, _) => _Shortcut(
+                        icon: context.premium.isPremium
+                            ? Icons.medication_rounded
+                            : Icons.lock_rounded,
+                        label: tx('İlaç Hatırlatma'),
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => context.premium.isPremium
+                                ? const RemindersScreen(medicinesOnly: true)
+                                : PremiumScreen(),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: 14),
               const TodayMarksCard(),
@@ -302,6 +322,11 @@ class _TimesSection extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     final t = Theme.of(context).textTheme;
     final dark = Theme.of(context).brightness == Brightness.dark;
+    final off = context.settings.hijriOffset;
+    final hijri = HDate.of(now, offset: off);
+    final holy = holyDayOn(now, offset: off);
+    final ramadanToday = hijri.isRamadan;
+    final ramadanNext = isRamadanOn(next.time, offset: off);
 
     return Column(
       children: [
@@ -310,7 +335,7 @@ class _TimesSection extends StatelessWidget {
           liveRegion: true,
           label: tx('{0}. {1} {2} kaldı. Vakit {3}.', [
             place.name,
-            next.name.dative,
+            next.name.dativeR(ramadanNext),
             formatRemaining(next.remaining),
             hhmm(next.time),
           ]),
@@ -325,11 +350,31 @@ class _TimesSection extends StatelessWidget {
             ),
             child: Column(
               children: [
-                Text(place.name, style: t.headlineSmall),
+                // Hicri tarih (şehir adı zaten üstte yazıyor).
+                Text(
+                  hijri.valid ? hijri.text : place.name,
+                  textAlign: TextAlign.center,
+                  style: t.titleLarge,
+                ),
+                if (holy != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 2),
+                    child: Text(
+                      '🌙 ${holy.kind.todayLine}',
+                      textAlign: TextAlign.center,
+                      style: t.titleLarge!.copyWith(
+                        color: dark ? cs.secondary : cs.primary,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
                 const SizedBox(height: 4),
                 FittedBox(
                   fit: BoxFit.scaleDown,
-                  child: Text(next.name.dative, style: t.headlineLarge),
+                  child: Text(
+                    next.name.dativeR(ramadanNext),
+                    style: t.headlineLarge,
+                  ),
                 ),
                 FittedBox(
                   fit: BoxFit.scaleDown,
@@ -357,6 +402,7 @@ class _TimesSection extends StatelessWidget {
                     width: w,
                     child: _TimeTile(
                       name: p,
+                      ramadan: ramadanToday,
                       time: today[p],
                       highlighted:
                           p == next.name && next.time.day == today[p].day,
@@ -376,9 +422,11 @@ class _TimeTile extends StatelessWidget {
     required this.name,
     required this.time,
     required this.highlighted,
+    this.ramadan = false,
   });
 
   final PrayerName name;
+  final bool ramadan;
   final DateTime time;
   final bool highlighted;
 
@@ -397,7 +445,7 @@ class _TimeTile extends StatelessWidget {
     };
     return Semantics(
       label:
-          '${name.label} ${hhmm(time)}${name.isPrayer ? '' : tx(', güneş doğuşu, namaz vakti değildir')}${highlighted ? tx(', sıradaki vakit') : ''}',
+          '${name.labelR(ramadan)} ${hhmm(time)}${name.isPrayer ? '' : tx(', güneş doğuşu, namaz vakti değildir')}${highlighted ? tx(', sıradaki vakit') : ''}',
       excludeSemantics: true,
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),
@@ -417,7 +465,10 @@ class _TimeTile extends StatelessWidget {
             ),
             FittedBox(
               fit: BoxFit.scaleDown,
-              child: Text(name.label, style: t.titleSmall!.copyWith(color: fg)),
+              child: Text(
+                name.labelR(ramadan),
+                style: t.titleSmall!.copyWith(color: fg),
+              ),
             ),
             FittedBox(
               fit: BoxFit.scaleDown,

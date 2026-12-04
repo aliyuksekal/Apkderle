@@ -29,7 +29,8 @@ class PrayerWidget : AppWidgetProvider() {
     }
 
     override fun onDisabled(ctx: Context) {
-        (ctx.getSystemService(Context.ALARM_SERVICE) as AlarmManager).cancel(tickIntent(ctx))
+        // Son widget kaldırıldı; vakit kartı açıksa saat yine çalışmalı.
+        refreshAll(ctx)
     }
 
     companion object {
@@ -43,10 +44,48 @@ class PrayerWidget : AppWidgetProvider() {
             refreshAll(ctx)
         }
 
+        private fun load(ctx: Context): JSONObject? {
+            val raw = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null)
+            return try { if (raw == null) null else JSONObject(raw) } catch (_: Exception) { null }
+        }
+
         fun refreshAll(ctx: Context) {
             val mgr = AppWidgetManager.getInstance(ctx)
             val ids = mgr.getAppWidgetIds(ComponentName(ctx, PrayerWidget::class.java))
             if (ids.isNotEmpty()) render(ctx, mgr, ids)
+            val data = load(ctx)
+            val now = System.currentTimeMillis()
+            StatusCard.update(ctx, data, now)
+            // Bir sonraki değişim anında kendini yenile (pil dostu, kesin olmayan alarm).
+            val am = ctx.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+            val wake = if (ids.isNotEmpty() || data?.optBoolean("card", false) == true) nextChange(data, now) else Long.MAX_VALUE
+            if (wake != Long.MAX_VALUE) am.set(AlarmManager.RTC, wake, tickIntent(ctx))
+            else am.cancel(tickIntent(ctx))
+        }
+
+        /** Vakit, ilaç ya da hicri gün değişeceği ilk an. */
+        private fun nextChange(data: JSONObject?, now: Long): Long {
+            var wake = Long.MAX_VALUE
+            data?.optJSONArray("prayers")?.let { a ->
+                for (i in 0 until a.length()) {
+                    val t = a.getJSONObject(i).getLong("t")
+                    if (t > now) { wake = minOf(wake, t + 1000); break }
+                }
+            }
+            data?.optJSONArray("meds")?.let { a ->
+                for (i in 0 until a.length()) {
+                    val t = a.getJSONObject(i).getLong("t")
+                    if (t <= now && now < t + MED_WINDOW) wake = minOf(wake, t + MED_WINDOW)
+                    else if (t > now) { wake = minOf(wake, t + 1000); break }
+                }
+            }
+            data?.optJSONArray("hijri")?.let { a ->
+                for (i in 0 until a.length()) {
+                    val t = a.getJSONObject(i).getLong("t")
+                    if (t > now) { wake = minOf(wake, t + 1000); break }
+                }
+            }
+            return wake
         }
 
         private fun tickIntent(ctx: Context): PendingIntent = PendingIntent.getBroadcast(
@@ -56,8 +95,7 @@ class PrayerWidget : AppWidgetProvider() {
         )
 
         private fun render(ctx: Context, mgr: AppWidgetManager, ids: IntArray) {
-            val raw = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null)
-            val data = try { if (raw == null) null else JSONObject(raw) } catch (_: Exception) { null }
+            val data = load(ctx)
             val now = System.currentTimeMillis()
             val v = RemoteViews(ctx.packageName, R.layout.widget_prayer)
             val labels = data?.optJSONObject("labels")
@@ -72,7 +110,6 @@ class PrayerWidget : AppWidgetProvider() {
                 )
             }
 
-            var nextWake = Long.MAX_VALUE
             // Sonraki vakit
             val prayers = data?.optJSONArray("prayers")
             var next: JSONObject? = null
@@ -90,7 +127,6 @@ class PrayerWidget : AppWidgetProvider() {
                 v.setChronometer(R.id.w_count, SystemClock.elapsedRealtime() + (t - now), null, true)
                 v.setChronometerCountDown(R.id.w_count, true)
                 v.setTextViewText(R.id.w_place, data?.optString("place") ?: "")
-                nextWake = t + 1000
             } else {
                 v.setTextViewText(R.id.w_until, label("app", "Sesli İmam"))
                 v.setTextViewText(R.id.w_at, "")
@@ -128,7 +164,6 @@ class PrayerWidget : AppWidgetProvider() {
                     v.setTextColor(R.id.w_med, 0xFF1F1A00.toInt())
                     v.setInt(R.id.w_med, "setBackgroundResource", R.drawable.widget_chip_due)
                     v.setViewVisibility(R.id.w_med, View.VISIBLE)
-                    nextWake = minOf(nextWake, due.getLong("t") + MED_WINDOW)
                 }
                 upcoming != null -> {
                     v.setTextViewText(R.id.w_med, "💊 ${label("med", "")}: ${upcoming.optString("name")} • ${upcoming.optString("hm")}")
@@ -138,7 +173,6 @@ class PrayerWidget : AppWidgetProvider() {
                 }
                 else -> v.setViewVisibility(R.id.w_med, View.GONE)
             }
-            if (upcoming != null) nextWake = minOf(nextWake, upcoming.getLong("t") + 1000)
 
             // Pro tanıtım satırı: dokununca uygulama Pro ekranıyla açılır.
             val promo = data?.optString("promo")?.takeIf { it.isNotEmpty() && it != "null" }
@@ -158,14 +192,6 @@ class PrayerWidget : AppWidgetProvider() {
             }
 
             mgr.updateAppWidget(ids, v)
-
-            // Bir sonraki değişim anında kendini yenile (pil dostu, kesin olmayan alarm).
-            val am = ctx.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-            if (nextWake != Long.MAX_VALUE) {
-                am.set(AlarmManager.RTC, nextWake, tickIntent(ctx))
-            } else {
-                am.cancel(tickIntent(ctx))
-            }
         }
     }
 }
