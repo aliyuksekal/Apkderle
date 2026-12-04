@@ -246,5 +246,16 @@
    "elhamdulillah": "Elhamdülillah",
    "tevhid": "Lâ ilâhe illallâhu vahdehû lâ şerîke leh, lehül mülkü ve lehül hamdü ve hüve alâ külli şey'in kadîr"
   }
+ },
+ "tesbihat2": {
+  "model": "tr",
+  "texts": {
+   "sub_a": "Sübhanallah",
+   "sub_b": "Sübhânallah, Sübhânallah, Sübhânallah",
+   "elh_a": "Elhamdülillah",
+   "elh_b": "Elhamdülillah, Elhamdülillah, Elhamdülillah",
+   "ekb_a": "Allahu Ekber",
+   "ekb_b": "Allahu Ekber, Allahu Ekber, Allahu Ekber"
+  }
  }
 }
